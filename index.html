@@ -289,6 +289,23 @@ svg{display:block}
 #toast{position:absolute;left:50%;bottom:calc(214px + env(safe-area-inset-bottom));top:auto;transform:translate(-50%,0) translateY(8px);z-index:60;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;opacity:0;transition:.3s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #toast .t{background:rgba(8,13,19,.92);border:1px solid var(--line);color:#f4e8d0;font-size:11.5px;padding:7px 15px;border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.6);white-space:nowrap}
+#guide{position:absolute;left:14px;right:70px;top:calc(env(safe-area-inset-top) + 120px);z-index:10;pointer-events:none;transition:opacity .2s}
+#guide .gcard{pointer-events:auto;border-radius:14px;padding:11px 12px 10px;background:linear-gradient(135deg,rgba(18,28,36,.96),rgba(8,13,19,.94));border:1px solid rgba(217,180,108,.4);box-shadow:0 12px 30px rgba(0,0,0,.6);backdrop-filter:blur(10px)}
+#guide .gh{display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:2px;color:var(--gold2);opacity:.92}
+#guide .gdots{display:flex;gap:4px;margin-left:auto;margin-right:6px}
+#guide .gdots i{width:5px;height:5px;border-radius:50%;background:rgba(217,180,108,.25)}
+#guide .gdots i.on{background:#f6e2b0;box-shadow:0 0 7px rgba(246,226,176,.7)}
+#guide .gtitle{font-family:var(--serif);font-size:15px;letter-spacing:2px;color:#fbf2de;margin-top:6px}
+#guide .gtext{font-size:10.5px;line-height:1.75;color:#aebbb3;margin-top:3px}
+#guide .gbtns{display:flex;gap:7px;margin-top:9px}
+#guide .gbtns .btn{flex:1;padding:6px 8px}
+#guide .gbtns .btn.dim{flex:.72}
+#guide .gskip{font-size:9px;color:#8b9a95}
+body.creating #guide,body.sheeting #guide,body.dlging #guide,body.chatOpen #guide{opacity:0;pointer-events:none}
+.ent.mob.tut .msp{box-shadow:0 0 0 3px rgba(246,226,176,.9),0 0 26px rgba(246,226,176,.7);border-radius:50%}
+.srow{display:flex;gap:5px;margin-top:10px}
+.sday{flex:1;text-align:center;font-size:8px;line-height:1.5;padding:4px 0;border-radius:6px;border:1px solid rgba(217,180,108,.18);color:#8b9a95;background:rgba(0,0,0,.22)}
+.sday.on{color:#241a08;background:linear-gradient(180deg,#f6e2b0,#c9a15c);border-color:transparent;font-weight:700}
 #modal{position:absolute;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;padding:26px;background:rgba(3,6,10,.7);backdrop-filter:blur(5px)}
 #modal .mbox{width:100%;max-width:330px;border-radius:18px;background:linear-gradient(180deg,rgba(30,42,50,.98),rgba(9,14,20,.99));border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.8);padding:20px;position:relative;animation:popIn .25s ease}
 #modal h3{margin:0 0 8px;font-family:var(--serif);font-size:19px;letter-spacing:3px;color:#f8eed8}
@@ -531,6 +548,12 @@ body.introing #qtr{opacity:0;pointer-events:none;transition:opacity .4s}
     <button class="go" id="qGo">前 往</button>
   </div>
   <div id="joy"><i id="joyKnob"></i></div>
+  <div id="guide" class="hidden"><div class="gcard">
+    <div class="gh"><span>新手引导</span><div class="gdots" id="gDots"></div></div>
+    <div class="gtitle" id="gTitle"></div>
+    <div class="gtext" id="gText"></div>
+    <div class="gbtns"><button class="btn sm dim" id="gSkip">跳过</button><button class="btn sm gold" id="gAct">知道了</button></div>
+  </div></div>
   <div id="sideBtns">
     <button class="rnd" id="mountBtn"><b>骑</b>召唤</button>
     <button class="rnd" id="chatBtn"><b>聊</b>频道</button>
@@ -925,6 +948,7 @@ const EQUIP_NAMES={wep:['青锋剑','照夜剑','断碑刀'],hat:['玉清冠','�
 const AFFIX=[{k:'atk',n:'攻击'},{k:'def',n:'防御'},{k:'hp',n:'气血'},{k:'crit',n:'暴击'},{k:'spd',n:'速度'}];
 const SKILLBOOKS=['蛮力','连击','反震','神佑','吸血','法爆'];
 const DAILY=[
+  {id:'sign',n:'每日签到',need:1,d:'在日程里签个到',pt:5},
   {id:'sect',n:'师门差遣',need:3,d:'替陈守拙走三环山门差遣',pt:10},
   {id:'ghost',n:'夜巡抓鬼',need:1,d:'随钟九走一轮夜路',pt:10},
   {id:'seal',n:'封妖',need:1,d:'替封妖司关上一扇门',pt:15},
@@ -935,6 +959,32 @@ const DAILY=[
   {id:'talk',n:'听人说句话',need:1,d:'停下来，与镇上的人说两句',pt:5},
   {id:'buy',n:'坊市采买',need:1,d:'在温三娘处买一样东西',pt:5},
   {id:'wash',n:'洗髓',need:1,d:'替灵兽洗一次资质',pt:10}
+];
+const SIGN_REWARDS=[
+  {gold:200,items:{potion:1}},
+  {gold:300,items:{stone:1}},
+  {gold:400,items:{potion:2}},
+  {gold:600,items:{forge:2}},
+  {gold:800,items:{wash:1}},
+  {gold:1000,items:{stone:3}},
+  {gold:1500,jade:20,items:{book:1}}
+];
+const ACH_CATS=['主线','战斗','养成','收集'];
+const ACHIEVEMENTS=[
+  {id:'first_step',cat:'主线',n:'初出茅庐',d:'走完第一章',rw:{gold:300},p:()=>[Math.min(S.main.idx,1),1]},
+  {id:'three_ch',cat:'主线',n:'山雨欲来',d:'走过三章主线',rw:{gold:600,items:{forge:2}},p:()=>[Math.min(S.main.idx,3),3]},
+  {id:'end_walk',cat:'主线',n:'山河故人',d:'走完十一章，进入终章',rw:{gold:2000,jade:30},p:()=>[S.ended?1:0,1]},
+  {id:'first_win',cat:'战斗',n:'首战告捷',d:'赢下第一场战斗',rw:{gold:200,items:{potion:2}},p:()=>[Math.min(S.wins,1),1]},
+  {id:'twenty_win',cat:'战斗',n:'二十战',d:'累计赢下二十场战斗',rw:{gold:800,items:{stone:3}},p:()=>[Math.min(S.wins,20),20]},
+  {id:'fifty_kill',cat:'战斗',n:'妖见愁',d:'累计击败五十只野物',rw:{gold:1200,items:{forge:3}},p:()=>[Math.min(S.counts.kill||0,50),50]},
+  {id:'skill_two',cat:'养成',n:'初窥门径',d:'把任意一门武学练到第二重',rw:{gold:400},p:()=>[Math.max(...S.skLv)>=2?1:0,1]},
+  {id:'six_gear',cat:'养成',n:'六合齐备',d:'六个装备位全部穿上',rw:{gold:500,items:{stone:5}},p:()=>[EQUIP_SLOTS.every(sl=>!!S.equip[sl.id])?1:0,1]},
+  {id:'pet_bond',cat:'养成',n:'灵兽相伴',d:'与一只妖兽结契',rw:{gold:300,items:{wash:1}},p:()=>[S.pets.length?1:0,1]},
+  {id:'night_ten',cat:'养成',n:'夜路十轮',d:'完整走完一轮夜巡',rw:{gold:600},p:()=>[(S.counts.ghost||0)>=1?1:0,1]},
+  {id:'arena_first',cat:'养成',n:'台上初胜',d:'在擂台赢下一场',rw:{gold:400,jade:10},p:()=>[Math.min(S.arena.wins,1),1]},
+  {id:'purse',cat:'收集',n:'家底渐厚',d:'身上攒到五万银两',rw:{jade:20},p:()=>[Math.min(S.gold,50000),50000]},
+  {id:'collector',cat:'收集',n:'收藏家',d:'行囊里同时有十种东西',rw:{gold:500,items:{wash:1}},p:()=>{const n=Object.keys(S.bag).filter(k=>S.bag[k]>0).length;return [Math.min(n,10),10]}},
+  {id:'two_side',cat:'收集',n:'两线皆清',d:'两条支线都做完',rw:{jade:15},p:()=>{const n=SIDE_QUESTS.filter(q=>sideState(q.id).st===2).length;return [n,SIDE_QUESTS.length]}}
 ];
 const DUNGEONS=[
   {id:'d1',n:'青竹旧道',d:'竹子长得比人快。旧道上还留着前年没扫的叶子。',lv:8,art:ART+'scene_bamboo.jpg',mobs:['wolf','snake','plant'],boss:'plant',rw:{exp:620,gold:800,items:{forge:2,stone:3}}},
@@ -1058,6 +1108,10 @@ function newGame(){
     guild:{contrib:0,shopDay:'',bought:{}},
     echoWins:0,
     side:{},
+    ach:{unlocked:{}},
+    sign:{last:'',streak:0,total:0},
+    guide:{seen:{},fin:false,skip:false},
+    wins:0,lose:0,
     daily:{day:'',c:{},claimed:[]},
     scene:'town',pos:{x:500,y:1060},mountOn:false,
     audioOn:true,ended:false,epi:0,pendingEnding:false,
@@ -1074,7 +1128,7 @@ function resetDaily(g,force){
     g.daily={day:today(),c:{},claimed:[]};
     g.seal.day=today();rollSeal(g);
     if(!g.counts)g.counts={};
-    ['sect','ghost','seal','dungeon','arena','catch','upgrade','talk','buy','wash','guild'].forEach(k=>g.counts[k]=0);
+    ['sect','ghost','seal','dungeon','arena','catch','upgrade','talk','buy','wash','guild','sign'].forEach(k=>g.counts[k]=0);
     if(!g.guild)g.guild={contrib:0,shopDay:'',bought:{}};
     if(g.guild.shopDay!==today()){g.guild.shopDay=today();g.guild.bought={}}
     if(g.sectQ){g.sectQ.idx=0;g.sectQ.prog=0}
@@ -1122,6 +1176,22 @@ function normalizeSave(g){
       if(typeof st.prog!=='number')st.prog=0;
     }
   });
+  if(!g.ach||typeof g.ach!=='object')g.ach={unlocked:{}};
+  if(!g.ach.unlocked)g.ach.unlocked={};
+  if(!g.sign||typeof g.sign!=='object')g.sign={last:'',streak:0,total:0};
+  if(typeof g.sign.last!=='string')g.sign.last='';
+  if(typeof g.sign.streak!=='number')g.sign.streak=0;
+  if(typeof g.sign.total!=='number')g.sign.total=0;
+  if(!g.guide||typeof g.guide!=='object'){
+    g.guide={seen:{move:true,battle:true,level:true,skill:true},fin:true,skip:true};
+  }else{
+    if(!g.guide.seen)g.guide.seen={};
+    ['move','battle','level','skill'].forEach(k=>{if(typeof g.guide.seen[k]!=='boolean')g.guide.seen[k]=false});
+    if(typeof g.guide.fin!=='boolean')g.guide.fin=false;
+    if(typeof g.guide.skip!=='boolean')g.guide.skip=false;
+  }
+  if(typeof g.wins!=='number')g.wins=0;
+  if(typeof g.lose!=='number')g.lose=0;
   if(!g.daily)g.daily={day:'',c:{},claimed:[]};
   if(!g.party)g.party=[{n:'谢临',sect:'jian'},{n:'阿箬',sect:'yin'}];
   if(!g.pos)g.pos={x:500,y:1060};
@@ -1317,7 +1387,11 @@ function expNeed(lv){return 70+lv*58}
 function addExp(n){
   S.exp+=n;let up=0;
   while(S.exp>=expNeed(S.lv)&&S.lv<60){S.exp-=expNeed(S.lv);S.lv++;up++}
-  if(up){const st=stats();S.hp=st.hp;S.mp=st.mp;sfx('level');toast('境界提升 · 修为至 Lv.'+S.lv,1);}
+  if(up){
+    const st=stats();S.hp=st.hp;S.mp=st.mp;sfx('level');toast('境界提升 · 修为至 Lv.'+S.lv,1);
+    if(!S.guide.seen.level)tutAdvance('level');
+    checkAch(true);
+  }
   save();
 }
 function addItem(k,n){S.bag[k]=(S.bag[k]||0)+n}
@@ -1379,7 +1453,167 @@ function renderHUD(){
 function dailyPts(){
   let p=0;
   DAILY.forEach(d=>{if((S.counts[d.id]||0)>=d.need)p+=d.pt});
-  return p;
+  return Math.min(100,p);
+}
+
+/* ================= 本地埋点 ================= */
+const EV_KEY='jz_events_v1';
+function track(name,data){
+  try{
+    const q=JSON.parse(localStorage.getItem(EV_KEY)||'[]');
+    q.push({t:Date.now(),e:name,d:data||{}});
+    while(q.length>300)q.shift();
+    localStorage.setItem(EV_KEY,JSON.stringify(q));
+  }catch(e){}
+}
+window.jzEvents=function(){try{return JSON.parse(localStorage.getItem(EV_KEY)||'[]')}catch(e){return[]}};
+window.jzEventsClear=function(){try{localStorage.removeItem(EV_KEY)}catch(e){}};
+
+/* ================= 成就 ================= */
+function achRwText(a){
+  const p=[];
+  if(a.rw.gold)p.push('银两 '+a.rw.gold);
+  if(a.rw.jade)p.push('仙玉 '+a.rw.jade);
+  if(a.rw.items)Object.keys(a.rw.items).forEach(k=>p.push((ITEMS[k]?ITEMS[k].n:k)+' ×'+a.rw.items[k]));
+  return p.join(' · ');
+}
+function achState(a){
+  const p=a.p();
+  return {done:!!S.ach.unlocked[a.id],cur:Math.min(p[0],p[1]),need:p[1]};
+}
+function checkAch(silent){
+  if(!S.ach)S.ach={unlocked:{}};
+  if(!S.ach.unlocked)S.ach.unlocked={};
+  const got=[];
+  ACHIEVEMENTS.forEach(a=>{
+    if(S.ach.unlocked[a.id])return;
+    if(achState(a).cur<a.p()[1])return;
+    S.ach.unlocked[a.id]=today();
+    if(a.rw.gold)S.gold+=a.rw.gold;
+    if(a.rw.jade)S.jade+=a.rw.jade;
+    if(a.rw.items)Object.keys(a.rw.items).forEach(k=>addItem(k,a.rw.items[k]));
+    got.push(a);
+  });
+  if(got.length){
+    save();renderHUD();
+    if(!silent)toast('成就解锁 · '+got.slice(0,2).map(a=>a.n).join('、')+(got.length>2?' 等 '+got.length+' 项':'')+'（奖励已入袋）',1);
+    if(!silent&&S.tab==='ach')renderSheet();
+  }
+}
+function renderAch(b){
+  checkAch(true);
+  const done=ACHIEVEMENTS.filter(a=>S.ach.unlocked[a.id]).length;
+  b.innerHTML='<div class="card pad" style="margin-bottom:8px;display:flex;align-items:center;gap:12px">'+
+    '<div style="font-family:var(--serif);font-size:30px;color:#f6e2b0">'+done+'</div><div><div class="mini">已解锁成就</div><div style="font-size:10px;color:#8fa39a;margin-top:3px">共 '+ACHIEVEMENTS.length+' 项 · 奖励自动发放</div></div>'+
+    '<div style="margin-left:auto;font-size:9px;color:#8fa39a;text-align:right">主线 · 战斗<br>养成 · 收集</div></div>'+
+    ACH_CATS.map(cat=>{
+      const list=ACHIEVEMENTS.filter(a=>a.cat===cat);
+      const n=list.filter(a=>S.ach.unlocked[a.id]).length;
+      return '<div class="h2">'+cat+' <em>'+n+' / '+list.length+'</em></div>'+list.map(a=>{
+        const st=achState(a);
+        return '<div class="row" style="'+(st.done?'border-color:rgba(113,198,164,.3)':'')+'"><div class="ico" style="'+(st.done?'color:#8fe0bd':'')+'">'+(st.done?'✓':'成')+'</div>'+
+        '<div class="main"><div class="nm">'+a.n+' <span class="tag '+(st.done?'g':'')+'">'+(st.done?'已得':'未成')+'</span></div>'+
+        '<div class="ds">'+a.d+'</div>'+
+        (st.done?'':'<div class="pbar" style="height:4px;margin-top:6px"><i style="width:'+(st.cur/st.need*100)+'%"></i></div><div class="mini" style="margin-top:3px">'+st.cur+' / '+st.need+'</div>')+
+        '<div class="mini" style="margin-top:3px;color:#c9a15c">奖励：'+achRwText(a)+'</div></div></div>';
+      }).join('');
+    }).join('');
+}
+
+/* ================= 每日签到 ================= */
+function yestStr(){
+  const d=new Date();d.setDate(d.getDate()-1);
+  return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+}
+function signIdx(){
+  const signed=S.sign.last===today();
+  return signed?((S.sign.streak-1)%7+7)%7:(S.sign.streak%7);
+}
+function signRwText(r){
+  const p=[];
+  if(r.gold)p.push('银两 '+r.gold);
+  if(r.jade)p.push('仙玉 '+r.jade);
+  if(r.items)Object.keys(r.items).forEach(k=>p.push((ITEMS[k]?ITEMS[k].n:k)+' ×'+r.items[k]));
+  return p.join(' · ');
+}
+function doSign(){
+  if(S.sign.last===today())return toast('今日已经签过了');
+  S.sign.streak=(S.sign.last===yestStr())?S.sign.streak+1:1;
+  S.sign.last=today();S.sign.total=(S.sign.total||0)+1;
+  S.counts.sign=1;
+  const r=SIGN_REWARDS[(S.sign.streak-1)%7];
+  if(r.gold)S.gold+=r.gold;
+  if(r.jade)S.jade+=r.jade;
+  if(r.items)Object.keys(r.items).forEach(k=>addItem(k,r.items[k]));
+  save();checkAch(true);renderHUD();renderSheet();
+  track('sign',{streak:S.sign.streak});
+  toast('签到 · 连续 '+S.sign.streak+' 天',1);
+}
+
+/* ================= 新手引导 ================= */
+const GUIDE_STEPS=[
+  {t:'先走两步',d:'用左下摇杆，或者点地面。到了青石街上，脚自然会认路。',b:'走两步'},
+  {t:'第一场战斗',d:'镇东竹坡有狼。点它，或者走近，就会开打。',b:'去竹坡'},
+  {t:'升级加点',d:'再打一场，升到 2 级。升级后去修行里点武学。',b:'去历练'},
+  {t:'练一门武学',d:'打开修行，进武学，花银两升一重。这就是第一次加点。',b:'去武学'}
+];
+function guideStep(){
+  const s=S.guide.seen;
+  if(!s.move)return 0;
+  if(!s.battle)return 1;
+  if(!s.level)return 2;
+  if(!s.skill)return 3;
+  return 4;
+}
+function tutAdvance(k){
+  if(S.guide.fin||S.guide.skip||S.guide.seen[k])return;
+  S.guide.seen[k]=true;
+  save();
+  if(k==='move')setTimeout(renderTutorial,320);else renderTutorial();
+}
+function renderTutorial(){
+  const g=$('#guide');if(!g)return;
+  document.querySelectorAll('.ent.mob.tut').forEach(e=>e.classList.remove('tut'));
+  if(!S.guide||S.guide.fin||S.guide.skip){g.classList.add('hidden');return}
+  const step=guideStep();
+  if(step>=4){
+    S.guide.fin=true;save();g.classList.add('hidden');
+    toast('新手引导完成 · 修行面板可重看',1);
+    return;
+  }
+  const c=GUIDE_STEPS[step];
+  g.classList.remove('hidden');
+  $('#gTitle').textContent=c.t;
+  $('#gText').textContent=c.d;
+  $('#gAct').textContent=c.b;
+  $('#gDots').innerHTML=[0,1,2,3].map(i=>'<i class="'+(i<=step?'on':'')+'"></i>').join('');
+  $('#gSkip').onclick=()=>{
+    S.guide.skip=true;S.guide.fin=true;save();g.classList.add('hidden');
+    toast('已跳过新手引导，修行面板可重看');
+  };
+  $('#gAct').onclick=()=>{
+    if(step===0){
+      moveToPoint(W.px+80,W.py+10);
+    }else if(step===1||step===2){
+      if(S.scene!=='town')travelTo('town',820,790);
+      else moveToPoint(840,790);
+    }else if(step===3){
+      openSheet('skill');
+    }
+  };
+  if(step===1&&S.scene==='town'&&W.mobs){
+    const m=W.mobs.find(x=>!x.dead&&x.key==='wolf');
+    if(m&&m.el)m.el.classList.add('tut');
+  }
+}
+function tutorialHelp(){
+  modal('新手引导','1. 先走两步：摇杆或点地面。\n2. 第一场战斗：去镇东竹坡点狼。\n3. 升级加点：升到 2 级后去修行。\n4. 练武学：在武学里花银两升一重。\n\n跳过以后也能在这里重看。',[
+    {t:'重新引导',gold:1,fn:()=>{
+      S.guide={seen:{move:false,battle:false,level:S.lv>1,skill:false},fin:false,skip:false};
+      save();renderTutorial();
+    }},
+    {t:'知道了'}
+  ]);
 }
 
 /* ================= 大世界引擎 ================= */
@@ -1440,6 +1674,7 @@ function setScene(id,pos,instant){
   showSceneIntro(sc);chatSystem('【'+sc.n+'】'+sc.amb);
   W.safeUntil=Date.now()+1500;W.lastPortal=Date.now();
   W.ready=true;W.paused=false;
+  renderTutorial();
 }
 /* 落地时把贴脸的游荡怪挪开，免得刚站稳就被拖进战斗 */
 function clearMobsNear(x,y,r){
@@ -1917,6 +2152,7 @@ function worldTick(ts){
   if(k['s']||k['arrowdown'])vy=1;
   const moving=Math.hypot(vx,vy)>.08;
   W.moving=moving||W.path.length>0;
+  if(W.moving&&S.guide&&!S.guide.seen.move)tutAdvance('move');
   if(moving&&W.sayEl)hideSay();
   const spd=(S.mountOn?228:152)*(1+Math.min(.35,S.mount*.02));
   if(moving){
@@ -2123,6 +2359,8 @@ function completeChapter(){
   if(ended){S.ended=true;S.epi=0}
   const ex=180+ch*120,go=240+ch*160;
   addExp(ex);S.gold+=go;if(ch%3===0)S.jade+=15;
+  track('chapter',{ch,ended,mainIdx:S.main.idx});
+  checkAch();
   save();renderHUD();updateQuest();
   const nx=MAIN[S.main.idx];
   setTimeout(()=>{
@@ -2289,7 +2527,7 @@ function sideTalk(npc){
         S.gold+=q.rw.gold||0;
         if(q.rw.jade)S.jade+=q.rw.jade;
         if(q.rw.items)Object.keys(q.rw.items).forEach(k=>addItem(k,q.rw.items[k]));
-        save();renderHUD();updateQuest();
+        checkAch();save();renderHUD();updateQuest();
         toast('支线完成 · '+q.n);
       }},
       {t:'再等等'}
@@ -2432,24 +2670,25 @@ const SHEET_META={
   shop:['坊市','MARKET'],daily:['日程','DAILY SCHEDULE'],fight:['挑战','CHALLENGE'],
   sect:['师门差遣','SECT MISSIONS'],seal:['封妖','SEAL DEMONS'],dungeon:['秘境','DUNGEONS'],
   arena:['擂台','ARENA'],map:['山河舆图','WORLD MAP'],guild:['漕河帮','GUILD'],
-  mount:['马厩','STABLE'],skill:['门派武学','SKILLS'],forge:['铁匠铺','FORGE']
+  mount:['马厩','STABLE'],skill:['门派武学','SKILLS'],forge:['铁匠铺','FORGE'],ach:['成就','ACHIEVEMENTS']
 };
 function openSheet(tab){
   S.tab=tab;
+  if(['shop','forge','guild','char'].includes(tab))track('panel_view',{panel:tab,scene:S.scene,lv:S.lv});
   const m=SHEET_META[tab]||['面板',''];
   $('#shTitle').textContent=m[0];$('#shSub').textContent=m[1];
   $('#sheet').classList.add('open');
   document.body.classList.add('sheeting');
   renderSheet();
 }
-function closeSheet(){$('#sheet').classList.remove('open');document.body.classList.remove('sheeting');S.tab=null;renderWorld()}
+function closeSheet(){$('#sheet').classList.remove('open');document.body.classList.remove('sheeting');S.tab=null;renderWorld();renderTutorial()}
 $('#shClose').onclick=closeSheet;
 function renderSheet(){
   const b=$('#shBody'),f=$('#shFoot');
   f.innerHTML='';f.style.display='none';
   const fn={char:renderChar,bag:renderBag,pet:renderPet,shop:renderShop,daily:renderDaily,
     fight:renderFight,sect:renderSect,seal:renderSeal,dungeon:renderDungeon,arena:renderArena,map:renderMap,
-    guild:renderGuild,mount:renderMount,skill:renderSkill}[S.tab];
+    guild:renderGuild,mount:renderMount,skill:renderSkill,ach:renderAch}[S.tab];
   if(fn)fn(b,f);
 }
 
@@ -2480,6 +2719,10 @@ function renderChar(b){
     '<button class="btn sm" data-nav="skill">武学</button>'+
     '<button class="btn sm" data-nav="mount">马厩</button>'+
   '</div>'+
+  '<div class="grid2" style="margin-top:8px">'+
+    '<button class="btn sm" data-nav="ach">成就</button>'+
+    '<button class="btn sm" id="guideAgain">新手引导</button>'+
+  '</div>'+
   '<div class="h2">装备 · 六合</div>'+
   '<div class="grid3">'+EQUIP_SLOTS.map(sl=>{
     const it=S.equip[sl.id];
@@ -2501,6 +2744,7 @@ function renderChar(b){
   });
   b.querySelectorAll('[data-up]').forEach(el=>el.onclick=()=>upgradeCult(el.dataset.up));
   b.querySelectorAll('[data-nav]').forEach(el=>el.onclick=()=>openSheet(el.dataset.nav));
+  const ga=b.querySelector('#guideAgain');if(ga)ga.onclick=tutorialHelp;
 }
 function cultRow(n,d,lv,key,cost,cur){
   return '<div class="row"><div class="ico">'+lv+'</div><div class="main"><div class="nm">'+n+' <span class="tag">'+(cur==='jade'?'仙玉':'银两')+' '+fmt(cost)+'</span></div><div class="ds">'+d+'</div></div>'+
@@ -2515,7 +2759,8 @@ function upgradeCult(key){
   if(key==='taixu'){cost=30*(S.art.taixu+1);cur='jade'}
   if(cur==='jade'){if(S.jade<cost)return toast('仙玉不足');S.jade-=cost;S.art[key]++}
   else{if(S.gold<cost)return toast('银两不足');S.gold-=cost;if(key==='cult')S.cult++;else S.mount++}
-  addExp(30);save();renderSheet();renderHUD();toast('长了一点');
+  track('spend',{kind:key,currency:cur,amount:cost,lv:S.lv});
+  addExp(30);checkAch(true);save();renderSheet();renderHUD();toast('长了一点');
 }
 function upgradeEquip(slot){
   const it=S.equip[slot];if(!it)return;
@@ -2530,7 +2775,8 @@ function upgradeEquip(slot){
   if(ok){it.up++;delete it.fail;toast(it.name+' 强化至 +'+it.up)}
   else{it.fail=(it.fail||0)+1;toast('强化失败，下次更稳一些')};
   S.counts.upgrade=(S.counts.upgrade||0)+1;
-  save();renderSheet();renderHUD();
+  track('spend',{kind:'equip_up',currency:'gold',amount:cost,slot,lv:S.lv});
+  checkAch(true);save();renderSheet();renderHUD();
 }
 
 /* ---------------- 背包 ---------------- */
@@ -2564,7 +2810,7 @@ function renderBag(b,f){
   b.querySelectorAll('[data-wear]').forEach(el=>el.onclick=()=>{
     const i=+el.dataset.wear,it=S.gear[i];const old=S.equip[it.slot];
     S.equip[it.slot]=it;S.gear.splice(i,1);if(old)S.gear.push(old);
-    save();renderSheet();renderHUD();toast('已装备 '+it.name);
+    checkAch(true);save();renderSheet();renderHUD();toast('已装备 '+it.name);
   });
   b.querySelectorAll('[data-sell]').forEach(el=>el.onclick=()=>{
     const i=+el.dataset.sell,it=S.gear[i];
@@ -2585,7 +2831,7 @@ function hatchEgg(){
   const keys=Object.keys(MOBS).filter(k=>MOBS[k].pet);
   const k=pick(keys);const m=MOBS[k];
   S.pets.push({mob:k,name:m.n,lv:Math.max(1,S.lv-2),qual:+(rand(.95,1.9)).toFixed(2),skills:[],exp:0});
-  save();toast('灵兽蛋孵化：'+m.n);renderSheet();renderHUD();
+  save();toast('灵兽蛋孵化：'+m.n);checkAch();renderSheet();renderHUD();
 }
 
 /* ---------------- 灵兽 ---------------- */
@@ -2682,7 +2928,9 @@ function renderShop(b){
     const k=el.dataset.buy,it=ITEMS[k];
     if(it.jade){if(S.jade<it.price)return toast('仙玉不足');S.jade-=it.price}
     else{if(S.gold<it.price)return toast('银两不足');S.gold-=it.price}
-    addItem(k,1);S.counts.buy=(S.counts.buy||0)+1;save();renderHUD();renderSheet();toast('购得 '+it.n);
+    addItem(k,1);S.counts.buy=(S.counts.buy||0)+1;
+    track('shop_buy',{item:k,currency:it.jade?'jade':'gold',price:it.price,lv:S.lv});
+    checkAch(true);save();renderHUD();renderSheet();toast('购得 '+it.n);
   });
   b.querySelectorAll('[data-forge]').forEach(el=>el.onclick=()=>forgeEquip(el.dataset.forge));
 }
@@ -2726,7 +2974,19 @@ function sideRowsHTML(){
 function renderDaily(b){
   const pts=dailyPts();
   const chests=[{p:30,n:'小宝箱'},{p:60,n:'中宝箱'},{p:100,n:'大宝箱'}];
-  b.innerHTML='<div class="card pad" style="margin-bottom:6px">'+
+  const signed=S.sign.last===today();
+  const si=signIdx();
+  const sr=SIGN_REWARDS[si];
+  b.innerHTML='<div class="card pad" style="margin-bottom:10px">'+
+    '<div style="display:flex;align-items:center;gap:10px">'+
+      '<div class="ico" style="width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-size:17px;color:#f6e2b0;background:rgba(217,180,108,.12);border:1px solid var(--line)">签</div>'+
+      '<div><div style="font-family:var(--serif);font-size:15px;color:#fbf2de;letter-spacing:2px">每日签到</div><div class="mini">连续 '+S.sign.streak+' 天 · 累计 '+S.sign.total+' 天</div></div>'+
+      '<button class="btn sm '+(signed?'dim':'gold')+'" id="signBtn" style="margin-left:auto" '+(signed?'disabled':'')+'>'+(signed?'今日已签':'签到')+'</button>'+
+    '</div>'+
+    '<div class="srow">'+SIGN_REWARDS.map((r,i)=>'<div class="sday '+(i===si?'on':'')+'">第 '+(i+1)+' 天</div>').join('')+'</div>'+
+    '<div class="mini" style="margin-top:8px">'+(signed?'今日已领：':'签到可得：')+signRwText(sr)+'</div>'+
+  '</div>'+
+  '<div class="card pad" style="margin-bottom:6px">'+
     '<div style="display:flex;align-items:baseline;gap:8px"><div style="font-family:var(--serif);font-size:34px;color:#f6e2b0;line-height:1">'+pts+'</div><div class="mini">/ 100 活跃度</div>'+
     '<div style="margin-left:auto;font-size:9px;color:#8b9a95">天亮时重记</div></div>'+
     '<div class="pbar" style="height:7px;margin-top:10px"><i style="width:'+pts+'%"></i></div>'+
@@ -2737,9 +2997,14 @@ function renderDaily(b){
   '<div class="h2">今日事项 <em>'+DAILY.filter(d=>(S.counts[d.id]||0)>=d.need).length+'/'+DAILY.length+'</em></div>'+
   DAILY.map(d=>{
     const c=S.counts[d.id]||0,ok=c>=d.need;
+    let act;
+    if(d.id==='sign')act=ok?'<span class="mini" style="color:#8fe0bd">已签</span>':'<button class="btn sm gold" id="signTask">签到</button>';
+    else act=ok?'<span class="mini" style="color:#8fe0bd">已完成</span>':'<button class="btn sm" data-go="'+d.id+'">前往</button>';
     return '<div class="row"><div class="ico">'+(ok?'✓':d.pt)+'</div><div class="main"><div class="nm">'+d.n+' <span class="tag '+(ok?'g':'')+'">'+Math.min(c,d.need)+'/'+d.need+'</span></div><div class="ds">'+d.d+'　活跃 +'+d.pt+'</div></div>'+
-    '<div class="rt">'+(ok?'<span class="mini" style="color:#8fe0bd">已完成</span>':'<button class="btn sm" data-go="'+d.id+'">前往</button>')+'</div></div>'
+    '<div class="rt">'+act+'</div></div>'
   }).join('')+sideRowsHTML();
+  const sb=b.querySelector('#signBtn');if(sb)sb.onclick=doSign;
+  const st=b.querySelector('#signTask');if(st)st.onclick=doSign;
   b.querySelectorAll('[data-chest]').forEach(el=>el.onclick=()=>{
     const i=+el.dataset.chest,c=chests[i];
     if(S.daily.claimed.includes(i))return toast('已领取');
@@ -3002,7 +3267,8 @@ function renderGuild(b){
     if(S.guild.contrib<it.cost)return toast('帮贡不足，先走两趟夜货');
     S.guild.contrib-=it.cost;S.guild.bought[it.id]=used+1;
     if(it.jade)S.jade+=it.q;else addItem(it.id,it.q);
-    save();renderSheet();renderHUD();toast('换了 '+it.n+' ×'+it.q);
+    if(it.jade)track('spend',{kind:'guild_jade',currency:'contrib',amount:it.cost,lv:S.lv});
+    checkAch(true);save();renderSheet();renderHUD();toast('换了 '+it.n+' ×'+it.q);
   });
 }
 function renderMount(b){
@@ -3045,7 +3311,10 @@ function renderSkill(b){
   b.querySelectorAll('[data-sk]').forEach(el=>el.onclick=()=>{
     const i=+el.dataset.sk,lv=S.skLv[i]||1,cost=260*lv*lv;
     if(S.gold<cost)return toast('银两不足');
-    S.gold-=cost;S.skLv[i]=lv+1;save();renderHUD();renderSheet();toast(SECTS[S.sect].skills[i].n+' · 第 '+(lv+1)+' 重');
+    S.gold-=cost;S.skLv[i]=lv+1;save();
+    track('spend',{kind:'skill',currency:'gold',amount:cost,skill:i});
+    if(!S.guide.seen.skill)tutAdvance('skill');
+    checkAch();renderHUD();renderSheet();toast(SECTS[S.sect].skills[i].n+' · 第 '+(lv+1)+' 重');
   });
 }
 
@@ -3076,6 +3345,7 @@ function startBattle(cfg){
   $('#battle').classList.remove('hidden');
   S.tab=null;$('#sheet').classList.remove('open');
   updateBars();
+  if(S.guide&&!S.guide.seen.battle)tutAdvance('battle');
 }
 function spawnWave(){
   const w=B.cfg.waves[B.wave]||[];
@@ -3460,6 +3730,7 @@ function returnFromBattle(){
   save();renderHUD();
   if(S.pendingEnding){S.pendingEnding=false;save();setTimeout(showEnding,450)}
   if(W.sc){updateQuest();drawMini()}
+  renderTutorial();
 }
 function checkWin(){
   if(!B||B.over)return true;
@@ -3500,6 +3771,9 @@ function winBattle(){
   const rw=cfg.rw||{};
   const lines=gainRewards(rw);
   if(cfg.onWin)try{cfg.onWin()}catch(e){console.error(e)}
+  S.wins=(S.wins||0)+1;
+  track('battle',{result:'win',title:cfg.title||'',scene:cfg.scene||S.scene,lv:S.lv});
+  checkAch();
   save();renderHUD();
   const next=cfg.next||null;
   const box=document.createElement('div');
@@ -3520,6 +3794,8 @@ function loseBattle(){
   if(B.over)return;
   B.over=true;
   sfx('lose');
+  S.lose=(S.lose||0)+1;
+  track('battle',{result:'lose',title:B.cfg.title||'',scene:B.cfg.scene||S.scene,lv:S.lv});
   if(B.cfg.onLose)try{B.cfg.onLose()}catch(e){console.error(e)}
   S.hp=Math.max(1,Math.round(stats().hp*.3));
   save();renderHUD();
@@ -3707,9 +3983,11 @@ function showCreate(){
     c.querySelector('#startBtn').onclick=()=>{
       S.sect=sel;S.name=pick(['沈知白','陈岁','许照','林晚','周砚','赵迟']);
       const st=stats();S.hp=st.hp;S.mp=st.mp;save();
+      track('create',{sect:sel,name:S.name,lv:1});
       c.classList.add('hidden');
       document.body.classList.remove('creating');
       buildPlayer();buildParty();renderHUD();renderWorld();
+      setTimeout(renderTutorial,700);
       toast('你从落霞镇走出来');
       setTimeout(()=>{
         modal('第一章 · 旧物','街尾有棵老槐树。树下坐着个下棋的老人。\n\n去和他说句话。',[{t:'过去',gold:1,fn:()=>{const n=sceneById('town').npcs.find(x=>x.id==='master');if(n)moveToPoint(n.x+24,n.y+26)}}]);
@@ -3754,6 +4032,7 @@ function boot(){
   if(!SECTS[S.sect])S.sect='jian';
   bindInput();
   setScene(S.scene,S.pos,true);
+  setTimeout(renderTutorial,900);
   initChat();
   weatherLoop();
   requestAnimationFrame(worldTick);
