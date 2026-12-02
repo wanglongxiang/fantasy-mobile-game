@@ -1,24 +1,25 @@
 /* 山河九渡 · 修行面板 */
 import { S } from '../../core/state.js';
 import { EQUIP_SLOTS } from '../../data/items.js';
-import { SECTS } from '../../data/sects.js';
+import { MOBS } from '../../data/mobs.js';
+import { canonicalSect, SECTS } from '../../data/sects.js';
 import { equipScore, equipTotals } from '../../systems/equipment.js';
 import { tutorialHelp } from '../../systems/guide.js';
-import { activePet, cultRow, stats, upgradeCult } from '../../systems/progression.js';
+import { activePet, cultRow, realmLabel, stats, upgradeCult } from '../../systems/progression.js';
 import { bonusLine, statLine, statTile } from '../format.js';
 import { eqIcon } from '../icons.js';
 import { openSheet } from '../sheet.js';
 import { setEquipFilter } from './equip.js';
 
 function renderChar(b){
-  const st=stats(),s=SECTS[S.sect],p=activePet(),eq=equipTotals();
+  const st=stats(),s=SECTS[canonicalSect(S.sect)]||SECTS.luoposhan,p=activePet(),eq=equipTotals();
   b.innerHTML=
   '<div class="card" style="height:148px;overflow:hidden;margin-bottom:12px;position:relative">'+
     '<div style="position:absolute;inset:0;background:url('+s.art+') center 5%/cover;opacity:.9"></div>'+
     '<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,10,15,.92),rgba(6,10,15,.35) 55%,rgba(6,10,15,.75))"></div>'+
     '<div style="position:absolute;left:16px;bottom:14px">'+
       '<div style="font-family:var(--serif);font-size:22px;letter-spacing:3px;color:#fbf2de">'+S.name+'</div>'+
-      '<div style="font-size:10px;color:#c9bb9a;margin-top:4px;letter-spacing:1px">'+s.name+' · 第 '+S.lv+' 重境界</div>'+
+      '<div style="font-size:10px;color:#c9bb9a;margin-top:4px;letter-spacing:1px">'+s.name+' · '+realmLabel(S.lv)+' · Lv.'+S.lv+'</div>'+
       '<div style="font-size:9.5px;color:#8fa39a;margin-top:5px">'+s.desc+'</div>'+
     '</div>'+
     '<div style="position:absolute;right:14px;top:14px;font-family:var(--serif);font-size:11px;letter-spacing:1px;color:#f6e2b0;border:1px solid var(--line);padding:3px 9px;border-radius:8px;background:rgba(0,0,0,.4)">斤两 '+Math.round(st.atk*2+st.def*1.6+st.hp*.22+st.spd*3)+'</div>'+
@@ -45,7 +46,7 @@ function renderChar(b){
     bonusLine('修','打坐修炼','攻 +'+Math.round(S.cult*2.2)+'　防 +'+Math.round(S.cult*1.5)+'　血 +'+Math.round(S.cult*10))+
     bonusLine('骑','坐骑喂养','血 +'+Math.round(S.mount*22)+'　速 +'+(S.mount*.5).toFixed(1))+
     bonusLine('宝','法宝淬炼','攻 +'+Math.round(S.art.kunlun*3)+'　防 +'+Math.round(S.art.qiankun*3)+'　血 +'+Math.round(S.art.taixu*26))+
-    bonusLine('兽',p?p.name:'灵兽未出战',p?'攻 +'+Math.round(p.lv*2.2*p.qual)+'　血 +'+Math.round(p.lv*8*p.qual)+'　暴 +2.0%':'出战灵兽后生效')+
+    bonusLine('兽',p?(MOBS[p.mob]?MOBS[p.mob].n:p.name):'灵兽未出战',p?'攻 +'+Math.round(p.lv*2.2*p.qual)+'　血 +'+Math.round(p.lv*8*p.qual)+'　暴 +2.0%':'出战灵兽后生效')+
     bonusLine('装','六合装备','攻 +'+Math.round(eq.atk)+'　防 +'+Math.round(eq.def)+'　血 +'+Math.round(eq.hp)+'　速 +'+Math.round(eq.spd)+'　暴 +'+(eq.crit*100).toFixed(1)+'%')+
   '</div>'+
   '<div class="h2">装备 · 六合 <em>评分 '+equipScore()+'</em></div>'+

@@ -2,13 +2,16 @@
 import { S } from '../core/state.js';
 import { sideState } from '../systems/npc.js';
 import { EQUIP_SLOTS } from './items.js';
+import { CHAPTER_STARTS } from './main.js';
 import { SIDE_QUESTS } from './quests.js';
 
+const CH2_START=CHAPTER_STARTS.main_02||0;
+const CH3_START=CHAPTER_STARTS.main_03||0;
 const ACH_CATS=['主线','战斗','养成','收集'];
 const ACHIEVEMENTS=[
-  {id:'first_step',cat:'主线',n:'初出茅庐',d:'走完第一章',rw:{gold:300},p:()=>[Math.min(S.main.idx,1),1]},
-  {id:'three_ch',cat:'主线',n:'山雨欲来',d:'走过三章主线',rw:{gold:600,items:{forge:2}},p:()=>[Math.min(S.main.idx,3),3]},
-  {id:'end_walk',cat:'主线',n:'山河故人',d:'走完十一章，进入终章',rw:{gold:2000,jade:30},p:()=>[S.ended?1:0,1]},
+  {id:'first_step',cat:'主线',n:'初出茅庐',d:'走完第一章',rw:{gold:300},p:()=>[Math.min(S.main.idx,CH2_START),CH2_START]},
+  {id:'three_ch',cat:'主线',n:'山雨欲来',d:'走进第三章',rw:{gold:600,items:{forge:2}},p:()=>[Math.min(S.main.idx,CH3_START),CH3_START]},
+  {id:'end_walk',cat:'主线',n:'山河故人',d:'走完三章，进入终章',rw:{gold:2000,jade:30},p:()=>[S.ended?1:0,1]},
   {id:'first_win',cat:'战斗',n:'首战告捷',d:'赢下第一场战斗',rw:{gold:200,items:{potion:2}},p:()=>[Math.min(S.wins,1),1]},
   {id:'twenty_win',cat:'战斗',n:'二十战',d:'累计赢下二十场战斗',rw:{gold:800,items:{stone:3}},p:()=>[Math.min(S.wins,20),20]},
   {id:'fifty_kill',cat:'战斗',n:'妖见愁',d:'累计击败五十只野物',rw:{gold:1200,items:{forge:3}},p:()=>[Math.min(S.counts.kill||0,50),50]},

@@ -1,4 +1,5 @@
 /* 山河九渡 · 静态数据聚合入口 */
+export * from './lore/index.js';
 export * from './sects.js';
 export * from './mobs.js';
 export * from './scenes.js';

@@ -3,6 +3,7 @@ import { sfx } from '../core/audio.js';
 import { save } from '../core/save.js';
 import { S } from '../core/state.js';
 import { $ } from '../core/util.js';
+import { L } from '../data/lore/index.js';
 import { doNpcAct } from '../systems/npc.js';
 import { finishEpilogue, mainEvent } from '../systems/quest.js';
 import { W, hideSay } from '../systems/world.js';
@@ -15,7 +16,7 @@ function talk(npc){
   S.counts.talk=(S.counts.talk||0)+1;
   if(S.epi===1&&npc.id==='master'){
     npc._met=true;
-    dlgState={lines:['铃挂了三天。','镇上的人路过，都要抬头看一眼。','你家长辈当年说，等他回来取。','现在，轮到你了。'],i:0,npc,epi:true};
+    dlgState={lines:L('meta.epilogue.lines',[]).slice(),i:0,npc,epi:true};
     showDlg(npc.n);
     return;
   }
@@ -41,9 +42,11 @@ function showDlg(who){
       el.style.display='none';dlgState=null;
       document.body.classList.remove('dlging');
       save();
+      const before=S.main.idx;
       mainEvent('talk',st.npc.id);
+      const advanced=S.main.idx!==before;
       if(st.epi){finishEpilogue();return}
-      if(st.npc.act)doNpcAct(st.npc);
+      if(!advanced&&st.npc.act)doNpcAct(st.npc);
     }else typeText(st.lines[st.i]);
   };
 }

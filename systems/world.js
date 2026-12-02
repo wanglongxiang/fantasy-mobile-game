@@ -4,8 +4,9 @@ import { save } from '../core/save.js';
 import { sceneById, stageSize } from '../core/scene.js';
 import { S } from '../core/state.js';
 import { $, clamp, rand } from '../core/util.js';
+import { L } from '../data/lore/index.js';
 import { MOBS } from '../data/mobs.js';
-import { SECTS } from '../data/sects.js';
+import { canonicalSect, SECTS } from '../data/sects.js';
 import { closeDlg, dlgState, talk } from '../ui/dialogue.js';
 import { renderHUD } from '../ui/hud.js';
 import { openSheet } from '../ui/sheet.js';
@@ -14,7 +15,7 @@ import { B, startBattle } from './battle.js';
 import { chatSystem } from './chat.js';
 import { renderTutorial, tutAdvance } from './guide.js';
 import { sideEvent } from './npc.js';
-import { stats } from './progression.js';
+import { battleExp, stats } from './progression.js';
 import { mainEvent, updateQuest } from './quest.js';
 import { setWeather } from './weather.js';
 
@@ -197,11 +198,12 @@ function setEnt(el,x,y){
 }
 function buildPlayer(){
   if(W.pl){W.pl.remove();W.pl=null}
-  const s=SECTS[S.sect];
-  const robe={jian:'#b9cfdd',yin:'#c3dbc9',fa:'#cfc2e2',shou:'#dcc3a5'}[S.sect];
-  const trim={jian:'#4a6478',yin:'#48705c',fa:'#6a558c',shou:'#7a5636'}[S.sect];
-  const hair={jian:'#23262b',yin:'#2b2a26',fa:'#2a2630',shou:'#2e2720'}[S.sect];
-  const weapon={jian:'sword',yin:'none',fa:'staff',shou:'none'}[S.sect];
+  const sid=canonicalSect(S.sect);
+  const s=SECTS[sid]||SECTS.luoposhan;
+  const robe={fengxuemiao:'#b9cfdd',guanhushuyuan:'#c3dbc9',baiyujing:'#cfc2e2',luoposhan:'#dcc3a5'}[sid]||'#dcc3a5';
+  const trim={fengxuemiao:'#4a6478',guanhushuyuan:'#48705c',baiyujing:'#6a558c',luoposhan:'#7a5636'}[sid]||'#7a5636';
+  const hair={fengxuemiao:'#23262b',guanhushuyuan:'#2b2a26',baiyujing:'#2a2630',luoposhan:'#2e2720'}[sid]||'#2e2720';
+  const weapon={fengxuemiao:'sword',guanhushuyuan:'none',baiyujing:'staff',luoposhan:'none'}[sid]||'none';
   const el=document.createElement('div');
   el.className='ent ply'+(S.mountOn?' mounted':'');
   el.id='ply';
@@ -269,7 +271,7 @@ function startMobBattle(m){
   const d=MOBS[m.key];
   W.paused=true;
   startBattle({title:W.sc.n+' · 野外',sub:'遇到 '+d.n,scene:W.sc.id,waves:[[{key:m.key,lv:m.lv}]],
-    rw:{exp:Math.round(32+m.lv*12),gold:Math.round(38+m.lv*12),items:Math.random()<.34?{forge:1}:{}},
+    rw:{exp:battleExp(m.lv),gold:Math.round(38+m.lv*12),items:Math.random()<.34?{forge:1}:{}},
     onWin:()=>{
       S.counts.kill=(S.counts.kill||0)+1;
       m.dead=true;if(m.el)m.el.classList.add('dead');
@@ -293,9 +295,13 @@ function buildParty(){
   (S.party||[]).forEach((p,i)=>{
     const el=document.createElement('div');
     el.className='ent allyEnt';
-    const robe=p.sect==='yin'?'#c3dbc9':'#b9cfdd',trim=p.sect==='yin'?'#48705c':'#4a6478',hair=p.sect==='yin'?'#2b2a26':'#23262b';
-    el.innerHTML='<div class="sh"></div><div class="figwrap">'+figureSVG({robe,trim,hair,w:50,weapon:p.sect==='yin'?'none':'sword',female:p.sect==='yin'?1:0})+'</div>';
-    el.onclick=ev=>{ev.stopPropagation();toast(p.n+'：跟上，别掉队。')};
+    const sid=canonicalSect(p.sect);
+    const robe=sid==='guanhushuyuan'?'#c3dbc9':sid==='baiyujing'?'#cfc2e2':sid==='luoposhan'?'#dcc3a5':'#b9cfdd';
+    const trim=sid==='guanhushuyuan'?'#48705c':sid==='baiyujing'?'#6a558c':sid==='luoposhan'?'#7a5636':'#4a6478';
+    const hair=sid==='guanhushuyuan'?'#2b2a26':sid==='baiyujing'?'#2a2630':sid==='luoposhan'?'#2e2720':'#23262b';
+    const name=L('characters.'+(p.id||'')+'.name',p.n||'');
+    el.innerHTML='<div class="sh"></div><div class="figwrap">'+figureSVG({robe,trim,hair,w:50,weapon:sid==='fengxuemiao'?'sword':'none',female:sid==='guanhushuyuan'?1:0})+'</div>';
+    el.onclick=ev=>{ev.stopPropagation();toast(name+'：跟上，别掉队。')};
     entsBox().appendChild(el);setEnt(el,W.px-30-i*26,W.py+8+i*8);
     W.party.push({x:W.px-30-i*26,y:W.py+8+i*8,el});
   });
@@ -304,8 +310,10 @@ function buildParty(){
 function renderPartyHUD(){
   const box=$('#party');if(!box)return;
   box.innerHTML=(S.party||[]).map(p=>{
-    const sec=SECTS[p.sect]||SECTS.jian;
-    return '<div class="pm" style="background-image:url('+sec.art+')"><span>'+p.n+'</span></div>';
+    const sid=canonicalSect(p.sect);
+    const sec=SECTS[sid]||SECTS.luoposhan;
+    const name=L('characters.'+(p.id||'')+'.name',p.n||'');
+    return '<div class="pm" style="background-image:url('+sec.art+')"><span>'+name+'</span></div>';
   }).join('');
 }
 function updateParty(dt){

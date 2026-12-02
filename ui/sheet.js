@@ -27,7 +27,7 @@ const SHEET_META={
   char:['修行','CULTIVATION'],bag:['行囊','INVENTORY'],pet:['灵兽','SPIRIT BEASTS'],
   shop:['坊市','MARKET'],daily:['日程','DAILY SCHEDULE'],fight:['挑战','CHALLENGE'],
   sect:['师门差遣','SECT MISSIONS'],seal:['封妖','SEAL DEMONS'],dungeon:['秘境','DUNGEONS'],
-  arena:['擂台','ARENA'],map:['山河舆图','WORLD MAP'],guild:['漕河帮','GUILD'],
+  arena:['擂台','ARENA'],map:['山河舆图','WORLD MAP'],guild:['落魄山','GUILD'],
   mount:['马厩','STABLE'],skill:['门派武学','SKILLS'],forge:['铁匠铺','FORGE'],ach:['成就','ACHIEVEMENTS'],
   task:['任务','QUESTS'],equip:['装备','EQUIPMENT']
 };

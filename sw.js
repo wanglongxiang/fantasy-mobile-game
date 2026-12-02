@@ -1,5 +1,5 @@
 /* 山河九渡 · 离线缓存 */
-const VERSION = 'jz-cache-v3';
+const VERSION = 'jz-cache-v4';
 const CORE = [
   './',
   './index.html',
@@ -22,6 +22,17 @@ const CORE = [
   './data/guild.js',
   './data/index.js',
   './data/items.js',
+  './data/lore/index.js',
+  './data/lore/packs/jianlai/assets.js',
+  './data/lore/packs/jianlai/chapters.js',
+  './data/lore/packs/jianlai/characters.js',
+  './data/lore/packs/jianlai/geography.js',
+  './data/lore/packs/jianlai/meta.js',
+  './data/lore/packs/jianlai/mobs.js',
+  './data/lore/packs/jianlai/realms.js',
+  './data/lore/packs/jianlai/sects.js',
+  './data/lore/packs/jianlai/skills.js',
+  './data/lore/packs/jianlai/terms.js',
   './data/main.js',
   './data/mobs.js',
   './data/quests.js',

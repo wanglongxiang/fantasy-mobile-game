@@ -8,7 +8,8 @@ import { $, clamp, pick, rand } from '../core/util.js';
 import { ITEMS } from '../data/items.js';
 import { MOBS } from '../data/mobs.js';
 import { SCENES } from '../data/scenes.js';
-import { SECTS } from '../data/sects.js';
+import { L } from '../data/lore/index.js';
+import { canonicalSect, SECTS } from '../data/sects.js';
 import { renderHUD } from '../ui/hud.js';
 import { openSheet } from '../ui/sheet.js';
 import { modal, toast } from '../ui/toast.js';
@@ -54,7 +55,7 @@ function spawnWave(){
 }
 function renderBattleShell(){
   const cfg=B.cfg;
-  const s=SECTS[S.sect];
+  const s=SECTS[canonicalSect(S.sect)];
   const sc=SCENES.find(x=>x.id===cfg.scene)||curScene();
   const canCatch=B.enemies.some(e=>MOBS[e.key]&&MOBS[e.key].pet)&&!B.enemies.some(e=>MOBS[e.key]&&MOBS[e.key].boss);
   const html=
@@ -116,20 +117,23 @@ function renderEnemies(){
   });
 }
 function renderField(){
-  const s=SECTS[S.sect],p=activePet();
+  const sid=canonicalSect(S.sect);
+  const s=SECTS[sid]||SECTS.luoposhan,p=activePet();
   const allies=(S.party||[]).map(x=>{
-    const art=SECTS[x.sect]?SECTS[x.sect].art:SECTS.jian.art;
-    return '<div class="ally" style="background-image:url('+art+')"><span>'+x.n+'</span></div>';
+    const asid=canonicalSect(x.sect);
+    const art=SECTS[asid]?SECTS[asid].art:SECTS.luoposhan.art;
+    const name=L('characters.'+(x.id||'')+'.name',x.n||'');
+    return '<div class="ally" style="background-image:url('+art+')"><span>'+name+'</span></div>';
   }).join('');
   $('#field').innerHTML=
   (allies?'<div class="allies" id="allies">'+allies+'</div>':'')+
   '<div class="hero" id="hero"><div class="spr" style="background-image:url('+s.art+')"></div>'+
     '<div class="hinfo"><div class="hname">'+S.name+'</div>'+
     '<div class="hbars"><div class="bar hp"><i id="bpHp"></i></div><div class="bar mp"><i id="bpMp"></i></div></div></div></div>'+
-  (p?'<div class="petSide" id="petSide"><div class="spr" style="background-image:url('+MOBS[p.mob].art+')"></div><span>'+p.name+'</span></div>':'');
+  (p?'<div class="petSide" id="petSide"><div class="spr" style="background-image:url('+MOBS[p.mob].art+')"></div><span>'+(MOBS[p.mob]?MOBS[p.mob].n:p.name)+'</span></div>':'');
 }
 function renderSkills(){
-  const sk=SECTS[S.sect].skills;
+  const sk=SECTS[canonicalSect(S.sect)].skills;
   $('#skills').innerHTML=sk.map((k,i)=>
     '<button class="sk" data-sk="'+i+'"><span class="si">'+k.i+'</span><span class="sn">'+k.n+'</span><span class="sc">'+k.mp+'</span></button>'
   ).join('');
@@ -137,7 +141,7 @@ function renderSkills(){
   refreshSkillState();
 }
 function refreshSkillState(){
-  const sk=SECTS[S.sect].skills;if(!B)return;
+  const sk=SECTS[canonicalSect(S.sect)].skills;if(!B)return;
   $('#skills').querySelectorAll('.sk').forEach((el,i)=>{
     el.classList.toggle('noMp',B.p.mp<sk[i].mp);
   });
@@ -228,7 +232,7 @@ function playerAct(ski){
     return;
   }
   const st=stats();
-  const sk=SECTS[S.sect].skills;
+  const sk=SECTS[canonicalSect(S.sect)].skills;
   const isBasic=ski<0;
   const cost=isBasic?0:sk[ski].mp;
   if(!isBasic&&B.p.mp<cost)return toast('法力不足');
@@ -252,7 +256,6 @@ function playerAct(ski){
     }else if(s.t==='buff'){
       B.p.buffs[s.buff==='atk'?'atk':'def']={t:3,v:s.buff==='atk'?.35:.4};
       floatText(s.buff==='atk'?'攻击提升':'护体真气','#f6e2b0',15,'hero');
-      if(S.sect==='shou'){B.p.hp=Math.min(st.hp,B.p.hp+Math.round(st.atk*.8));}
     }else{
       const pw=(isBasic?1:s.pw)*(1+(S.skLv[isBasic?0:ski]-1)*.06);
       const opts={atkBuff:B.p.buffs.atk?B.p.buffs.atk.v:0,crit:isBasic?0:.05};
@@ -511,10 +514,10 @@ function autoTick(){
   if(!B||!B.auto||B.busy||B.over)return;
   setTimeout(()=>{
     if(!B||!B.auto||B.busy||B.over)return;
-    const sk=SECTS[S.sect].skills;
+    const sk=SECTS[canonicalSect(S.sect)].skills;
     let best=-1;
     for(let i=sk.length-1;i>=0;i--){if(sk[i].t==='atk'&&B.p.mp>=sk[i].mp){best=i;break}}
-    if(B.p.hp<stats().hp*.4&&S.sect==='yin'&&B.p.mp>=sk[1].mp)best=1;
+    if(B.p.hp<stats().hp*.4&&canonicalSect(S.sect)==='guanhushuyuan'&&B.p.mp>=sk[1].mp)best=1;
     playerAct(best);
   },500);
 }
@@ -537,7 +540,7 @@ function tryCatch(){
     const box=document.createElement('div');box.className='result';
     box.innerHTML='<div class="box"><div style="font-size:9px;letter-spacing:5px;color:#8fe0bd">CAPTURED</div>'+
       '<h3 style="font-size:23px">结契成功</h3><div class="line"></div>'+
-      '<div style="font-size:13px;color:#f0e4cc">'+p.name+'　资质 '+p.qual.toFixed(2)+'</div>'+
+      '<div style="font-size:13px;color:#f0e4cc">'+(MOBS[p.mob]?MOBS[p.mob].n:p.name)+'　资质 '+p.qual.toFixed(2)+'</div>'+
       '<div class="mini" style="margin-top:8px">已收入灵兽栏，可出战助你</div><div class="line"></div>'+
       '<button class="btn jade wide" id="capBtn">查看灵兽</button></div>';
     $('#battle').appendChild(box);

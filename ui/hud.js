@@ -2,13 +2,13 @@
 import { audioOn } from '../core/audio.js';
 import { S } from '../core/state.js';
 import { $, fmt } from '../core/util.js';
-import { SECTS } from '../data/sects.js';
-import { expNeed, stats } from '../systems/progression.js';
+import { canonicalSect, SECTS } from '../data/sects.js';
+import { expNeed, MAX_LV, stats } from '../systems/progression.js';
 import { renderEntryBadges } from './home.js';
 
 function renderHUD(){
   const st=stats();
-  const s=SECTS[S.sect];
+  const s=SECTS[canonicalSect(S.sect)]||SECTS.luoposhan;
   $('#tName').textContent=S.name;
   $('#tSect').textContent=s.name;
   $('#avLv').textContent='Lv.'+S.lv;
@@ -21,7 +21,7 @@ function renderHUD(){
   $('#mpTxt').textContent=Math.round(S.mp)+' / '+st.mp;
   $('#cGold').textContent=fmt(S.gold);
   $('#cJade').textContent=fmt(S.jade);
-  $('#expFill').style.width=(S.exp/expNeed(S.lv)*100)+'%';
+  $('#expFill').style.width=(S.lv>=MAX_LV?100:S.exp/expNeed(S.lv)*100)+'%';
   const mb=$('#mountBtn');
   if(mb){
     mb.classList.toggle('on',!!S.mountOn);

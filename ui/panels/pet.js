@@ -20,13 +20,13 @@ function renderPet(b){
         '<div style="font-size:10px;color:#b9c2ba;margin-top:6px;line-height:1.8">把它打到三成血以下，再按「捕捉」。\n资质好的，跟得久。</div>'+
       '</div>'+
     '</div>'+
-    '<button class="btn gold wide lg" id="toWild">去青竹涧找一只</button>'+
+    '<button class="btn gold wide lg" id="toWild">去龙脊山找一只</button>'+
     '<div class="h2">可结契妖兽</div>'+
     Object.keys(MOBS).filter(k=>MOBS[k].pet).slice(0,4).map(k=>
       '<div class="row"><div class="ico" style="background:url('+MOBS[k].art+') center 35%/cover;color:transparent;'+(MOBS[k].tint?'filter:'+MOBS[k].tint:'')+'">·</div>'+
       '<div class="main"><div class="nm">'+MOBS[k].n+'</div><div class="ds">出没于 Lv.'+MOBS[k].lv+' 以上地界</div></div>'+
       '<div class="rt"><span class="tag">可结契</span></div></div>').join('');
-    b.querySelector('#toWild').onclick=()=>{closeSheet();travelTo('bamboo',640,1000);toast('竹涧里有的是妖')};
+    b.querySelector('#toWild').onclick=()=>{closeSheet();travelTo('bamboo',640,1000);toast('龙脊山里有的是妖')};
     return;
   }
   const p=S.pets[S.petOn];
@@ -35,7 +35,7 @@ function renderPet(b){
       '<div style="height:172px;background:url('+MOBS[p.mob].art+') center 30%/cover;position:relative">'+
         '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,15,.15),rgba(6,10,15,.92))"></div>'+
         '<div style="position:absolute;left:16px;bottom:12px">'+
-          '<div style="font-family:var(--serif);font-size:22px;letter-spacing:3px;color:#fbf2de">'+p.name+'</div>'+
+          '<div style="font-family:var(--serif);font-size:22px;letter-spacing:3px;color:#fbf2de">'+(MOBS[p.mob]?MOBS[p.mob].n:p.name)+'</div>'+
           '<div style="font-size:10px;color:#c9bb9a;margin-top:3px">Lv.'+p.lv+'　资质 '+p.qual.toFixed(2)+'　凶性 '+Math.round(p.lv*6*p.qual)+'</div>'+
         '</div>'+
         '<div style="position:absolute;right:12px;top:12px;font-size:9px;padding:3px 8px;border-radius:7px;background:rgba(0,0,0,.55);border:1px solid var(--line);color:#f6e2b0">出战中</div>'+
@@ -52,7 +52,7 @@ function renderPet(b){
   '<div class="h2">灵兽栏 <em>'+S.pets.length+'/8</em></div>'+
   S.pets.map((x,i)=>
     '<div class="row"><div class="ico" style="background-image:url('+MOBS[x.mob].art+');background-size:cover;background-position:center 35%;color:transparent;'+(MOBS[x.mob].tint?'filter:'+MOBS[x.mob].tint:'')+'">·</div>'+
-    '<div class="main"><div class="nm">'+x.name+' <span class="tag '+(x.qual>1.5?'p':x.qual>1.2?'b':'')+'">资质 '+x.qual.toFixed(2)+'</span></div>'+
+    '<div class="main"><div class="nm">'+(MOBS[x.mob]?MOBS[x.mob].n:x.name)+' <span class="tag '+(x.qual>1.5?'p':x.qual>1.2?'b':'')+'">资质 '+x.qual.toFixed(2)+'</span></div>'+
     '<div class="ds">Lv.'+x.lv+'　'+(x.skills.length?x.skills.join(' · '):'无技能')+'</div></div>'+
     '<div class="rt"><button class="btn sm '+(S.petOn===i?'dim':'gold')+'" data-on="'+i+'">'+(S.petOn===i?'出战中':'出战')+'</button></div></div>'
   ).join('');

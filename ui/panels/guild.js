@@ -24,8 +24,8 @@ function renderGuild(b){
   const roster=GUILD_MEMBERS.concat([{n:S.name,t:guildRank(S.guild.contrib),c:S.guild.contrib,d:'你。',me:true}])
     .sort((a,b)=>b.c-a.c);
   b.innerHTML='<div class="card pad" style="margin-bottom:12px">'+
-    '<div style="display:flex;align-items:center;gap:12px"><div class="ico" style="width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-family:var(--serif);font-size:20px;color:#f6e2b0;background:rgba(217,180,108,.12);border:1px solid var(--line)">漕</div>'+
-    '<div><div style="font-family:var(--serif);font-size:17px;letter-spacing:2px;color:#fbf2de">漕河帮 · '+guildRank(S.guild.contrib)+'</div>'+
+    '<div style="display:flex;align-items:center;gap:12px"><div class="ico" style="width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-family:var(--serif);font-size:20px;color:#f6e2b0;background:rgba(217,180,108,.12);border:1px solid var(--line)">落</div>'+
+    '<div><div style="font-family:var(--serif);font-size:17px;letter-spacing:2px;color:#fbf2de">落魄山 · '+guildRank(S.guild.contrib)+'</div>'+
     '<div class="mini" style="margin-top:3px">帮众不问你从哪来，只问你敢不敢走夜路。</div></div></div>'+
     '<div style="display:flex;gap:16px;margin-top:12px"><div><div class="mini">贡献</div><div style="font-family:var(--serif);font-size:21px;color:#f6e2b0">'+S.guild.contrib+'</div></div>'+
     '<div><div class="mini">帮中位次</div><div style="font-family:var(--serif);font-size:21px;color:#f6e2b0">'+lv+' 等</div></div>'+

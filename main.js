@@ -1,13 +1,13 @@
 /* 山河九渡 · 应用入口与启动 */
 import { auToggle } from './core/audio.js';
-import { save } from './core/save.js';
+import { defaultParty, save } from './core/save.js';
 import { sceneById } from './core/scene.js';
 import { S } from './core/state.js';
 import { $ } from './core/util.js';
 import { MAIN } from './data/main.js';
 import { MOBS } from './data/mobs.js';
 import { SCENES } from './data/scenes.js';
-import { SECTS } from './data/sects.js';
+import { canonicalSect, SECTS } from './data/sects.js';
 import { B, startBattle } from './systems/battle.js';
 import { chatOpen, initChat, renderChat, setChatFilter, toggleChat } from './systems/chat.js';
 import { startDungeon } from './systems/dungeon.js';
@@ -49,12 +49,14 @@ function boot(){
   if(!S.mp||S.mp>st0.mp)S.mp=st0.mp;
   if(!S.counts)S.counts={};
   if(!S.main)S.main={idx:0,prog:0,ready:false};
+  S.main.idx=Math.max(0,Math.min(MAIN.length,Number(S.main.idx)||0));
+  if(S.main.idx>=MAIN.length)S.ended=true;
   if(S.main.ready==null)S.main.ready=false;
-  if(!S.party)S.party=[{n:'谢临',sect:'jian'},{n:'阿箬',sect:'yin'}];
+  if(!S.party||!S.party.length)S.party=defaultParty();
   if(S.pos==null)S.pos={x:500,y:1060};
   if(S.scene==='city')S.scene='town';
   if(S.scene==='sea')S.scene='ferry';
-  if(!SECTS[S.sect])S.sect='jian';
+  S.sect=canonicalSect(S.sect);
   renderHomeUI();
   bindInput();
   setScene(S.scene,S.pos,true);

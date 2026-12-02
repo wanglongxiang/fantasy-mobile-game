@@ -1,6 +1,7 @@
 /* 山河九渡 · 师门差遣 */
 import { sceneById } from '../core/scene.js';
 import { S } from '../core/state.js';
+import { L } from '../data/lore/index.js';
 import { MOBS } from '../data/mobs.js';
 import { SCENES } from '../data/scenes.js';
 import { closeSheet, openSheet } from '../ui/sheet.js';
@@ -33,7 +34,7 @@ function renderSect(b){
   '</div>'+
   '<button class="btn gold wide lg" id="doSect">前往应战</button>')+
   '<div class="h2">师门说明</div>'+
-  '<div class="mini" style="line-height:2;padding:0 4px">每环需击败指定妖兽。二十环为一轮，走完一轮，陈守拙会在账本上记一笔。\n手上功夫，还得自己练。</div>'+
+  '<div class="mini" style="line-height:2;padding:0 4px">每环需击败指定妖兽。二十环为一轮，走完一轮，'+L('characters.master.name','先生')+'会在账本上记一笔。\n手上功夫，还得自己练。</div>'+
   '<div class="grid3" style="grid-template-columns:repeat(3,1fr);margin-top:14px">'+
     '<button class="btn sm" data-link="skill">武学</button>'+
     '<button class="btn sm" data-link="char">修炼</button>'+
@@ -57,7 +58,7 @@ function renderSect(b){
             const rx=110+S.sectQ.idx*24,rg=160+S.sectQ.idx*30;
             addExp(rx);S.gold+=rg;S.guild.contrib++;S.sectQ.idx++;S.sectQ.prog=0;S.sectQ.done++;
             toast('师门第 '+S.sectQ.idx+' 环，交了差');
-            if(S.sectQ.idx>=20)setTimeout(()=>modal('师门二十环 · 圆满','二十环走完，天也黑了。\n陈守拙把账本合上，说了一句：还行。'),600);
+            if(S.sectQ.idx>=20)setTimeout(()=>modal('师门二十环 · 圆满','二十环走完，天也黑了。\n'+L('characters.master.name','先生')+'把账本合上，说了一句：还行。'),600);
           }
         }});
     },760);

@@ -3,7 +3,7 @@ import { save } from '../../core/save.js';
 import { S } from '../../core/state.js';
 import { track } from '../../core/track.js';
 import { fmt } from '../../core/util.js';
-import { SECTS } from '../../data/sects.js';
+import { canonicalSect, SECTS } from '../../data/sects.js';
 import { checkAch } from '../../systems/achievements.js';
 import { tutAdvance } from '../../systems/guide.js';
 import { renderHUD } from '../hud.js';
@@ -11,8 +11,9 @@ import { renderSheet } from '../sheet.js';
 import { toast } from '../toast.js';
 
 function renderSkill(b){
-  const sk=SECTS[S.sect].skills;
-  b.innerHTML='<div class="mini" style="padding:0 2px 10px">'+SECTS[S.sect].name+'的武学。练一遍，手熟一分。</div>'+
+  const sect=SECTS[canonicalSect(S.sect)]||SECTS.luoposhan;
+  const sk=sect.skills;
+  b.innerHTML='<div class="mini" style="padding:0 2px 10px">'+sect.name+'的武学。练一遍，手熟一分。</div>'+
   sk.map((k,i)=>{
     const lv=S.skLv[i]||1,cost=260*lv*lv;
     return '<div class="row"><div class="ico" style="font-family:var(--serif)">'+k.i+'</div>'+
@@ -27,7 +28,7 @@ function renderSkill(b){
     S.gold-=cost;S.skLv[i]=lv+1;save();
     track('spend',{kind:'skill',currency:'gold',amount:cost,skill:i});
     if(!S.guide.seen.skill)tutAdvance('skill');
-    checkAch();renderHUD();renderSheet();toast(SECTS[S.sect].skills[i].n+' · 第 '+(lv+1)+' 重');
+    checkAch();renderHUD();renderSheet();toast((SECTS[canonicalSect(S.sect)]||SECTS.luoposhan).skills[i].n+' · 第 '+(lv+1)+' 重');
   });
 }
 

@@ -1,6 +1,7 @@
 /* 山河九渡 · NPC 交互与支线 */
 import { save } from '../core/save.js';
 import { S } from '../core/state.js';
+import { L } from '../data/lore/index.js';
 import { MAIN } from '../data/main.js';
 import { SIDE_QUESTS } from '../data/quests.js';
 import * as questApi from '../services/quest.js';
@@ -29,7 +30,8 @@ function doNpcAct(npc){
   if(a==='seal')return openSheet('seal');
   if(a==='ghost')return askGhost();
   if(a==='duel'){
-    if(S.main.ready||!MAIN[S.main.idx]||MAIN[S.main.idx].k!=='duel')return;
+    const step=MAIN[S.main.idx];
+    if(S.main.ready||!step||step.k!=='duel'||step.who!==npc.id)return;
     return duelNpc(npc);
   }
   if(a==='side')return sideTalk(npc);
@@ -82,12 +84,12 @@ function sideTalk(npc){
   return modal(q.n,q.intro+'\n\n进度：'+st.prog+' / '+q.need,[{t:'知道了'}]);
 }
 function askGhost(){
-  modal('夜巡抓鬼','钟九把一盏旧灯笼递过来。\n“走十轮。撑不住就说。”',[
+  modal('夜巡抓鬼',L('characters.ghost.name','陈暖树')+'把一盏旧灯笼递过来。\n“走十轮。撑不住就说。”',[
     {t:'跟他走',gold:1,fn:()=>startGhost()},
     {t:'改日'}]);
 }
 function duelNpc(npc){
-  startBattle({title:'山门验才 · '+npc.n,sub:'第三关',scene:S.scene,waves:[[arenaDef(npc.n,S.lv+2)]],
+  startBattle({title:'问剑 · '+npc.n,sub:'真珠山 · 一场',scene:S.scene,waves:[[arenaDef(npc.n,S.lv+2)]],
     rw:{exp:120+S.lv*20,gold:160,jade:6},
     onWin:()=>{mainEvent('duel',npc.id);toast('他把剑收回鞘里');},
     onLose:()=>toast('他留了手。')});

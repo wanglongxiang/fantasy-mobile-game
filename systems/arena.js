@@ -10,7 +10,7 @@ import { addItem } from './progression.js';
 import { mainEvent } from './quest.js';
 
 function duelDef(foe,lv,scale){
-  const sec=SECTS[foe.sect]||SECTS.jian;
+  const sec=SECTS[foe.sect]||SECTS.luoposhan;
   const k=1+(lv-1)*.18;
   const mul=foe.ai==='turtle'?1.12:foe.ai==='aggr'?.94:1;
   return {n:foe.n,art:sec.art,lv,ai:foe.ai,

@@ -4,7 +4,7 @@ import { ART } from '../core/util.js';
 const DUNGEONS=[
   {id:'d1',n:'青竹旧道',d:'竹子长得比人快。旧道上还留着前年没扫的叶子。',lv:8,art:ART+'scene_bamboo.jpg',mobs:['wolf','snake','plant'],boss:'plant',rw:{exp:620,gold:800,items:{forge:2,stone:3}}},
   {id:'d2',n:'雪下石室',d:'雪把门埋了。推开门，里头反倒比外头暖。',lv:20,art:ART+'scene_snow.jpg',mobs:['wolfsnow','stone'],boss:'stone',rw:{exp:1500,gold:1700,items:{forge:3,stone:4}}},
-  {id:'d3',n:'火脉深处',d:'越往里走，越听得见自己的心跳。',lv:32,art:ART+'scene_demon.jpg',mobs:['fire','ghostking'],boss:'fire',rw:{exp:3200,gold:3600,items:{forge:5,stone:6,wash:1}}}
+  {id:'d3',n:'火脉深处',d:'越往里走，越听得见自己的心跳。',lv:28,art:ART+'scene_demon.jpg',mobs:['fire','ghostking'],boss:'fire',rw:{exp:3200,gold:3600,items:{forge:5,stone:6,wash:1}}}
 ];
 const SIDE_QUESTS=[
   {id:'bridge',n:'断桥',scene:'luoyan',npc:'shishu',need:3,kill:['wolf','stone','snake'],
