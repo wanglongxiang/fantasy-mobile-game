@@ -49,6 +49,7 @@
 - 雨、雪、雾、沙、灰、花瓣 Canvas 粒子；远山视差层、场景淡入淡出
 - 全部排版、字阶、动效
 - PWA 图标 `assets/icon-192.png`、`assets/icon-512.png` 由本地脚本按项目配色绘制，无外部素材
+- 分享卡片 `assets/og-image.jpg` 由 `assets/art/scene_city.jpg` 裁切加字生成
 
 ## 4. 版权与使用
 

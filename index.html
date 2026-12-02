@@ -11,6 +11,20 @@
 <meta name="apple-mobile-web-app-title" content="山河九渡">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <title>山河九渡 · 落霞少年</title>
+<meta name="description" content="从落霞镇出发，走完十一章主线。可安装、可离线的单文件国风仙侠网页游戏。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="山河九渡 · 落霞少年">
+<meta property="og:title" content="山河九渡 · 落霞少年">
+<meta property="og:description" content="从落霞镇出发，走完十一章主线。可安装、可离线的单文件国风仙侠网页游戏。">
+<meta property="og:url" content="https://wanglongxiang.github.io/fantasy-mobile-game/">
+<meta property="og:image" content="https://wanglongxiang.github.io/fantasy-mobile-game/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="山河九渡 · 落霞少年">
+<meta name="twitter:description" content="从落霞镇出发，走完十一章主线。可安装、可离线的单文件国风仙侠网页游戏。">
+<meta name="twitter:image" content="https://wanglongxiang.github.io/fantasy-mobile-game/assets/og-image.jpg">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#04070b;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;color:#eae0cb;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
@@ -692,8 +706,30 @@ const SCENES=[
  ],
  portals:[{x:60,y:1000,to:'town',tx:840,ty:1080,n:'西 · 落霞镇'},
    {x:940,y:900,to:'peach',tx:200,ty:900,n:'东 · 桃花坞'},
-   {x:520,y:670,to:'snow',tx:545,ty:1160,n:'北 · 寒山'}],
+   {x:520,y:670,to:'luoyan',tx:520,ty:1160,n:'北 · 落雁峡'}],
  mobs:[{key:'wolf',n:3,zone:[600,760,930,1150]},{key:'snake',n:2,zone:[470,700,760,950]},{key:'plant',n:1,zone:[700,900,900,1150]}]},
+
+{id:'luoyan',n:'落雁峡',en:'FALLEN GOOSE GORGE',art:ART+'scene_snow.jpg',lv:6,town:0,w:1000,h:1330,weather:'mist',
+ d:'两山夹着一线天，石上结着薄霜。雁过这里，也要落一落。',
+ q:'石叔说：桥修了三回，水冲了三回。',
+ amb:'峡风穿石而过，像有人在低声数数。',
+ spawn:{x:520,y:1160},bounds:{x1:60,y1:660,x2:945,y2:1270},
+ obstacles:[{x:360,y:780,w:180,h:80},{x:640,y:1040,w:150,h:70}],
+ props:[{t:'rock',x:250,y:900},{t:'rock',x:780,y:860},{t:'pine',x:150,y:1100},{t:'banner',x:520,y:760,c:'#6a5a3a'},
+   {t:'gate',x:520,y:670},{t:'gate',x:520,y:1275}],
+ npcs:[
+  {id:'shishu',n:'石叔',t:'守桥人',x:300,y:1080,look:{robe:'#6f6452',trim:'#35302a',hair:'#d8d2c4',beard:1,hat:'straw',old:1},
+   act:'side',side:'bridge',auto:'桥断了，人还得过。',
+   dlg:['桥断了，人还得过。','我在桥头守了二十年。','石头不听话，水也不听话。'],
+   dlg2:['你要是闲，帮我把桥头的东西清了。','清完，我请你喝一碗热的。']},
+  {id:'ahe',n:'阿禾',t:'采药女',x:760,y:980,look:{robe:'#7a8466',trim:'#3a4030',hair:'#2f2b26',female:1,hat:'none'},
+   act:'talk',auto:'峡里的药，长在石头缝里。',
+   dlg:['峡里的药，长在石头缝里。','我娘说，断桥那边不能去。','可断桥那边的药最好。'],
+   dlg2:['石叔嘴硬。','他每天都去桥上站一会儿。']}
+ ],
+ portals:[{x:520,y:1275,to:'bamboo',tx:545,ty:790,n:'南 · 青竹涧'},
+   {x:520,y:670,to:'snow',tx:545,ty:1150,n:'北 · 寒山'}],
+ mobs:[{key:'wolf',n:3,zone:[560,760,920,1120]},{key:'stone',n:2,zone:[240,760,520,1040]},{key:'snake',n:1,zone:[620,960,880,1180]}]},
 
 {id:'snow',n:'寒山剑冢',en:'FROST SWORD MOUNDS',art:ART+'scene_snow.jpg',lv:8,town:0,w:1000,h:1330,weather:'snow',
  d:'雪线以上，草木不生。剑冢的碑都朝着山门。',
@@ -728,7 +764,7 @@ const SCENES=[
  spawn:{x:520,y:1050},bounds:{x1:60,y1:660,x2:945,y2:1270},
  obstacles:[{x:600,y:720,w:280,h:120},{x:100,y:760,w:120,h:70}],
  props:[{t:'boat',x:760,y:880,c:'#4a5560'},{t:'lantern',x:330,y:900},{t:'lantern',x:520,y:820},{t:'stall',x:250,y:1150},{t:'rock',x:140,y:800},
-   {t:'gate',x:520,y:680},{t:'gate',x:940,y:1000}],
+   {t:'gate',x:520,y:680},{t:'gate',x:940,y:1000},{t:'gate',x:520,y:1275}],
  npcs:[
   {id:'ferryman',n:'老渡',t:'摆渡人',x:300,y:1160,look:{robe:'#5d6b62',trim:'#2e3832',hair:'#d8d2c4',beard:1,hat:'straw',old:1},
    act:'talk',auto:'水底下的事，岸上的人说不清。',
@@ -744,8 +780,31 @@ const SCENES=[
    dlg2:['这年头，货比人金贵。','你若去北边，替我带句话。']}
  ],
  portals:[{x:520,y:680,to:'town',tx:540,ty:1150,n:'北 · 落霞镇'},
-   {x:940,y:1000,to:'desert',tx:200,ty:980,n:'东 · 黄沙驿'}],
+   {x:940,y:1000,to:'desert',tx:200,ty:980,n:'东 · 黄沙驿'},
+   {x:520,y:1275,to:'shoal',tx:520,ty:760,n:'南 · 白石滩'}],
  mobs:[{key:'sea',n:2,zone:[600,760,880,980]},{key:'ghost',n:2,zone:[700,1000,920,1200]}]},
+
+{id:'shoal',n:'白石滩',en:'WHITE STONE SHOAL',art:ART+'scene_sea.jpg',lv:15,town:0,w:1000,h:1330,weather:'rain',
+ d:'退潮以后，河心露出一片白石。踩上去，咯吱响。',
+ q:'阿汀说：潮水带走的东西，不一定还回来。',
+ amb:'雨点落在石头上，声音很密。远处有船，没有灯。',
+ spawn:{x:520,y:760},bounds:{x1:60,y1:660,x2:945,y2:1270},
+ obstacles:[{x:320,y:820,w:170,h:80},{x:660,y:1060,w:160,h:80}],
+ props:[{t:'boat',x:200,y:900,c:'#4a5560'},{t:'rock',x:780,y:860},{t:'lantern',x:520,y:1160},{t:'stall',x:300,y:1140},
+   {t:'gate',x:520,y:680},{t:'gate',x:940,y:900}],
+ npcs:[
+  {id:'ating',n:'阿汀',t:'渔姑',x:300,y:1080,look:{robe:'#7fa9b4',trim:'#3f6068',hair:'#28292b',female:1,hat:'none'},
+   act:'side',side:'pearl',auto:'珠子掉在水里了。',
+   dlg:['珠子掉在水里了。','是我娘留下的。','水太急，我不敢下去。'],
+   dlg2:['潮水带走的东西，不一定还回来。','可我还是想找。']},
+  {id:'jiangbo',n:'江伯',t:'老渔',x:720,y:960,look:{robe:'#5d6b62',trim:'#2e3832',hair:'#d8d2c4',beard:1,hat:'straw',old:1},
+   act:'talk',auto:'这片滩，涨潮就没了。',
+   dlg:['这片滩，涨潮就没了。','石头底下有东西。','不是鱼。'],
+   dlg2:['阿汀天天来。','她娘的事，你别多问。']}
+ ],
+ portals:[{x:520,y:680,to:'ferry',tx:520,ty:1150,n:'北 · 桃溪渡'},
+   {x:940,y:900,to:'peach',tx:540,ty:1150,n:'东 · 桃花坞'}],
+ mobs:[{key:'sea',n:3,zone:[560,760,900,1120]},{key:'ghost',n:2,zone:[240,920,500,1180]},{key:'snake',n:1,zone:[640,1040,880,1200]}]},
 
 {id:'desert',n:'黄沙驿',en:'YELLOW SAND POST',art:ART+'scene_desert.jpg',lv:12,town:0,w:1000,h:1330,weather:'sand',
  d:'驿站是这条路上唯一的灯。再往东，就是火云涧。',
@@ -830,7 +889,7 @@ const SCENES=[
  spawn:{x:150,y:900},bounds:{x1:60,y1:660,x2:945,y2:1270},
  obstacles:[{x:600,y:700,w:190,h:100},{x:260,y:760,w:120,h:70}],
  props:[{t:'pine',x:380,y:880},{t:'stall',x:500,y:1140},{t:'rock',x:800,y:1000},{t:'bamboo',x:200,y:1120},
-   {t:'gate',x:60,y:900}],
+   {t:'gate',x:60,y:900},{t:'gate',x:520,y:1275}],
  npcs:[
   {id:'fox',n:'白芜',t:'桃坞狐仙',x:330,y:1040,look:{robe:'#e7dfe4',trim:'#b09aae',hair:'#efe6ea',female:1,fox:1},
    act:'talk',auto:'桃花开得早，落得也早。',
@@ -845,7 +904,8 @@ const SCENES=[
    dlg:['花开的时候，坞里最热闹。','人一多，就不像坞了。','你别摘花，摘了就不开了。'],
    dlg2:['今年的花，开得早。','早开的花，落得也早。']}
  ],
- portals:[{x:60,y:900,to:'bamboo',tx:810,ty:900,n:'西 · 青竹涧'}],
+ portals:[{x:60,y:900,to:'bamboo',tx:810,ty:900,n:'西 · 青竹涧'},
+   {x:520,y:1275,to:'shoal',tx:800,ty:1000,n:'南 · 白石滩'}],
  mobs:[{key:'flower',n:3,zone:[560,760,920,1150]},{key:'fox',n:1,zone:[760,900,920,1080]}]}
 ];
 
@@ -877,9 +937,21 @@ const DAILY=[
   {id:'wash',n:'洗髓',need:1,d:'替灵兽洗一次资质',pt:10}
 ];
 const DUNGEONS=[
-  {id:'d1',n:'青竹旧道',d:'竹子长得比人快。旧道上还留着前年没扫的叶子。',lv:8,art:ART+'scene_bamboo.jpg',mobs:['wolf','snake','plant'],boss:'plant',rw:{exp:620,gold:900,items:{forge:2,stone:3}}},
-  {id:'d2',n:'雪下石室',d:'雪把门埋了。推开门，里头反倒比外头暖。',lv:20,art:ART+'scene_snow.jpg',mobs:['wolfsnow','stone'],boss:'stone',rw:{exp:1500,gold:2000,items:{forge:3,stone:4}}},
-  {id:'d3',n:'火脉深处',d:'越往里走，越听得见自己的心跳。',lv:32,art:ART+'scene_demon.jpg',mobs:['fire','ghostking'],boss:'fire',rw:{exp:3200,gold:4200,items:{forge:5,stone:6,wash:1}}}
+  {id:'d1',n:'青竹旧道',d:'竹子长得比人快。旧道上还留着前年没扫的叶子。',lv:8,art:ART+'scene_bamboo.jpg',mobs:['wolf','snake','plant'],boss:'plant',rw:{exp:620,gold:800,items:{forge:2,stone:3}}},
+  {id:'d2',n:'雪下石室',d:'雪把门埋了。推开门，里头反倒比外头暖。',lv:20,art:ART+'scene_snow.jpg',mobs:['wolfsnow','stone'],boss:'stone',rw:{exp:1500,gold:1700,items:{forge:3,stone:4}}},
+  {id:'d3',n:'火脉深处',d:'越往里走，越听得见自己的心跳。',lv:32,art:ART+'scene_demon.jpg',mobs:['fire','ghostking'],boss:'fire',rw:{exp:3200,gold:3600,items:{forge:5,stone:6,wash:1}}}
+];
+const SIDE_QUESTS=[
+  {id:'bridge',n:'断桥',scene:'luoyan',npc:'shishu',need:3,kill:['wolf','stone','snake'],
+   intro:'石叔指着断桥：“桥头那几只东西不走，桥就修不成。帮我清三只，要峡里的。”',
+   turn:'石叔把一碗热汤推过来：“桥能修了。这个你拿着。”',
+   done:'桥修好那天，石叔在桥头坐了一夜。',
+   rw:{exp:700,gold:900,items:{forge:2,stone:3}}},
+  {id:'pearl',n:'落水的珠子',scene:'shoal',npc:'ating',need:3,kill:['sea','ghost','snake'],
+   intro:'阿汀望着河心：“我娘的珠子掉在滩上，三只水里的东西守着。你帮我清开，我自己去捡。”',
+   turn:'阿汀把珠子攥在手里，笑了笑：“找到了。这个给你，别说是我给的。”',
+   done:'阿汀还在滩上等潮退。珠子挂在她脖子上。',
+   rw:{exp:1600,gold:1400,jade:10,items:{wash:1}}}
 ];
 const GUILD_MEMBERS=[
   {n:'柳三',t:'舵主',c:186,d:'夜里从不走空船。'},
@@ -895,7 +967,7 @@ const GUILD_SHOP=[
   {id:'potion',n:'金创药',q:3,cost:3,lim:2,i:'药'},
   {id:'wash',n:'洗髓丹',q:1,cost:10,lim:1,i:'髓'},
   {id:'book',n:'兽诀残卷',q:1,cost:14,lim:1,i:'诀'},
-  {id:'jade',n:'仙玉',q:10,cost:18,lim:1,i:'玉',jade:true}
+  {id:'jade',n:'仙玉',q:10,cost:24,lim:1,i:'玉',jade:true}
 ];
 const AI_KIND={aggr:'抢攻',turtle:'守势',hex:'缠斗',burst:'后手',counter:'读招',control:'控场'};
 const ARENA_FOES=[
@@ -985,6 +1057,7 @@ function newGame(){
     arena:{pts:1000,wins:0,lose:0},
     guild:{contrib:0,shopDay:'',bought:{}},
     echoWins:0,
+    side:{},
     daily:{day:'',c:{},claimed:[]},
     scene:'town',pos:{x:500,y:1060},mountOn:false,
     audioOn:true,ended:false,epi:0,pendingEnding:false,
@@ -1040,6 +1113,15 @@ function normalizeSave(g){
   if(!g.guild.bought)g.guild.bought={};
   if(typeof g.guild.shopDay!=='string')g.guild.shopDay='';
   if(typeof g.echoWins!=='number')g.echoWins=0;
+  if(!g.side)g.side={};
+  SIDE_QUESTS.forEach(q=>{
+    const st=g.side[q.id];
+    if(!st||typeof st!=='object')g.side[q.id]={st:0,prog:0};
+    else{
+      if(typeof st.st!=='number')st.st=0;
+      if(typeof st.prog!=='number')st.prog=0;
+    }
+  });
   if(!g.daily)g.daily={day:'',c:{},claimed:[]};
   if(!g.party)g.party=[{n:'谢临',sect:'jian'},{n:'阿箬',sect:'yin'}];
   if(!g.pos)g.pos={x:500,y:1060};
@@ -1064,7 +1146,7 @@ function load(){
 
 /* ================= 声音 ================= */
 /* 不依赖外部音频文件：用 WebAudio 现场合成环境乐与音效 */
-const SCENE_MOOD={town:'town',bamboo:'bamboo',snow:'snow',ferry:'ferry',desert:'desert',ruins:'ruins',demon:'demon',peach:'peach'};
+const SCENE_MOOD={town:'town',bamboo:'bamboo',luoyan:'snow',snow:'snow',ferry:'ferry',shoal:'ferry',desert:'desert',ruins:'ruins',demon:'demon',peach:'peach'};
 const MOODS={
   town:{root:0,scale:[0,2,4,7,9],step:.46,wave:'triangle',vol:.045,drone:7},
   bamboo:{root:2,scale:[0,3,5,7,10],step:.52,wave:'triangle',vol:.04,drone:5},
@@ -1550,11 +1632,12 @@ function startMobBattle(m){
   const d=MOBS[m.key];
   W.paused=true;
   startBattle({title:W.sc.n+' · 野外',sub:'遇到 '+d.n,scene:W.sc.id,waves:[[{key:m.key,lv:m.lv}]],
-    rw:{exp:Math.round(36+m.lv*15),gold:Math.round(42+m.lv*17),items:Math.random()<.34?{forge:1}:{}},
+    rw:{exp:Math.round(32+m.lv*12),gold:Math.round(38+m.lv*12),items:Math.random()<.34?{forge:1}:{}},
     onWin:()=>{
       S.counts.kill=(S.counts.kill||0)+1;
       m.dead=true;if(m.el)m.el.classList.add('dead');
       mainEvent('kill',m.key);
+      sideEvent('kill',m.key);
       setTimeout(()=>{
         if(W.sc&&W.sc.id===S.scene&&m.el){
           let x=m.home.x+rand(-40,40),y=m.home.y+rand(-30,30);
@@ -1977,7 +2060,11 @@ function updateQuest(){
   if(go)go.textContent=q.epi===1?'前 往':(q.ended?'回 顾':'前 往');
   Object.keys(W.npcEls).forEach(id=>{
     const el=W.npcEls[id];
-    el.classList.toggle('q',S.scene===q.sc&&q.who===id);
+    const sideReady=SIDE_QUESTS.some(q=>{
+      const st=sideState(q.id);
+      return q.scene===S.scene&&q.npc===id&&(st.st===0||(st.st===1&&st.prog>=q.need));
+    });
+    el.classList.toggle('q',(S.scene===q.sc&&q.who===id)||sideReady);
   });
   const mt=questTarget();
   (W.mobs||[]).forEach(m=>{if(m.el)m.el.classList.toggle('q',!!mt&&m===mt&&!m.dead)});
@@ -2161,6 +2248,54 @@ function doNpcAct(npc){
     if(S.main.ready||!MAIN[S.main.idx]||MAIN[S.main.idx].k!=='duel')return;
     return duelNpc(npc);
   }
+  if(a==='side')return sideTalk(npc);
+}
+function sideState(id){
+  return (S.side&&S.side[id])||{st:0,prog:0};
+}
+function sideEvent(type,val){
+  if(type!=='kill')return;
+  SIDE_QUESTS.forEach(q=>{
+    const st=S.side[q.id];
+    if(!st||st.st!==1||st.prog>=q.need)return;
+    if(S.scene!==q.scene||!q.kill.includes(val))return;
+    st.prog++;
+    if(st.prog>=q.need)toast('支线「'+q.n+'」可以回去交差了');
+    else toast('支线 · '+q.n+' '+st.prog+' / '+q.need);
+    save();updateQuest();
+  });
+}
+function sideTalk(npc){
+  const q=SIDE_QUESTS.find(x=>x.id===npc.side);
+  if(!q)return;
+  const st=S.side[q.id];
+  if(st.st===2){
+    return modal(q.n+' · 已了',q.done,[{t:'知道了'}]);
+  }
+  if(st.st===0){
+    return modal(q.n,q.intro,[
+      {t:'接下这桩事',gold:1,fn:()=>{
+        st.st=1;st.prog=0;save();renderHUD();updateQuest();
+        toast('接下支线 · '+q.n);
+      }},
+      {t:'改日'}
+    ]);
+  }
+  if(st.prog>=q.need){
+    return modal(q.n+' · 可以交差',q.turn,[
+      {t:'交差',gold:1,fn:()=>{
+        st.st=2;
+        addExp(q.rw.exp);
+        S.gold+=q.rw.gold||0;
+        if(q.rw.jade)S.jade+=q.rw.jade;
+        if(q.rw.items)Object.keys(q.rw.items).forEach(k=>addItem(k,q.rw.items[k]));
+        save();renderHUD();updateQuest();
+        toast('支线完成 · '+q.n);
+      }},
+      {t:'再等等'}
+    ]);
+  }
+  return modal(q.n,q.intro+'\n\n进度：'+st.prog+' / '+q.need,[{t:'知道了'}]);
 }
 function askGhost(){
   modal('夜巡抓鬼','钟九把一盏旧灯笼递过来。\n“走十轮。撑不住就说。”',[
@@ -2386,11 +2521,14 @@ function upgradeEquip(slot){
   const it=S.equip[slot];if(!it)return;
   if(it.up>=12)return toast('已至 +12 上限');
   if(!hasItem('stone',1))return toast('强化石不足');
-  const cost=200+it.up*160;
+  const cost=180+it.up*140;
   if(S.gold<cost)return toast('银两不足');
   useItem('stone',1);S.gold-=cost;
-  const ok=Math.random()<0.85;
-  if(ok){it.up++;toast(it.name+' 强化至 +'+it.up)}else toast('强化失败，矿石碎裂');
+  const base=it.up>=10?.72:it.up>=6?.82:.9;
+  const rate=Math.min(.98,base+(it.fail||0)*.1);
+  const ok=Math.random()<rate;
+  if(ok){it.up++;delete it.fail;toast(it.name+' 强化至 +'+it.up)}
+  else{it.fail=(it.fail||0)+1;toast('强化失败，下次更稳一些')};
   S.counts.upgrade=(S.counts.upgrade||0)+1;
   save();renderSheet();renderHUD();
 }
@@ -2574,6 +2712,17 @@ function forgeEquip(slot){
 }
 
 /* ---------------- 日程 ---------------- */
+function sideRowsHTML(){
+  return '<div class="h2">支线 <em>'+SIDE_QUESTS.filter(q=>sideState(q.id).st===2).length+' / '+SIDE_QUESTS.length+'</em></div>'+
+  SIDE_QUESTS.map(q=>{
+    const st=sideState(q.id);
+    const tag=st.st===0?'未接':(st.st===2?'已完成':(st.prog>=q.need?'可交差':'进行中'));
+    const desc=st.st===0?q.intro.split('“')[0]:st.st===2?q.done:(q.intro.split('“')[0]+'进度 '+Math.min(st.prog,q.need)+' / '+q.need);
+    const btn=st.st===2?'<span class="mini" style="color:#8fe0bd">已了</span>':'<button class="btn sm gold" data-side="'+q.id+'">'+(st.st===0?'去接':(st.prog>=q.need?'去交差':'前往'))+'</button>';
+    return '<div class="row"><div class="ico">'+(st.st===2?'✓':'支')+'</div><div class="main"><div class="nm">'+q.n+' <span class="tag '+(st.st===2?'g':'')+'">'+tag+'</span></div><div class="ds">'+desc+'</div></div>'+
+    '<div class="rt">'+btn+'</div></div>';
+  }).join('');
+}
 function renderDaily(b){
   const pts=dailyPts();
   const chests=[{p:30,n:'小宝箱'},{p:60,n:'中宝箱'},{p:100,n:'大宝箱'}];
@@ -2590,15 +2739,15 @@ function renderDaily(b){
     const c=S.counts[d.id]||0,ok=c>=d.need;
     return '<div class="row"><div class="ico">'+(ok?'✓':d.pt)+'</div><div class="main"><div class="nm">'+d.n+' <span class="tag '+(ok?'g':'')+'">'+Math.min(c,d.need)+'/'+d.need+'</span></div><div class="ds">'+d.d+'　活跃 +'+d.pt+'</div></div>'+
     '<div class="rt">'+(ok?'<span class="mini" style="color:#8fe0bd">已完成</span>':'<button class="btn sm" data-go="'+d.id+'">前往</button>')+'</div></div>'
-  }).join('');
+  }).join('')+sideRowsHTML();
   b.querySelectorAll('[data-chest]').forEach(el=>el.onclick=()=>{
     const i=+el.dataset.chest,c=chests[i];
     if(S.daily.claimed.includes(i))return toast('已领取');
     if(pts<c.p)return toast('活跃度不足');
     S.daily.claimed.push(i);
-    if(i===0){S.gold+=600;addItem('potion',3)}
-    if(i===1){S.gold+=1500;addItem('stone',3);addItem('forge',2)}
-    if(i===2){S.jade+=60;addItem('egg',1);addItem('book',2)}
+    if(i===0){S.gold+=500;addItem('potion',3)}
+    if(i===1){S.gold+=1200;addItem('stone',3);addItem('forge',2)}
+    if(i===2){S.jade+=40;addItem('egg',1);addItem('book',2)}
     save();renderSheet();renderHUD();toast('领取 '+c.n+' 成功');
   });
   b.querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>{
@@ -2613,6 +2762,15 @@ function renderDaily(b){
     else if(k==='talk'){travelTo('town',470,1050);toast('街上有的是人')}
     else if(k==='buy')openSheet('shop');
     else if(k==='wash')openSheet('pet');
+  });
+  b.querySelectorAll('[data-side]').forEach(el=>el.onclick=()=>{
+    const q=SIDE_QUESTS.find(x=>x.id===el.dataset.side);
+    if(!q)return;
+    const sc=sceneById(q.scene),npc=(sc.npcs||[]).find(n=>n.id===q.npc)||sc.spawn;
+    closeSheet();
+    if(S.scene!==q.scene)travelTo(q.scene,npc.x+42,npc.y+42);
+    else moveToPoint(npc.x+22,npc.y+22);
+    toast('往 '+sc.n+' 去 · '+q.n);
   });
 }
 
@@ -2681,7 +2839,7 @@ function renderSect(b){
           S.sectQ.prog++;
           S.counts.sect=(S.counts.sect||0)+1;
           if(S.sectQ.prog>=t.need){
-            const rx=120+S.sectQ.idx*30,rg=180+S.sectQ.idx*40;
+            const rx=110+S.sectQ.idx*24,rg=160+S.sectQ.idx*30;
             addExp(rx);S.gold+=rg;S.guild.contrib++;S.sectQ.idx++;S.sectQ.prog=0;S.sectQ.done++;
             toast('师门第 '+S.sectQ.idx+' 环，交了差');
             if(S.sectQ.idx>=20)setTimeout(()=>modal('师门二十环 · 圆满','二十环走完，天也黑了。\n陈守拙把账本合上，说了一句：还行。'),600);
@@ -2707,7 +2865,7 @@ function renderSeal(b){
     startBattle({title:'封妖 · '+MOBS[x.mob].n,sub:'门后',scene:'demon',waves:[[{key:x.mob,lv:x.lv}]],
       onWin:()=>{
         x.done=true;S.counts.seal=(S.counts.seal||0)+1;
-        S.gold+=420;addExp(680);addItem('stone',2);addItem('forge',2);
+        S.gold+=340;addExp(560);addItem('stone',2);addItem('forge',2);
         if(Math.random()<.35)addItem('wash',1);
         toast('门关上了');mainEvent('seal',x.mob);
       }});
@@ -2780,7 +2938,7 @@ function renderArena(b){
 
 /* ---------------- 舆图 ---------------- */
 function renderMap(b){
-  b.innerHTML='<div class="mini" style="padding:0 2px 10px">八处地界。走得到的地方，脚会告诉你；走不到的，图上也没有。</div>'+
+  b.innerHTML='<div class="mini" style="padding:0 2px 10px">'+SCENES.length+' 处地界。走得到的地方，脚会告诉你；走不到的，图上也没有。</div>'+
   '<div class="grid2">'+SCENES.map(s=>{
     const lock=S.lv<s.lv;
     return '<button class="scCard" style="background-image:url('+s.art+')" data-sc="'+s.id+'">'+
@@ -3424,11 +3582,12 @@ function startWild(sceneId){
   const key=pick(keys);
   const lv=Math.max(MOBS[key].lv,S.lv+ri(-1,1));
   startBattle({title:sc.n+' · 野外',sub:'遇到 '+MOBS[key].n,scene:sc.id,waves:[[{key,lv}]],
-    rw:{exp:Math.round(40+lv*14),gold:Math.round(50+lv*16),
+    rw:{exp:Math.round(35+lv*11),gold:Math.round(45+lv*11),
       items:Math.random()<.4?{forge:1}:{}},
     onWin:()=>{
       S.counts.kill=(S.counts.kill||0)+1;
       mainEvent('kill',key);
+      sideEvent('kill',key);
     }});
 }
 let GC=null;
@@ -3444,13 +3603,13 @@ function ghostRound(){
   const key=(i%4===3)?'ghostking':'ghost';
   startBattle({title:'夜巡 · '+(i+1)+'/10',sub:'钟九提灯 · '+MOBS[key].n,scene:'ruins',
     waves:[[{key,lv}]],
-    rw:{exp:Math.round(50+lv*18),gold:Math.round(60+lv*22)},
+    rw:{exp:Math.round(40+lv*13),gold:Math.round(55+lv*14)},
     onWin:()=>{
       GC.i++;
       if(GC.i>=1)S.counts.ghost=Math.max(1,S.counts.ghost);
       if(GC.i>=GC.max){
         S.counts.ghost=(S.counts.ghost||0)+1;
-        S.gold+=800;addItem('book',1);addItem('wash',1);
+        S.gold+=500;addItem('book',1);addItem('wash',1);
         toast('十轮走完 · 钟九把灯收了');
         mainEvent('ghost','ghost');
       }
@@ -3465,7 +3624,7 @@ function startGuild(){
   const lv=S.lv+2;
   const key=pick(['ghost','stone','wolfred','sea']);
   startBattle({title:'帮派差事',sub:'为漕河帮压货 · '+MOBS[key].n,scene:S.scene,waves:[[{key,lv}]],
-    rw:{exp:Math.round(80+lv*20),gold:Math.round(120+lv*26)},
+    rw:{exp:Math.round(70+lv*14),gold:Math.round(110+lv*18)},
     onWin:()=>{S.counts.guild=(S.counts.guild||0)+1;S.guild.contrib+=3;toast('货到了 · 贡献 +3')}});
 }
 function startDungeon(id){
@@ -3480,11 +3639,11 @@ function startDungeon(id){
   ];
   startBattle({title:'秘境 · '+d.n,sub:first?'这扇门第一次开':'门还认得你',scene:(SCENES.find(s=>s.art===d.art)||{id:'bamboo'}).id,
     waves,
-    rw:{exp:d.rw.exp,gold:d.rw.gold,items:d.rw.items,jade:first?40:0},
+    rw:{exp:d.rw.exp,gold:d.rw.gold,items:d.rw.items,jade:first?30:0},
     onWin:()=>{
       S.counts.dungeon=(S.counts.dungeon||0)+1;
       S.dun.clears[id]=1;
-      if(first)toast('首通 · 仙玉 +40');
+      if(first)toast('首通 · 仙玉 +30');
       mainEvent('dungeon',id);
     }});
 }
@@ -3507,7 +3666,7 @@ function startArena(id,lv){
   const foe=ARENA_FOES.find(f=>f.id===id)||ARENA_FOES[0];
   const e=duelDef(foe,lv);
   startBattle({title:'擂台 · '+foe.n,sub:'积分 '+S.arena.pts+' · 套路 '+AI_KIND[foe.ai],scene:'town',waves:[[e]],
-    rw:{exp:S.lv*22+80,gold:260,jade:8},
+    rw:{exp:S.lv*22+80,gold:260,jade:6},
     onWin:()=>{
       S.counts.arena=(S.counts.arena||0)+1;S.arena.wins++;S.arena.pts+=24;
       mainEvent('arena','arena');toast('赢了 · 积分 +24');
@@ -3564,10 +3723,20 @@ function showCreate(){
 
 /* ================= 初始化 ================= */
 function preloadArt(){
-  const urls=new Set(SCENES.map(s=>s.art));
-  Object.keys(SECTS).forEach(k=>urls.add(SECTS[k].art));
-  Object.keys(MOBS).forEach(k=>urls.add(MOBS[k].art));
-  urls.forEach(u=>{const im=new Image();im.src=u});
+  const first=new Set();
+  const cur=sceneById(S.scene)||SCENES[0];
+  first.add(cur.art);
+  (cur.portals||[]).forEach(p=>{const s=sceneById(p.to);if(s)first.add(s.art)});
+  if(SECTS[S.sect])first.add(SECTS[S.sect].art);
+  first.forEach(u=>{const im=new Image();im.src=u});
+  const rest=[];
+  SCENES.forEach(s=>{if(!first.has(s.art))rest.push(s.art)});
+  Object.keys(SECTS).forEach(k=>{if(!first.has(SECTS[k].art))rest.push(SECTS[k].art)});
+  Object.keys(MOBS).forEach(k=>rest.push(MOBS[k].art));
+  const later=[...new Set(rest)].filter(u=>!first.has(u));
+  const load=()=>later.forEach(u=>{const im=new Image();im.src=u});
+  if('requestIdleCallback' in window)requestIdleCallback(load,{timeout:6000});
+  else setTimeout(load,2500);
 }
 function boot(){
   const fresh=!localStorage.getItem(KEY);
@@ -3618,7 +3787,7 @@ function boot(){
     if(S.mp<st.mp){S.mp=Math.min(st.mp,S.mp+st.mp*.02);renderHUD()}
   },5000);
   setInterval(save,15000);
-  setTimeout(preloadArt,300);
+  setTimeout(preloadArt,1200);
   if(fresh){
     setTimeout(showCreate,140);
   }else{

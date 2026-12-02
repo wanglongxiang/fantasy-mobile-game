@@ -1,31 +1,11 @@
 /* 山河九渡 · 离线缓存 */
-const VERSION = 'jz-cache-v1';
+const VERSION = 'jz-cache-v2';
 const CORE = [
   './',
   './index.html',
   './manifest.webmanifest',
   './assets/icon-192.png',
-  './assets/icon-512.png',
-  './assets/art/char_fa.jpg',
-  './assets/art/char_jian.jpg',
-  './assets/art/char_shou.jpg',
-  './assets/art/char_yin.jpg',
-  './assets/art/mob_fire.jpg',
-  './assets/art/mob_fox.jpg',
-  './assets/art/mob_ghost.jpg',
-  './assets/art/mob_plant.jpg',
-  './assets/art/mob_sea.jpg',
-  './assets/art/mob_snake.jpg',
-  './assets/art/mob_stone.jpg',
-  './assets/art/mob_wolf.jpg',
-  './assets/art/scene_bamboo.jpg',
-  './assets/art/scene_city.jpg',
-  './assets/art/scene_demon.jpg',
-  './assets/art/scene_desert.jpg',
-  './assets/art/scene_peach.jpg',
-  './assets/art/scene_ruins.jpg',
-  './assets/art/scene_sea.jpg',
-  './assets/art/scene_snow.jpg'
+  './assets/icon-512.png'
 ];
 
 self.addEventListener('install', event => {
