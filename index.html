@@ -4,9 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#070b11">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="data:,">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="山河九渡">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <title>山河九渡 · 落霞少年</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -878,7 +881,53 @@ const DUNGEONS=[
   {id:'d2',n:'雪下石室',d:'雪把门埋了。推开门，里头反倒比外头暖。',lv:20,art:ART+'scene_snow.jpg',mobs:['wolfsnow','stone'],boss:'stone',rw:{exp:1500,gold:2000,items:{forge:3,stone:4}}},
   {id:'d3',n:'火脉深处',d:'越往里走，越听得见自己的心跳。',lv:32,art:ART+'scene_demon.jpg',mobs:['fire','ghostking'],boss:'fire',rw:{exp:3200,gold:4200,items:{forge:5,stone:6,wash:1}}}
 ];
-const ARENA_NAMES=['陆青','顾照','苏晚','江迟','余七','卖炭翁','背剑少年','书院季生','漕河帮赵五','雪崖弟子','桃坞客','没名字的人','赶考书生','刀客老秦','山月'];
+const GUILD_MEMBERS=[
+  {n:'柳三',t:'舵主',c:186,d:'夜里从不走空船。'},
+  {n:'赵五',t:'押货',c:94,d:'左臂有旧伤，照样扛两袋。'},
+  {n:'阿酉',t:'账房',c:61,d:'账本记得比谁都清。'},
+  {n:'哑姑',t:'守夜',c:48,d:'不说话，灯却总亮着。'},
+  {n:'小满',t:'跑腿',c:27,d:'跑得快，怕水。'},
+  {n:'老鸦',t:'船工',c:19,d:'只在雨天出船。'}
+];
+const GUILD_SHOP=[
+  {id:'stone',n:'淬石',q:2,cost:4,lim:2,i:'石'},
+  {id:'forge',n:'玄铁',q:2,cost:6,lim:2,i:'铁'},
+  {id:'potion',n:'金创药',q:3,cost:3,lim:2,i:'药'},
+  {id:'wash',n:'洗髓丹',q:1,cost:10,lim:1,i:'髓'},
+  {id:'book',n:'兽诀残卷',q:1,cost:14,lim:1,i:'诀'},
+  {id:'jade',n:'仙玉',q:10,cost:18,lim:1,i:'玉',jade:true}
+];
+const AI_KIND={aggr:'抢攻',turtle:'守势',hex:'缠斗',burst:'后手',counter:'读招',control:'控场'};
+const ARENA_FOES=[
+  {id:'luqing',n:'陆青',sect:'jian',ai:'burst',lv:0,d:'先让你三招，第四招才拔剑。',
+   sk:[{n:'起手',pw:1.1,t:'atk'},{n:'静气',pw:0,t:'buff'},{n:'一剑西来',pw:2.6,t:'atk'}]},
+  {id:'guzhao',n:'顾照',sect:'shou',ai:'turtle',lv:1,d:'守到你先急，再还手。',
+   sk:[{n:'横挡',pw:0,t:'buff'},{n:'卸力',pw:1.35,t:'atk'},{n:'还礼',pw:2.1,t:'atk'}]},
+  {id:'suwan',n:'苏晚',sect:'yin',ai:'hex',lv:1,d:'袖子里的药粉，比剑先到。',
+   sk:[{n:'袖里针',pw:1.1,t:'atk',eff:'poison'},{n:'冷香',pw:1.0,t:'atk',eff:'freeze'},{n:'养神',pw:0,t:'heal'}]},
+  {id:'jiangchi',n:'江迟',sect:'fa',ai:'control',lv:2,d:'不急。他等你先动。',
+   sk:[{n:'定身',pw:1.15,t:'atk',eff:'stun'},{n:'霜气',pw:1.1,t:'atk',eff:'freeze'},{n:'慢剑',pw:1.9,t:'atk'}]},
+  {id:'yuqi',n:'余七',sect:'jian',ai:'aggr',lv:0,d:'七招之内，解决不了就认输。',
+   sk:[{n:'快刺',pw:1.55,t:'atk'},{n:'连斩',pw:1.85,t:'atk'},{n:'拼命',pw:2.25,t:'atk'}]},
+  {id:'zhaowu',n:'漕河帮赵五',sect:'shou',ai:'counter',lv:2,d:'码头上打出来的，不讲招式。',
+   sk:[{n:'抱拳',pw:0,t:'buff'},{n:'借力',pw:2.15,t:'atk'},{n:'码头拳',pw:1.45,t:'atk'}]},
+  {id:'jisheng',n:'书院季生',sect:'yin',ai:'turtle',lv:1,d:'读书人也会记仇。',
+   sk:[{n:'定风波',pw:0,t:'buff'},{n:'书声',pw:1.3,t:'atk',eff:'stun'},{n:'落笔',pw:2.0,t:'atk'}]},
+  {id:'laoqin',n:'刀客老秦',sect:'fa',ai:'aggr',lv:3,d:'刀比人先到。',
+   sk:[{n:'拖刀',pw:1.5,t:'atk'},{n:'断水',pw:2.0,t:'atk'},{n:'不讲理',pw:2.35,t:'atk'}]},
+  {id:'shanyue',n:'山月',sect:'jian',ai:'counter',lv:2,d:'没人见过她认真。',
+   sk:[{n:'让你',pw:0,t:'buff'},{n:'借你的力',pw:2.2,t:'atk'},{n:'月下',pw:1.5,t:'atk',eff:'freeze'}]},
+  {id:'wuming',n:'没名字的人',sect:'shou',ai:'hex',lv:3,d:'赢了也不笑。',
+   sk:[{n:'烟',pw:1.05,t:'atk',eff:'poison'},{n:'闷棍',pw:1.5,t:'atk',eff:'stun'},{n:'止咳',pw:0,t:'heal'}]}
+];
+const ECHOES=[
+  {id:'xielin',n:'谢临',t:'故人 · 剑',sect:'jian',ai:'counter',lv:3,d:'山门关前，他还在等一个人再过一剑。',
+   sk:[{n:'照雪',pw:1.55,t:'atk'},{n:'收剑',pw:0,t:'buff'},{n:'断碑',pw:2.35,t:'atk'}]},
+  {id:'aruo',n:'阿箬',t:'故人 · 影',sect:'yin',ai:'hex',lv:4,d:'她还是那副样子，笑起来像要下雨。',
+   sk:[{n:'清商',pw:1.15,t:'atk'},{n:'琅琅',pw:1.35,t:'atk',eff:'stun'},{n:'松风引',pw:0,t:'heal'}]},
+  {id:'laohuai',n:'槐下旧影',t:'旧事 · 铃',sect:'shou',ai:'turtle',lv:6,d:'树下的影子没有脸，手里却有一枚铃。',
+   sk:[{n:'兽血',pw:0,t:'buff'},{n:'虎扑',pw:1.5,t:'atk'},{n:'万兽',pw:2.5,t:'atk'}]}
+];
 
 const MAIN=[
   {n:'旧物',k:'talk',who:'master',sc:'town',need:1,d:'去街尾老槐树下，找陈守拙。',
@@ -934,7 +983,8 @@ function newGame(){
     seal:{day:'',list:[]},
     dun:{clears:{}},
     arena:{pts:1000,wins:0,lose:0},
-    guild:{contrib:0},
+    guild:{contrib:0,shopDay:'',bought:{}},
+    echoWins:0,
     daily:{day:'',c:{},claimed:[]},
     scene:'town',pos:{x:500,y:1060},mountOn:false,
     audioOn:true,ended:false,epi:0,pendingEnding:false,
@@ -952,6 +1002,8 @@ function resetDaily(g,force){
     g.seal.day=today();rollSeal(g);
     if(!g.counts)g.counts={};
     ['sect','ghost','seal','dungeon','arena','catch','upgrade','talk','buy','wash','guild'].forEach(k=>g.counts[k]=0);
+    if(!g.guild)g.guild={contrib:0,shopDay:'',bought:{}};
+    if(g.guild.shopDay!==today()){g.guild.shopDay=today();g.guild.bought={}}
     if(g.sectQ){g.sectQ.idx=0;g.sectQ.prog=0}
   }
 }
@@ -983,7 +1035,11 @@ function normalizeSave(g){
   if(!g.seal)g.seal={day:'',list:[]};
   if(!g.dun)g.dun={clears:{}};
   if(!g.arena)g.arena={pts:1000,wins:0,lose:0};
-  if(!g.guild)g.guild={contrib:0};
+  if(!g.guild)g.guild={contrib:0,shopDay:'',bought:{}};
+  if(typeof g.guild.contrib!=='number')g.guild.contrib=0;
+  if(!g.guild.bought)g.guild.bought={};
+  if(typeof g.guild.shopDay!=='string')g.guild.shopDay='';
+  if(typeof g.echoWins!=='number')g.echoWins=0;
   if(!g.daily)g.daily={day:'',c:{},claimed:[]};
   if(!g.party)g.party=[{n:'谢临',sect:'jian'},{n:'阿箬',sect:'yin'}];
   if(!g.pos)g.pos={x:500,y:1060};
@@ -1888,7 +1944,7 @@ function currentQuest(){
   const m=MAIN[S.main.idx];
   if(!m){
     if(S.epi===1)return {tag:'后记 · 余音',name:'铃',desc:'去街尾老槐树下，站一会儿。',pct:0,m:null,sc:'town',who:'master',epi:1};
-    if(S.epi===2)return {tag:'后记',name:'山高水长',desc:'主线已了。镇子还在，山也还在。',pct:100,m:null,ended:true};
+    if(S.epi===2)return {tag:'后记',name:'山高水长',desc:'主线已了。挑战里还有旧人，随时可再会。',pct:100,m:null,ended:true};
     return {tag:'终章',name:'山高水长',desc:'剩下的路，自己走。',pct:100,m:null,ended:true};
   }
   if(S.main.ready&&m.turn){
@@ -2027,7 +2083,7 @@ function finishEpilogue(){
   if(S.epi!==1)return;
   S.epi=2;save();updateQuest();
   setTimeout(()=>{
-    modal('后记 · 山高水长','你把剑收回鞘里。\n\n山门还在，渡口还在，镇上的人还在。\n剩下的路，不必急着走。',[{t:'知道了',gold:1}]);
+    modal('后记 · 山高水长','你把剑收回鞘里。\n\n山门还在，渡口还在，镇上的人还在。\n剩下的路，不必急着走。\n\n挑战里多了「旧人重会」，想试剑时，随时可去。',[{t:'知道了',gold:1},{t:'去擂台',fn:()=>openSheet('arena')}]);
   },320);
 }
 
@@ -2573,8 +2629,10 @@ function renderFight(b){
   ];
   b.innerHTML='<div class="h2">手上的事</div>'+rows.map((r,i)=>
     '<div class="row"><div class="ico">'+r.i+'</div><div class="main"><div class="nm">'+r.t+(r.tag?' <span class="tag">'+r.tag+'</span>':'')+'</div><div class="ds">'+r.d+'</div></div>'+
-    '<div class="rt"><button class="btn sm gold" data-f="'+i+'">前往</button></div></div>').join('');
+    '<div class="rt"><button class="btn sm gold" data-f="'+i+'">前往</button></div></div>').join('')+
+    (S.ended?echoHTML():'');
   b.querySelectorAll('[data-f]').forEach(el=>el.onclick=()=>rows[+el.dataset.f].fn());
+  bindEchoes(b);
 }
 
 /* ---------------- 师门 ---------------- */
@@ -2677,27 +2735,47 @@ function renderDungeon(b){
 }
 
 /* ---------------- 竞技 ---------------- */
+function arenaOffers(){
+  const d=new Date();
+  const seed=d.getFullYear()*372+d.getMonth()*31+d.getDate()+Math.floor(S.arena.pts/40);
+  return [0,1,2].map(i=>ARENA_FOES[(seed+i*3)%ARENA_FOES.length]);
+}
+function echoHTML(){
+  return '<div class="h2">旧人重会 <em>胜 '+(S.echoWins||0)+'</em></div>'+
+  '<div class="mini" style="padding:0 2px 9px;line-height:1.9">主线已了。这些人还在原处等你，随时可以再试一场，不限次数。</div>'+
+  ECHOES.map((e,i)=>{
+    const lv=Math.max(12,S.lv+e.lv);
+    return '<div class="row"><div class="ico">'+e.n.slice(0,1)+'</div><div class="main"><div class="nm">'+e.n+' <span class="tag">Lv.'+lv+'</span> <span class="tag r">'+AI_KIND[e.ai]+'</span></div>'+
+    '<div class="ds">'+e.t+' · '+e.d+'</div></div>'+
+    '<div class="rt"><button class="btn sm jade" data-echo="'+i+'">再会</button></div></div>';
+  }).join('');
+}
+function bindEchoes(b){
+  b.querySelectorAll('[data-echo]').forEach(el=>el.onclick=()=>{
+    closeSheet();startEcho(ECHOES[+el.dataset.echo].id);
+  });
+}
 function renderArena(b){
+  const foes=arenaOffers();
   b.innerHTML='<div class="card pad" style="margin-bottom:12px;display:flex;align-items:center;gap:14px">'+
     '<div style="font-family:var(--serif);font-size:32px;color:#f6e2b0">'+S.arena.pts+'</div>'+
     '<div><div class="mini">台上的分</div><div style="font-size:10px;color:#8fa39a;margin-top:3px">胜 '+S.arena.wins+'　负 '+S.arena.lose+'</div></div>'+
     '<div style="margin-left:auto;font-size:9px;color:#8fa39a;text-align:right">今日 '+Math.min(S.counts.arena,5)+'/5<br>多了伤身</div>'+
   '</div>'+
-  '<div class="h2">台上的人</div>'+
+  '<div class="h2">台上的人 <em>各有套路</em></div>'+
   (S.counts.arena>=5?'<div class="empty">今日五场已满\n霍七说：回去睡</div>':
-  [0,1,2].map(i=>{
-    const nm=ARENA_NAMES[(S.arena.pts+i*7+S.lv)%ARENA_NAMES.length];
-    const lv=S.lv+ri(-1,2);
-    const notes=['听说他从不先出手','赢了也不笑','上个月才来过','手上有旧伤','没人知道他叫什么'];
-    return '<div class="row"><div class="ico">'+nm.slice(0,1)+'</div><div class="main"><div class="nm">'+nm+' <span class="tag">Lv.'+lv+'</span></div>'+
-    '<div class="ds">'+notes[i]+'</div></div>'+
+  foes.map((f,i)=>{
+    const lv=Math.max(3,S.lv+f.lv);
+    return '<div class="row"><div class="ico">'+f.n.slice(0,1)+'</div><div class="main"><div class="nm">'+f.n+' <span class="tag">Lv.'+lv+'</span> <span class="tag r">'+AI_KIND[f.ai]+'</span></div>'+
+    '<div class="ds">'+f.d+'</div></div>'+
     '<div class="rt"><button class="btn sm gold" data-ar="'+i+'">上台</button></div></div>'
-  }).join(''));
+  }).join(''))+
+  (S.ended?echoHTML():'');
   b.querySelectorAll('[data-ar]').forEach(el=>el.onclick=()=>{
-    const i=+el.dataset.ar;
-    const nm=ARENA_NAMES[(S.arena.pts+i*7+S.lv)%ARENA_NAMES.length];
-    closeSheet();startArena(nm,S.lv+ri(-1,2));
+    const f=foes[+el.dataset.ar];
+    closeSheet();startArena(f.id,Math.max(3,S.lv+f.lv));
   });
+  bindEchoes(b);
 }
 
 /* ---------------- 舆图 ---------------- */
@@ -2718,22 +2796,56 @@ function renderMap(b){
 }
 
 /* ---------------- 帮派 / 马厩 / 武学 ---------------- */
+function guildRank(c){
+  if(c>=120)return '管事';
+  if(c>=60)return '押货';
+  if(c>=24)return '伙计';
+  return '挂名';
+}
 function renderGuild(b){
   const lv=Math.min(9,1+Math.floor(S.guild.contrib/12));
+  const next=lv>=9?null:lv*12;
+  const pct=lv>=9?100:Math.min(100,(S.guild.contrib%12)/12*100);
+  const roster=GUILD_MEMBERS.concat([{n:S.name,t:guildRank(S.guild.contrib),c:S.guild.contrib,d:'你。',me:true}])
+    .sort((a,b)=>b.c-a.c);
   b.innerHTML='<div class="card pad" style="margin-bottom:12px">'+
     '<div style="display:flex;align-items:center;gap:12px"><div class="ico" style="width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-family:var(--serif);font-size:20px;color:#f6e2b0;background:rgba(217,180,108,.12);border:1px solid var(--line)">漕</div>'+
-    '<div><div style="font-family:var(--serif);font-size:17px;letter-spacing:2px;color:#fbf2de">漕河帮 · 挂名</div>'+
+    '<div><div style="font-family:var(--serif);font-size:17px;letter-spacing:2px;color:#fbf2de">漕河帮 · '+guildRank(S.guild.contrib)+'</div>'+
     '<div class="mini" style="margin-top:3px">帮众不问你从哪来，只问你敢不敢走夜路。</div></div></div>'+
     '<div style="display:flex;gap:16px;margin-top:12px"><div><div class="mini">贡献</div><div style="font-family:var(--serif);font-size:21px;color:#f6e2b0">'+S.guild.contrib+'</div></div>'+
     '<div><div class="mini">帮中位次</div><div style="font-family:var(--serif);font-size:21px;color:#f6e2b0">'+lv+' 等</div></div>'+
     '<div style="margin-left:auto;text-align:right;font-size:9px;color:#8b9a95;line-height:1.8">今日差事<br>'+Math.min(S.counts.guild||0,3)+' / 3</div></div>'+
+    '<div class="pbar" style="height:5px;margin-top:10px"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="mini" style="margin-top:5px">'+(next?'再攒 '+(next-S.guild.contrib)+' 贡献，升一等':'已至帮中最高位次')+'</div>'+
   '</div>'+
   '<div class="h2">今日差事</div>'+
   (S.counts.guild>=3?'<div class="empty">今日的货走完了\n柳三说：回去睡吧</div>':
-  '<div class="row"><div class="ico">货</div><div class="main"><div class="nm">走一趟夜货</div><div class="ds">路不长，但有人不想让货到。</div></div>'+
+  '<div class="row"><div class="ico">货</div><div class="main"><div class="nm">走一趟夜货</div><div class="ds">路不长，但有人不想让货到。赢了贡献 +3。</div></div>'+
   '<div class="rt"><button class="btn sm gold" id="guildGo">接</button></div></div>')+
+  '<div class="h2">帮中兄弟 <em>'+roster.length+'</em></div>'+
+  roster.map(m=>
+    '<div class="row"'+(m.me?' style="border-color:rgba(217,180,108,.42)"':'')+'><div class="ico">'+m.n.slice(0,1)+'</div>'+
+    '<div class="main"><div class="nm">'+m.n+' <span class="tag '+(m.me?'g':'')+'">'+m.t+'</span></div><div class="ds">'+m.d+'</div></div>'+
+    '<div class="rt" style="text-align:right"><div style="font-family:var(--serif);font-size:15px;color:#f6e2b0">'+m.c+'</div><div class="mini">贡献</div></div></div>'
+  ).join('')+
+  '<div class="h2">帮贡兑换 <em>今日供奉</em></div>'+
+  GUILD_SHOP.map((it,i)=>{
+    const used=S.guild.bought[it.id]||0,left=Math.max(0,it.lim-used);
+    return '<div class="row"><div class="ico">'+it.i+'</div><div class="main"><div class="nm">'+it.n+' ×'+it.q+' <span class="tag">'+it.cost+' 贡献</span></div>'+
+    '<div class="ds">'+(left?'今日还可换 '+left+' 份':'今日已换完，明日再来')+'</div></div>'+
+    '<div class="rt"><button class="btn sm '+(left?'gold':'dim')+'" data-gs="'+i+'" '+(left?'':'disabled')+'>'+(left?'兑换':'已换')+'</button></div></div>'
+  }).join('')+
   '<div class="h2">帮规</div><div class="mini" style="line-height:2;padding:0 4px">不抢同帮的货。不在码头动手。出了事，自己担。\n——柳三说，这三条记不住，就别挂名。</div>';
   const g=b.querySelector('#guildGo');if(g)g.onclick=()=>{closeSheet();startGuild()};
+  b.querySelectorAll('[data-gs]').forEach(el=>el.onclick=()=>{
+    const it=GUILD_SHOP[+el.dataset.gs];
+    const used=S.guild.bought[it.id]||0;
+    if(used>=it.lim)return toast('今日已换完');
+    if(S.guild.contrib<it.cost)return toast('帮贡不足，先走两趟夜货');
+    S.guild.contrib-=it.cost;S.guild.bought[it.id]=used+1;
+    if(it.jade)S.jade+=it.q;else addItem(it.id,it.q);
+    save();renderSheet();renderHUD();toast('换了 '+it.n+' ×'+it.q);
+  });
 }
 function renderMount(b){
   const spdMul=(1.5+S.mount*.03).toFixed(2);
@@ -2790,14 +2902,14 @@ function mkEnemy(item){
   const k=1+Math.max(0,lv-d.lv)*.10;
   const hp=Math.round(d.hp*k);
   return {key:item.key||null,d,lv,hp,maxHp:hp,atk:Math.round((d.atk||30)*k),def:Math.round((d.def||15)*k),
-    spd:d.spd||18,crit:d.crit||.08,buffs:{},dead:false};
+    spd:d.spd||18,crit:d.crit||.08,ai:d.ai||null,buffs:{},dead:false};
 }
 function startBattle(cfg){
   const st=stats();
   if(S.hp<=0||S.hp>st.hp)S.hp=st.hp;
   if(S.hp<st.hp*.3){S.hp=st.hp;toast('调息完毕 · 气血已复原')}
   if(S.mp<0||S.mp>st.mp)S.mp=st.mp;
-  B={cfg,wave:0,enemies:[],p:{hp:Math.round(S.hp),mp:Math.round(S.mp),buffs:{},rage:40},busy:false,auto:false,target:0,over:false};
+  B={cfg,wave:0,enemies:[],p:{hp:Math.round(S.hp),mp:Math.round(S.mp),buffs:{},rage:40,lastAct:''},busy:false,auto:false,target:0,over:false};
   B.cfg.scene=B.cfg.scene||S.scene;
   W.paused=true;
   auSetMood('battle');
@@ -2965,6 +3077,8 @@ function dealDamage(src,dst,pw,opts){
   if(opts.atkBuff)base*=(1+opts.atkBuff);
   if(dst.buffs.freeze)base*=1.15;
   if(dst.buffs.armor)base*=1.12;
+  const db=dst.buffs.def||dst.buffs.defBuff;
+  if(db)base/=1+db.v;
   base=Math.max(6,base);
   let crit=Math.random()<(src.crit||.08)+ (opts.crit||0);
   if(crit)base*=1.85;
@@ -2978,6 +3092,14 @@ function playerAct(ski){
   tickBuffs(B.p,true);
   updateBars();
   if(B.p.hp<=0)return loseBattle();
+  if(B.p.buffs.stun){
+    delete B.p.buffs.stun;
+    B.p.lastAct='stun';
+    toast('心神被定，这一手慢了');
+    const bt=B;
+    setTimeout(()=>{if(B===bt&&!B.over)enemyTurn()},420);
+    return;
+  }
   const st=stats();
   const sk=SECTS[S.sect].skills;
   const isBasic=ski<0;
@@ -2986,6 +3108,7 @@ function playerAct(ski){
   B.busy=true;B.p.mp-=cost;
   const hero=$('#hero');if(hero){hero.classList.add('atk');setTimeout(()=>hero.classList.remove('atk'),480)}
   const s=sk[isBasic?0:ski];
+  B.p.lastAct=isBasic?'basic':(s.t||'skill');
   if(!isBasic)sfx(s.t==='heal'?'heal':'skill');
   let target=B.enemies[B.target];
   if(!target||target.dead||target.hp<=0){B.target=B.enemies.findIndex(e=>!e.dead&&e.hp>0);target=B.enemies[B.target]}
@@ -3000,12 +3123,12 @@ function playerAct(ski){
       floatText('+'+heal,'#8fe0bd',19,'hero');
       B.p.buffs.regen={t:3,v:.05};
     }else if(s.t==='buff'){
-      B.p.buffs[s.buff==='atk'?'atkBuff':'defBuff']={t:3,v:s.buff==='atk'?.35:.4};
+      B.p.buffs[s.buff==='atk'?'atk':'def']={t:3,v:s.buff==='atk'?.35:.4};
       floatText(s.buff==='atk'?'攻击提升':'护体真气','#f6e2b0',15,'hero');
       if(S.sect==='shou'){B.p.hp=Math.min(st.hp,B.p.hp+Math.round(st.atk*.8));}
     }else{
       const pw=(isBasic?1:s.pw)*(1+(S.skLv[isBasic?0:ski]-1)*.06);
-      const opts={atkBuff:B.p.buffs.atkBuff?B.p.buffs.atkBuff.v:0,crit:isBasic?0:.05};
+      const opts={atkBuff:B.p.buffs.atk?B.p.buffs.atk.v:0,crit:isBasic?0:.05};
       const r=dealDamage({atk:st.atk,crit:st.crit},target,pw,opts);
       showHit(B.target,r);
       if(s.eff){
@@ -3043,6 +3166,39 @@ function showHit(i,r){
     $('#battle').appendChild(d);setTimeout(()=>d.remove(),700);
   }
 }
+function chooseEnemySkill(e){
+  const list=e.d.skills||[{n:'攻击',pw:1.2,t:'atk'}];
+  const atks=list.filter(s=>s.t!=='buff'&&s.t!=='heal');
+  const heavy=atks.slice().sort((a,b)=>b.pw-a.pw)[0]||{n:'攻击',pw:1.2,t:'atk'};
+  const quick=atks.slice().sort((a,b)=>a.pw-b.pw)[0]||heavy;
+  const buff=list.find(s=>s.t==='buff'),heal=list.find(s=>s.t==='heal');
+  const hpR=e.hp/e.maxHp,php=Math.max(0,B.p.hp/stats().hp);
+  if(e.ai==='aggr')return Math.random()<.75?heavy:quick;
+  if(e.ai==='turtle'){
+    if(!e.buffs.def&&hpR>.55)return buff||quick;
+    if(hpR<.4&&heal)return heal;
+    return Math.random()<.55?heavy:quick;
+  }
+  if(e.ai==='hex'){
+    if(php<.55&&!B.p.buffs.poison)return list.find(s=>s.eff==='poison')||heavy;
+    if(hpR<.5&&heal&&Math.random()<.55)return heal;
+    return Math.random()<.6?quick:heavy;
+  }
+  if(e.ai==='burst'){
+    if(hpR<.35)return heavy;
+    if(!e.buffs.def&&Math.random()<.5)return buff||quick;
+    return quick;
+  }
+  if(e.ai==='counter'){
+    if(B.p.lastAct==='skill'&&hpR>.45)return buff||heavy;
+    return Math.random()<.6?heavy:quick;
+  }
+  if(e.ai==='control'){
+    if(!B.p.buffs.stun&&!B.p.buffs.freeze)return list.find(s=>s.eff==='stun')||list.find(s=>s.eff==='freeze')||quick;
+    return heavy;
+  }
+  return pick(list);
+}
 function enemyTurn(){
   if(!B||B.over)return;
   const bt=B;
@@ -3075,10 +3231,14 @@ function enemyTurn(){
     if(el){el.classList.add('atk');setTimeout(()=>el.classList.remove('atk'),420)}
     setTimeout(()=>{
       if(B!==bt||B.over)return;
-      const sk=pick(e.d.skills||[{n:'攻击',pw:1.2,t:'atk'}]);
+      const sk=chooseEnemySkill(e);
       if(sk.t==='buff'){
         e.buffs.def={t:3,v:.5};
-        floatText('妖气护体','#c9a4f0',13,'enemy');
+        floatText('敛息守势','#c9a4f0',13,'enemy');
+      }else if(sk.t==='heal'){
+        const h=Math.min(120,Math.max(18,Math.round(e.maxHp*.1)));
+        e.hp=Math.min(e.maxHp,e.hp+h);
+        floatText('+'+h,'#8fe0bd',16,'enemy');
       }else{
         const r=dealDamage({atk:e.atk,crit:e.crit},{...B.p,def:stats().def,buffs:B.p.buffs},sk.pw*(1+B.wave*.05));
         B.p.hp=Math.max(0,B.p.hp-r.dmg);
@@ -3089,6 +3249,7 @@ function enemyTurn(){
         if(sk.eff==='burn')B.p.buffs.burn={t:3,v:0};
         if(sk.eff==='poison')B.p.buffs.poison={t:3,v:0};
         if(sk.eff==='freeze')B.p.buffs.freeze={t:2,v:0};
+        if(sk.eff==='stun'&&e.ai&&Math.random()<.4)B.p.buffs.stun={t:2,v:0};
       }
       updateBars();
       if(B.p.hp<=0)return loseBattle();
@@ -3327,16 +3488,25 @@ function startDungeon(id){
       mainEvent('dungeon',id);
     }});
 }
-function arenaDef(name,lv){
-  const sec=SECTS[pick(Object.keys(SECTS))];
+function duelDef(foe,lv,scale){
+  const sec=SECTS[foe.sect]||SECTS.jian;
   const k=1+(lv-1)*.18;
-  return {n:name,art:sec.art,lv,hp:Math.round(250*k),atk:Math.round(25*k),def:Math.round(12*k),spd:20,crit:.1,
-    skills:[{n:'起手式',pw:1.35,t:'atk'},{n:'压箱底',pw:2.0,t:'atk'},{n:'调息',pw:0,t:'buff'}]};
+  const mul=foe.ai==='turtle'?1.12:foe.ai==='aggr'?.94:1;
+  return {n:foe.n,art:sec.art,lv,ai:foe.ai,
+    hp:Math.round(260*k*mul*(scale||1)),
+    atk:Math.round(25*k*(scale?1.12:1)),
+    def:Math.round(12*k*(scale?1.1:1)),
+    spd:20,crit:.11,skills:foe.sk};
 }
-function startArena(name,lv){
+function arenaDef(name,lv){
+  return duelDef({n:name,sect:'jian',ai:'counter',
+    sk:[{n:'起手式',pw:1.35,t:'atk'},{n:'压箱底',pw:2.0,t:'atk'},{n:'调息',pw:0,t:'buff'}]},lv);
+}
+function startArena(id,lv){
   if(S.counts.arena>=5)return toast('今日五场已经打完');
-  const e=arenaDef(name,lv);
-  startBattle({title:'擂台 · '+name,sub:'积分 '+S.arena.pts,scene:'town',waves:[[e]],
+  const foe=ARENA_FOES.find(f=>f.id===id)||ARENA_FOES[0];
+  const e=duelDef(foe,lv);
+  startBattle({title:'擂台 · '+foe.n,sub:'积分 '+S.arena.pts+' · 套路 '+AI_KIND[foe.ai],scene:'town',waves:[[e]],
     rw:{exp:S.lv*22+80,gold:260,jade:8},
     onWin:()=>{
       S.counts.arena=(S.counts.arena||0)+1;S.arena.wins++;S.arena.pts+=24;
@@ -3345,6 +3515,18 @@ function startArena(name,lv){
     onLose:()=>{
       S.counts.arena=(S.counts.arena||0)+1;S.arena.lose++;
       S.arena.pts=Math.max(800,S.arena.pts-12);
+    }});
+}
+function startEcho(id){
+  const foe=ECHOES.find(f=>f.id===id)||ECHOES[0];
+  const lv=Math.max(12,S.lv+foe.lv);
+  const e=duelDef(foe,lv,1.35);
+  startBattle({title:'旧人重会 · '+foe.n,sub:foe.t+' · '+AI_KIND[foe.ai],scene:'town',waves:[[e]],
+    rw:{exp:800+S.lv*45,gold:1200+S.lv*40,jade:6},
+    onWin:()=>{
+      S.echoWins=(S.echoWins||0)+1;save();
+      if(S.echoWins%3===0){addItem('wash',1);toast('三胜 · 洗髓丹 +1')}
+      else toast('旧人重会 · 第 '+S.echoWins+' 胜');
     }});
 }
 
@@ -3445,6 +3627,9 @@ function boot(){
   }
 }
 window.addEventListener('DOMContentLoaded',boot);
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})});
+}
 </script>
 </body>
 </html>
