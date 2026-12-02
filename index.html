@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#070b11">
+<link rel="icon" href="data:,">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>山河九渡 · 落霞少年</title>
@@ -277,6 +278,19 @@ svg{display:block}
 #modal p{margin:0;font-size:12px;line-height:1.85;color:#b9c2ba;white-space:pre-wrap}
 #modal .mbtns{display:flex;gap:8px;margin-top:16px}
 #modal .mbtns .btn{flex:1}
+/* 终章 */
+#ending{position:absolute;inset:0;z-index:58;display:flex;align-items:center;justify-content:center;padding:26px;background:rgba(2,5,9,.86);backdrop-filter:blur(7px);animation:fadeIn .5s ease}
+#ending .ebox{width:100%;max-width:340px;max-height:88%;overflow-y:auto;border-radius:20px;padding:26px 22px;background:linear-gradient(180deg,rgba(24,35,43,.98),rgba(7,11,17,.99));border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.85);text-align:center;animation:popIn .4s ease}
+#ending .et{font-family:var(--serif);font-size:29px;letter-spacing:10px;color:#fbf2de;text-shadow:0 0 26px rgba(217,180,108,.35);padding-left:10px}
+#ending .es{font-size:8.5px;letter-spacing:5px;color:rgba(217,180,108,.6);margin-top:8px;text-transform:uppercase}
+#ending .eline{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:16px 0}
+#ending .etxt{font-size:12.5px;line-height:2;color:#c9c4b4;white-space:pre-wrap;text-align:left;letter-spacing:.4px}
+#ending .estat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:16px}
+#ending .estat div{background:rgba(217,180,108,.07);border:1px solid var(--line2);border-radius:10px;padding:8px 4px}
+#ending .estat b{display:block;font-family:var(--serif);font-size:18px;color:#f6e2b0;font-weight:500}
+#ending .estat span{font-size:8.5px;color:#8b9a95;letter-spacing:1px}
+#ending .ebtns{display:flex;gap:8px;margin-top:18px}
+#ending .ebtns .btn{flex:1}
 
 /* 打字机对话 */
 .dlg{position:absolute;left:10px;right:10px;bottom:12px;z-index:34;padding:16px 16px 14px;border-radius:16px;background:linear-gradient(180deg,rgba(14,21,28,.96),rgba(6,10,15,.99));border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.75)}
@@ -503,6 +517,7 @@ body.introing #qtr{opacity:0;pointer-events:none;transition:opacity .4s}
   <div id="sideBtns">
     <button class="rnd" id="mountBtn"><b>骑</b>召唤</button>
     <button class="rnd" id="chatBtn"><b>聊</b>频道</button>
+    <button class="rnd" id="audioBtn"><b>音</b>声音</button>
   </div>
   <div id="chat">
     <div id="chatTop"><span class="ch on">世界</span><span class="ch">帮派</span><span class="ch">系统</span><span class="tg" id="chatTg">展开</span></div>
@@ -922,6 +937,7 @@ function newGame(){
     guild:{contrib:0},
     daily:{day:'',c:{},claimed:[]},
     scene:'town',pos:{x:500,y:1060},mountOn:false,
+    audioOn:true,ended:false,epi:0,pendingEnding:false,
     party:[{n:'谢临',sect:'jian'},{n:'阿箬',sect:'yin'}],
     counts:{kill:0,sect:0,ghost:0,seal:0,dungeon:0,arena:0,catch:0,upgrade:0,talk:0,buy:0,wash:0}
   };
@@ -944,16 +960,200 @@ function rollSeal(g){
   g.seal.list=bosses.map((b,i)=>({mob:b,done:false,lv:Math.max(6,g.lv+3+i*4)}));
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+/* 旧存档补齐字段，缺什么补什么，避免读旧数据时报错 */
+function normalizeSave(g){
+  if(!g||!g.sect)return g;
+  if(!SECTS[g.sect])g.sect='jian';
+  if(g.scene==='city')g.scene='town';
+  if(g.scene==='sea')g.scene='ferry';
+  if(!g.equip)g.equip={wep:null,hat:null,clo:null,belt:null,shoe:null,acc:null};
+  if(!g.bag)g.bag={};
+  if(!g.gear)g.gear=[];
+  if(!g.pets)g.pets=[];
+  if(typeof g.petOn!=='number')g.petOn=-1;
+  if(!g.skLv)g.skLv=[1,1,1,1];
+  if(typeof g.cult!=='number')g.cult=0;
+  if(typeof g.mount!=='number')g.mount=0;
+  g.art=g.art||{};
+  ['kunlun','qiankun','taixu'].forEach(k=>{if(typeof g.art[k]!=='number')g.art[k]=0});
+  if(!g.main)g.main={idx:0,prog:0,ready:false};
+  if(g.main.ready==null)g.main.ready=false;
+  if(!g.sectQ)g.sectQ={idx:0,prog:0,done:0};
+  if(!g.ghost)g.ghost={win:0};
+  if(!g.seal)g.seal={day:'',list:[]};
+  if(!g.dun)g.dun={clears:{}};
+  if(!g.arena)g.arena={pts:1000,wins:0,lose:0};
+  if(!g.guild)g.guild={contrib:0};
+  if(!g.daily)g.daily={day:'',c:{},claimed:[]};
+  if(!g.party)g.party=[{n:'谢临',sect:'jian'},{n:'阿箬',sect:'yin'}];
+  if(!g.pos)g.pos={x:500,y:1060};
+  if(!g.counts)g.counts={};
+  if(typeof g.audioOn!=='boolean')g.audioOn=true;
+  if(typeof g.ended!=='boolean')g.ended=!!(g.main&&g.main.idx>=MAIN.length);
+  if(typeof g.epi!=='number')g.epi=0;
+  if(typeof g.pendingEnding!=='boolean')g.pendingEnding=false;
+  return g;
+}
 function load(){
   try{
     const raw=localStorage.getItem(KEY);
     if(!raw)return null;
     const g=JSON.parse(raw);
     if(!g||!g.sect)return null;
+    normalizeSave(g);
     resetDaily(g);
     return g;
   }catch(e){return null}
 }
+
+/* ================= 声音 ================= */
+/* 不依赖外部音频文件：用 WebAudio 现场合成环境乐与音效 */
+const SCENE_MOOD={town:'town',bamboo:'bamboo',snow:'snow',ferry:'ferry',desert:'desert',ruins:'ruins',demon:'demon',peach:'peach'};
+const MOODS={
+  town:{root:0,scale:[0,2,4,7,9],step:.46,wave:'triangle',vol:.045,drone:7},
+  bamboo:{root:2,scale:[0,3,5,7,10],step:.52,wave:'triangle',vol:.04,drone:5},
+  snow:{root:5,scale:[0,2,4,7,11],step:.62,wave:'sine',vol:.045,drone:7},
+  ferry:{root:0,scale:[0,2,4,7,9],step:.58,wave:'sine',vol:.045,drone:7},
+  desert:{root:-3,scale:[0,2,3,7,8],step:.55,wave:'sawtooth',vol:.026,drone:3},
+  ruins:{root:-5,scale:[0,2,5,7,10],step:.7,wave:'sine',vol:.04,drone:5},
+  demon:{root:-7,scale:[0,1,5,7,8],step:.4,wave:'sawtooth',vol:.028,drone:1},
+  peach:{root:4,scale:[0,2,4,7,11],step:.5,wave:'triangle',vol:.042,drone:7},
+  battle:{root:-2,scale:[0,3,5,7,10],step:.22,wave:'sawtooth',vol:.038,drone:5},
+  ending:{root:0,scale:[0,2,4,7,9],step:.78,wave:'sine',vol:.05,drone:7}
+};
+const AU={ctx:null,master:null,music:null,sfxG:null,active:false,timer:null,mood:'town',step:0,next:0,noise:null};
+function audioOn(){return !!(S&&S.audioOn!==false)}
+function auInit(){
+  if(AU.ctx)return true;
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return false;
+  try{
+    AU.ctx=new AC();
+    AU.master=AU.ctx.createGain();AU.master.gain.value=.55;AU.master.connect(AU.ctx.destination);
+    AU.music=AU.ctx.createGain();AU.music.gain.value=.5;AU.music.connect(AU.master);
+    AU.sfxG=AU.ctx.createGain();AU.sfxG.gain.value=.7;AU.sfxG.connect(AU.master);
+  }catch(e){AU.ctx=null;return false}
+  return true;
+}
+function auTone(freq,when,dur,type,vol,dest){
+  const c=AU.ctx;if(!c)return;
+  const o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();
+  o.type=type||'sine';o.frequency.setValueAtTime(freq,when);
+  f.type='lowpass';f.frequency.setValueAtTime(1900,when);
+  g.gain.setValueAtTime(.0001,when);
+  g.gain.linearRampToValueAtTime(vol,when+.03);
+  g.gain.exponentialRampToValueAtTime(.0001,when+Math.max(.06,dur));
+  o.connect(f);f.connect(g);g.connect(dest||AU.music);
+  o.start(when);o.stop(when+dur+.06);
+}
+function auNoiseBurst(when,dur,vol,dest){
+  const c=AU.ctx;if(!c)return;
+  if(!AU.noise){
+    const len=Math.floor(c.sampleRate*.5),b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);
+    for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+    AU.noise=b;
+  }
+  const src=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter();
+  src.buffer=AU.noise;
+  f.type='bandpass';f.frequency.value=1100;f.Q.value=.7;
+  g.gain.setValueAtTime(vol,when);
+  g.gain.exponentialRampToValueAtTime(.0001,when+Math.max(.03,dur));
+  src.connect(f);f.connect(g);g.connect(dest||AU.sfxG);
+  src.start(when);src.stop(when+dur+.03);
+}
+function auSched(){
+  if(!AU.ctx||!AU.active||!audioOn())return;
+  const t=AU.ctx.currentTime;
+  if(AU.next<t)AU.next=t+.05;
+  const m=MOODS[AU.mood]||MOODS.town;
+  while(AU.next<t+.7){
+    const s=AU.step%16;
+    if(s===0||s===8)auTone(110*Math.pow(2,m.root/12),AU.next,m.step*3.6,'sine',m.vol*1.15);
+    if(s===0)auTone(220*Math.pow(2,(m.root+m.drone)/12),AU.next,m.step*7.5,'sine',m.vol*.5);
+    if(Math.random()<(AU.mood==='battle'?.72:.38)){
+      const n=m.scale[Math.floor(Math.random()*m.scale.length)]+(Math.random()<.25?12:0);
+      const f=330*Math.pow(2,(m.root+n)/12);
+      auTone(f,AU.next,m.step*(AU.mood==='battle'?1.4:2.6),m.wave,m.vol);
+      if(Math.random()<.18)auTone(f*2,AU.next+.02,m.step*1.1,'sine',m.vol*.4);
+    }
+    if(AU.mood==='battle'&&s%2===0)auNoiseBurst(AU.next,.05,.018);
+    AU.step++;AU.next+=m.step;
+  }
+}
+function auStartMusic(m){
+  if(!audioOn()||!AU.active||!AU.ctx)return;
+  AU.mood=m||AU.mood;
+  AU.step=0;AU.next=AU.ctx.currentTime+.08;
+  if(!AU.timer)AU.timer=setInterval(auSched,140);
+}
+function auStopMusic(){if(AU.timer){clearInterval(AU.timer);AU.timer=null}}
+function auSetMood(m){
+  if(!m)return;
+  AU.mood=m;
+  if(!AU.active||!audioOn())return;
+  AU.step=0;
+  if(AU.ctx)AU.next=AU.ctx.currentTime+.08;
+  if(!AU.timer)auStartMusic(m);
+}
+function auUnlock(){
+  if(!audioOn())return;
+  if(!auInit())return;
+  if(AU.ctx.state==='suspended')AU.ctx.resume();
+  AU.active=true;
+  AU.master.gain.setTargetAtTime(.55,AU.ctx.currentTime,.12);
+  auSetMood(B?'battle':(S&&S.ended&&S.epi!==1?'ending':(SCENE_MOOD[S.scene]||'town')));
+}
+function auToggle(){
+  const on=!audioOn();
+  S.audioOn=on;save();
+  if(on){
+    auUnlock();
+    if(AU.ctx)AU.master.gain.setTargetAtTime(.55,AU.ctx.currentTime,.12);
+  }else{
+    if(AU.ctx)AU.master.gain.setTargetAtTime(0,AU.ctx.currentTime,.08);
+    auStopMusic();
+  }
+  renderHUD();
+  toast(on?'声音已开':'声音已关');
+}
+function sfx(name){
+  if(!audioOn()||!AU.active||!AU.ctx)return;
+  const c=AU.ctx,t=c.currentTime+.01;
+  if(name==='tap'){auTone(660,t,.06,'sine',.045,AU.sfxG)}
+  else if(name==='hit'){auNoiseBurst(t,.1,.11);auTone(120,t,.12,'sine',.15,AU.sfxG)}
+  else if(name==='crit'){
+    auNoiseBurst(t,.16,.16);auTone(96,t,.2,'sawtooth',.16,AU.sfxG);auTone(1320,t,.09,'square',.05,AU.sfxG);
+  }
+  else if(name==='hurt'){auNoiseBurst(t,.09,.08);auTone(90,t,.16,'triangle',.11,AU.sfxG)}
+  else if(name==='skill'){
+    const o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();
+    o.type='triangle';o.frequency.setValueAtTime(280,t);o.frequency.exponentialRampToValueAtTime(880,t+.18);
+    f.type='lowpass';f.frequency.value=2200;
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.08,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.3);
+    o.connect(f);f.connect(g);g.connect(AU.sfxG);o.start(t);o.stop(t+.32);
+  }
+  else if(name==='heal'){[523,784].forEach((f,i)=>auTone(f,t+i*.09,.35,'sine',.07,AU.sfxG))}
+  else if(name==='win'){[523,659,784,1046].forEach((f,i)=>auTone(f,t+i*.12,.5,'triangle',.075,AU.sfxG))}
+  else if(name==='lose'){[392,330,262].forEach((f,i)=>auTone(f,t+i*.16,.5,'sine',.075,AU.sfxG))}
+  else if(name==='level'){[659,880,1174].forEach((f,i)=>auTone(f,t+i*.1,.4,'sine',.065,AU.sfxG))}
+  else if(name==='portal'){
+    const o=c.createOscillator(),g=c.createGain();
+    o.type='sine';o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(220,t+.35);
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.06,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+.4);
+    o.connect(g);g.connect(AU.sfxG);o.start(t);o.stop(t+.42);
+    auNoiseBurst(t,.3,.04);
+  }
+  else if(name==='page'){auNoiseBurst(t,.05,.035)}
+}
+document.addEventListener('visibilitychange',()=>{
+  if(!AU.ctx)return;
+  if(document.hidden)AU.ctx.suspend();
+  else if(audioOn()&&AU.active)AU.ctx.resume();
+});
+['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>auUnlock(),{once:true}));
+document.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button,.slot,.dk,.rnd,.sectCard'))sfx('tap');
+});
 
 /* ================= 属性 ================= */
 function stats(){
@@ -979,7 +1179,7 @@ function expNeed(lv){return 70+lv*58}
 function addExp(n){
   S.exp+=n;let up=0;
   while(S.exp>=expNeed(S.lv)&&S.lv<60){S.exp-=expNeed(S.lv);S.lv++;up++}
-  if(up){const st=stats();S.hp=st.hp;S.mp=st.mp;toast('境界提升 · 修为至 Lv.'+S.lv,1);}
+  if(up){const st=stats();S.hp=st.hp;S.mp=st.mp;sfx('level');toast('境界提升 · 修为至 Lv.'+S.lv,1);}
   save();
 }
 function addItem(k,n){S.bag[k]=(S.bag[k]||0)+n}
@@ -1030,6 +1230,12 @@ function renderHUD(){
   if(mb){
     mb.classList.toggle('on',!!S.mountOn);
     mb.innerHTML=S.mountOn?'<b>下</b>下马':'<b>骑</b>召唤';
+  }
+  const ab=$('#audioBtn');
+  if(ab){
+    const on=audioOn();
+    ab.classList.toggle('on',on);
+    ab.innerHTML=on?'<b>音</b>声音':'<b>静</b>静音';
   }
 }
 function dailyPts(){
@@ -1092,6 +1298,7 @@ function setScene(id,pos,instant){
   W.npcEls={};W.mobEls=[];W.sayEl=null;
   renderProps(sc);renderNPCs(sc);renderPortals(sc);spawnMobs(sc);clearMobsNear(W.px,W.py,132);buildPlayer();buildParty();
   snapCamera();setWeather(sc.weather||'fog');updateQuest();drawMini();renderHUD();
+  if(!B)auSetMood(SCENE_MOOD[sc.id]||'town');
   showSceneIntro(sc);chatSystem('【'+sc.n+'】'+sc.amb);
   W.safeUntil=Date.now()+1500;W.lastPortal=Date.now();
   W.ready=true;W.paused=false;
@@ -1110,6 +1317,7 @@ function clearMobsNear(x,y,r){
 function travelTo(id,tx,ty){
   if(W.transit)return;
   W.transit=true;
+  sfx('portal');
   const f=$('#fade');f.classList.add('on');
   setTimeout(()=>{
     setScene(id,{x:tx,y:ty},true);
@@ -1678,7 +1886,11 @@ function drawMini(){
 /* ================= 主线 / 任务追踪 ================= */
 function currentQuest(){
   const m=MAIN[S.main.idx];
-  if(!m)return {tag:'终章',name:'山高水长',desc:'剩下的路，自己走。',pct:100,m:null};
+  if(!m){
+    if(S.epi===1)return {tag:'后记 · 余音',name:'铃',desc:'去街尾老槐树下，站一会儿。',pct:0,m:null,sc:'town',who:'master',epi:1};
+    if(S.epi===2)return {tag:'后记',name:'山高水长',desc:'主线已了。镇子还在，山也还在。',pct:100,m:null,ended:true};
+    return {tag:'终章',name:'山高水长',desc:'剩下的路，自己走。',pct:100,m:null,ended:true};
+  }
   if(S.main.ready&&m.turn){
     const sc=sceneById(m.turnSc||m.sc);
     const npc=(sc.npcs||[]).find(n=>n.id===m.turn);
@@ -1705,6 +1917,8 @@ function updateQuest(){
   $('#qName').textContent=q.name;
   $('#qDesc').textContent=q.desc;
   $('#qBar').style.width=q.pct+'%';
+  const go=$('#qGo');
+  if(go)go.textContent=q.epi===1?'前 往':(q.ended?'回 顾':'前 往');
   Object.keys(W.npcEls).forEach(id=>{
     const el=W.npcEls[id];
     el.classList.toggle('q',S.scene===q.sc&&q.who===id);
@@ -1714,7 +1928,17 @@ function updateQuest(){
 }
 function goQuest(){
   const q=currentQuest();
-  if(!q.m){openSheet('daily');return}
+  if(!q.m){
+    if(q.epi===1){
+      const sc=sceneById('town');
+      const npc=(sc.npcs||[]).find(n=>n.id==='master');
+      if(S.scene!=='town'){travelTo('town',npc.x+42,npc.y+42);toast('往 落霞镇 去')}
+      else moveToPoint(npc.x+22,npc.y+22);
+      return;
+    }
+    if(S.ended){showEnding();return}
+    openSheet('daily');return;
+  }
   if(S.scene!==q.sc){
     const sc=sceneById(q.sc);
     const t=(sc.npcs||[]).find(n=>n.id===q.who)||sc.spawn;
@@ -1752,14 +1976,59 @@ function completeChapter(){
   const m=MAIN[S.main.idx];if(!m)return;
   const ch=S.main.idx+1;
   S.main.idx++;S.main.prog=0;S.main.ready=false;
+  const ended=S.main.idx>=MAIN.length;
+  if(ended){S.ended=true;S.epi=0}
   const ex=180+ch*120,go=240+ch*160;
   addExp(ex);S.gold+=go;if(ch%3===0)S.jade+=15;
   save();renderHUD();updateQuest();
   const nx=MAIN[S.main.idx];
   setTimeout(()=>{
+    if(ended){
+      if(B){S.pendingEnding=true;save()}
+      else showEnding();
+      return;
+    }
     modal('第'+ch+'章 · '+m.n,m.story+'\n\n——\n'+(nx?('下一章 · '+nx.n+'\n'+nx.hook):'山高水长，路还长。'),
       [{t:'继续走',gold:1}]);
   },480);
+}
+/* 终章：主线十一章走完后的收尾 */
+function showEnding(){
+  const old=document.getElementById('ending');if(old)old.remove();
+  const box=document.createElement('div');
+  box.id='ending';
+  box.innerHTML='<div class="ebox">'+
+    '<div class="et">山河九渡</div><div class="es">THE ROAD GOES ON</div>'+
+    '<div class="eline"></div>'+
+    '<div class="etxt">天亮时，铃不响了。\n陈守拙坐在树下，像睡着了。\n你把剑收回鞘里。\n\n山门还在，渡口还在，镇上的人还在。\n有些路走完了，有些路才刚开始。</div>'+
+    '<div class="estat">'+
+      '<div><b>'+MAIN.length+'</b><span>章回</span></div>'+
+      '<div><b>Lv.'+S.lv+'</b><span>境界</span></div>'+
+      '<div><b>'+S.pets.length+'</b><span>结契</span></div>'+
+    '</div>'+
+    '<div class="ebtns"><button class="btn gold" id="endGo">收剑</button><button class="btn dim" id="endStay">再看看山河</button></div>'+
+  '</div>';
+  $('#app').appendChild(box);
+  const close=(go)=>{
+    box.remove();
+    if(S.epi!==2){S.epi=1;save();updateQuest()}
+    if(go){
+      const sc=sceneById('town');
+      const npc=(sc.npcs||[]).find(n=>n.id==='master');
+      if(S.scene==='town')moveToPoint(npc.x+22,npc.y+22);
+      else travelTo('town',npc.x+42,npc.y+42);
+      toast('去街尾老槐树下，站一会儿');
+    }
+  };
+  box.querySelector('#endGo').onclick=()=>close(true);
+  box.querySelector('#endStay').onclick=()=>close(false);
+}
+function finishEpilogue(){
+  if(S.epi!==1)return;
+  S.epi=2;save();updateQuest();
+  setTimeout(()=>{
+    modal('后记 · 山高水长','你把剑收回鞘里。\n\n山门还在，渡口还在，镇上的人还在。\n剩下的路，不必急着走。',[{t:'知道了',gold:1}]);
+  },320);
 }
 
 /* ================= 对话 ================= */
@@ -1768,6 +2037,12 @@ function talk(npc){
   if(W.paused||dlgState||!npc)return;
   hideSay();
   S.counts.talk=(S.counts.talk||0)+1;
+  if(S.epi===1&&npc.id==='master'){
+    npc._met=true;
+    dlgState={lines:['铃挂了三天。','镇上的人路过，都要抬头看一眼。','你家长辈当年说，等他回来取。','现在，轮到你了。'],i:0,npc,epi:true};
+    showDlg(npc.n);
+    return;
+  }
   const first=!npc._met;
   const lines=(first?npc.dlg:(npc.dlg2||npc.dlg)).slice();
   npc._met=true;
@@ -1776,6 +2051,7 @@ function talk(npc){
 }
 function showDlg(who){
   let el=$('#dlg');
+  sfx('page');
   document.body.classList.add('dlging');
   if(!el){el=document.createElement('div');el.id='dlg';el.className='dlg';$('#app').appendChild(el)}
   el.style.display='block';
@@ -1790,6 +2066,7 @@ function showDlg(who){
       document.body.classList.remove('dlging');
       save();
       mainEvent('talk',st.npc.id);
+      if(st.epi){finishEpilogue();return}
       if(st.npc.act)doNpcAct(st.npc);
     }else typeText(st.lines[st.i]);
   };
@@ -2023,7 +2300,8 @@ function renderChar(b){
   cultRow('修炼','打坐炼气，永久提升攻防气血',S.cult,'cult',Math.round(300*Math.pow(S.cult+1,1.45)),'gold')+
   cultRow('坐骑','御兽代步，提升气血与速度',S.mount,'mount',600*(S.mount+1),'gold')+
   cultRow('法宝·昆仑镜','攻击 +3 / 级',S.art.kunlun,'kunlun',30*(S.art.kunlun+1),'jade')+
-  cultRow('法宝·乾坤袋','防御 +3 / 级',S.art.qiankun,'qiankun',30*(S.art.qiankun+1),'jade');
+  cultRow('法宝·乾坤袋','防御 +3 / 级',S.art.qiankun,'qiankun',30*(S.art.qiankun+1),'jade')+
+  cultRow('法宝·太虚','气血 +26 / 级',S.art.taixu,'taixu',30*(S.art.taixu+1),'jade');
   b.querySelectorAll('[data-eq]').forEach(el=>el.onclick=()=>{
     const it=S.equip[el.dataset.eq];
     if(!it)return modal('空着','这块还空着。\n去铁匠铺看看，或者下趟秘境。');
@@ -2043,6 +2321,7 @@ function upgradeCult(key){
   if(key==='mount'){cost=600*(S.mount+1)}
   if(key==='kunlun'){cost=30*(S.art.kunlun+1);cur='jade'}
   if(key==='qiankun'){cost=30*(S.art.qiankun+1);cur='jade'}
+  if(key==='taixu'){cost=30*(S.art.taixu+1);cur='jade'}
   if(cur==='jade'){if(S.jade<cost)return toast('仙玉不足');S.jade-=cost;S.art[key]++}
   else{if(S.gold<cost)return toast('银两不足');S.gold-=cost;if(key==='cult')S.cult++;else S.mount++}
   addExp(30);save();renderSheet();renderHUD();toast('长了一点');
@@ -2521,6 +2800,7 @@ function startBattle(cfg){
   B={cfg,wave:0,enemies:[],p:{hp:Math.round(S.hp),mp:Math.round(S.mp),buffs:{},rage:40},busy:false,auto:false,target:0,over:false};
   B.cfg.scene=B.cfg.scene||S.scene;
   W.paused=true;
+  auSetMood('battle');
   spawnWave();
   renderBattleShell();
   $('#battle').classList.remove('hidden');
@@ -2706,6 +2986,7 @@ function playerAct(ski){
   B.busy=true;B.p.mp-=cost;
   const hero=$('#hero');if(hero){hero.classList.add('atk');setTimeout(()=>hero.classList.remove('atk'),480)}
   const s=sk[isBasic?0:ski];
+  if(!isBasic)sfx(s.t==='heal'?'heal':'skill');
   let target=B.enemies[B.target];
   if(!target||target.dead||target.hp<=0){B.target=B.enemies.findIndex(e=>!e.dead&&e.hp>0);target=B.enemies[B.target]}
   if(!target){B.busy=false;return}
@@ -2753,6 +3034,7 @@ function playerAct(ski){
 function showHit(i,r){
   const el=$('#enemies').children[i];
   if(!el)return;
+  sfx(r.crit?'crit':'hit');
   el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),340);
   floatText((r.crit?'暴击 ':'')+r.dmg,r.crit?'#ffd76a':'#ffe9d0',r.crit?26:19,'enemy');
   if(r.crit){
@@ -2803,6 +3085,7 @@ function enemyTurn(){
         const hero=$('#hero');
         if(hero){hero.classList.add('hit');setTimeout(()=>hero.classList.remove('hit'),340)}
         floatText('-'+r.dmg,'#ff9a94',19,'hero');
+        sfx('hurt');
         if(sk.eff==='burn')B.p.buffs.burn={t:3,v:0};
         if(sk.eff==='poison')B.p.buffs.poison={t:3,v:0};
         if(sk.eff==='freeze')B.p.buffs.freeze={t:2,v:0};
@@ -2854,7 +3137,9 @@ function returnFromBattle(){
   $('#battle').classList.add('hidden');
   B=null;GC=null;
   W.paused=false;
+  auSetMood(S.ended&&S.epi!==1?'ending':(SCENE_MOOD[S.scene]||'town'));
   save();renderHUD();
+  if(S.pendingEnding){S.pendingEnding=false;save();setTimeout(showEnding,450)}
   if(W.sc){updateQuest();drawMini()}
 }
 function checkWin(){
@@ -2888,6 +3173,7 @@ function gainRewards(rw){
 function winBattle(){
   if(B.over)return;
   B.over=true;
+  sfx('win');
   const cfg=B.cfg;
   const stw=stats();
   S.hp=Math.min(stw.hp,Math.max(1,B.p.hp)+Math.round(stw.hp*.22));
@@ -2914,6 +3200,7 @@ function winBattle(){
 function loseBattle(){
   if(B.over)return;
   B.over=true;
+  sfx('lose');
   if(B.cfg.onLose)try{B.cfg.onLose()}catch(e){console.error(e)}
   S.hp=Math.max(1,Math.round(stats().hp*.3));
   save();renderHUD();
@@ -3102,7 +3389,7 @@ function preloadArt(){
 }
 function boot(){
   const fresh=!localStorage.getItem(KEY);
-  S=load()||newGame();
+  S=normalizeSave(load()||newGame());
   const st0=stats();
   if(!S.hp||S.hp>st0.hp)S.hp=st0.hp;
   if(!S.mp||S.mp>st0.mp)S.mp=st0.mp;
@@ -3120,6 +3407,7 @@ function boot(){
   weatherLoop();
   requestAnimationFrame(worldTick);
   $('#mountBtn').onclick=toggleMount;
+  $('#audioBtn').onclick=auToggle;
   $('#chatBtn').onclick=()=>toggleChat();
   $('#chatTg').onclick=e=>{e.stopPropagation();toggleChat()};
   $('#chatTop').onclick=e=>{if(e.target.classList.contains('ch'))return;toggleChat()};
