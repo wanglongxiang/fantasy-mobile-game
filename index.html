@@ -128,8 +128,80 @@ svg{display:block}
 .dkMain .ring svg{width:30px;height:30px;stroke:var(--gold2);fill:none;stroke-width:1.6;filter:drop-shadow(0 0 8px rgba(246,226,176,.5))}
 .dkMain span{font-size:9px;letter-spacing:2px;color:#e3d2ac}
 
+/* ============ 首页图标入口 ============ */
+#homeRail{position:absolute;left:10px;top:calc(242px + env(safe-area-inset-top));z-index:9;display:flex;flex-direction:column;gap:7px}
+.homeBtn{position:relative;width:46px;height:52px;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#f3e7cf;
+  background:linear-gradient(160deg,rgba(26,37,46,.9),rgba(7,12,18,.84));border:1px solid rgba(217,180,108,.3);backdrop-filter:blur(7px);
+  box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07);transition:transform .12s,filter .15s}
+.homeBtn:active{transform:scale(.94);filter:brightness(1.14)}
+.homeBtn .hi{display:grid;place-items:center;width:24px;height:24px}
+.homeBtn svg{width:22px;height:22px;stroke:var(--gold2);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(246,226,176,.32))}
+.homeBtn em{font-style:normal;font-size:8.5px;letter-spacing:1px;color:#d8c9a8;line-height:1}
+.homeBtn .bdg,.dockBtn .bdg{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:linear-gradient(180deg,#d8564e,#a62d29);color:#fff;
+  font-size:8.5px;line-height:16px;text-align:center;font-weight:700;font-style:normal;box-shadow:0 0 9px rgba(193,68,63,.75);border:1px solid rgba(255,220,200,.5)}
+.bdg:empty{display:none}
+#dockBar{position:absolute;right:8px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:9;display:flex;gap:4px;padding:4px;border-radius:17px;
+  background:linear-gradient(180deg,rgba(16,24,32,.78),rgba(6,10,15,.68));border:1px solid rgba(217,180,108,.24);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.dockBtn{position:relative;width:42px;height:49px;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#e6d8ba;
+  background:linear-gradient(170deg,rgba(42,55,62,.5),rgba(9,14,20,.6));border:1px solid rgba(217,180,108,.16);transition:transform .12s,filter .15s}
+.dockBtn:active{transform:scale(.94);filter:brightness(1.16)}
+.dockBtn svg{width:20px;height:20px;stroke:var(--gold2);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.dockBtn em{font-style:normal;font-size:8.5px;letter-spacing:.5px;color:#cdbf9d;line-height:1}
+
+/* ============ 装备图标与属性分组 ============ */
+.eqIc{width:42px;height:42px;flex:none;border-radius:11px;display:grid;place-items:center;color:#c9c9c9;
+  background:radial-gradient(circle at 38% 30%,rgba(255,255,255,.1),rgba(0,0,0,.34) 72%);border:1px solid rgba(201,201,201,.4);box-shadow:inset 0 0 12px rgba(255,255,255,.05)}
+.eqIc svg{width:68%;height:68%;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.eqIc.q0{color:#cfcfcf;border-color:rgba(201,201,201,.5)}
+.eqIc.q1{color:#79d69a;border-color:rgba(121,214,154,.58);box-shadow:0 0 10px rgba(121,214,154,.16),inset 0 0 12px rgba(121,214,154,.08)}
+.eqIc.q2{color:#6aa8e8;border-color:rgba(106,168,232,.62);box-shadow:0 0 11px rgba(106,168,232,.2),inset 0 0 12px rgba(106,168,232,.08)}
+.eqIc.q3{color:#c08fed;border-color:rgba(192,143,237,.66);box-shadow:0 0 14px rgba(192,143,237,.26),inset 0 0 12px rgba(192,143,237,.1)}
+.eqIc.noq{color:#5f6c67;border-style:dashed;border-color:rgba(139,154,149,.38);background:rgba(0,0,0,.18);box-shadow:none}
+.eqIc.sm{width:32px;height:32px;border-radius:9px}
+.eqIc.lg{width:52px;height:52px;border-radius:14px}
+.eqGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.eqSlotCard{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 5px 8px;border-radius:13px;min-width:0;
+  background:linear-gradient(160deg,rgba(34,47,55,.64),rgba(9,14,20,.86));border:1px solid rgba(217,180,108,.16);transition:transform .12s,filter .15s}
+.eqSlotCard:active{transform:scale(.96);filter:brightness(1.12)}
+.eqSlotCard .slotLabel{font-size:8.5px;letter-spacing:1px;color:#8fa39a}
+.eqSlotCard .slotItem{font-size:9px;color:#e9dcc0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eqSlotCard.noq .slotItem{color:#66736e}
+.eqRow{display:flex;gap:10px;padding:10px 11px;border-radius:14px;margin-bottom:8px;align-items:flex-start;
+  background:linear-gradient(135deg,rgba(30,43,51,.58),rgba(10,16,22,.84));border:1px solid rgba(217,180,108,.15)}
+.eqRow .eqBody{flex:1;min-width:0}
+.eqRow .eqName{font-size:12.5px;letter-spacing:.4px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.eqRow .eqStats{font-size:9.5px;color:#9fb0a7;margin-top:3px;line-height:1.55}
+.eqRow .eqDiff{font-size:9px;margin-top:3px;line-height:1.55;color:#7f8d86}
+.eqRow .eqActs{display:flex;gap:5px;margin-top:7px}
+.eqRow .eqActs .btn{min-height:27px;font-size:10px;padding:0 9px;letter-spacing:.5px;border-radius:8px}
+.diffUp{color:#8fe0bd}.diffDown{color:#f09a94}.diffSame{color:#7f8d86}
+.statGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.statTile{padding:10px 11px;border-radius:12px;background:linear-gradient(150deg,rgba(33,46,54,.62),rgba(10,16,22,.86));border:1px solid rgba(217,180,108,.14)}
+.statTile .sv{font-family:var(--serif);font-size:21px;line-height:1.05;color:#f6ecd6}
+.statTile .sn{font-size:10px;color:#cdbf9d;margin-top:3px;letter-spacing:1px}
+.statTile .sd{font-size:8.5px;color:#7f8d86;line-height:1.5;margin-top:3px}
+.statList{padding:3px 13px}
+.statLine{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(217,180,108,.13)}
+.statLine:last-child{border-bottom:0}
+.statLine .sl{flex:1;min-width:0}
+.statLine .sl b{display:block;font-size:11.5px;color:#e8ddc6;font-weight:500;letter-spacing:.4px}
+.statLine .sl span{display:block;font-size:8.5px;color:#7f8d86;margin-top:2px;line-height:1.55}
+.statLine .sv{font-family:var(--serif);font-size:17px;color:#f6e2b0;white-space:nowrap}
+.bonusLine{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px dashed rgba(217,180,108,.13)}
+.bonusLine:last-child{border-bottom:0}
+.bonusLine .bi{width:28px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center;font-family:var(--serif);font-size:11px;color:#f6e2b0;background:rgba(217,180,108,.1);border:1px solid var(--line2)}
+.bonusLine .bn{flex:1;min-width:0;font-size:11.5px;color:#e8ddc6;letter-spacing:.3px}
+.bonusLine .bv{font-size:9.5px;color:#9fb0a7;text-align:right;line-height:1.6}
+.taskHero{padding:15px 15px 14px;margin-bottom:10px;border-radius:16px;position:relative;overflow:hidden;
+  background:linear-gradient(140deg,rgba(42,57,64,.82),rgba(9,14,20,.9));border:1px solid rgba(217,180,108,.3);box-shadow:0 10px 26px rgba(0,0,0,.38)}
+.taskHero::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:2px;border-radius:2px;background:linear-gradient(180deg,var(--gold2),var(--gold3))}
+.taskKicker{font-size:8.5px;letter-spacing:2px;color:#d9b46c}
+.taskTitle{font-family:var(--serif);font-size:22px;letter-spacing:3px;color:#fbf2de;margin-top:5px}
+.taskDesc{font-size:10.5px;line-height:1.75;color:#b0bcb4;margin-top:6px}
+.taskMeta{display:flex;justify-content:space-between;font-size:9px;color:#8b9a95;margin-top:8px;letter-spacing:.5px}
+
 /* ============ 面板/抽屉 ============ */
-#sheet{position:absolute;left:0;right:0;bottom:-82%;z-index:9;height:80%;transition:bottom .4s cubic-bezier(.22,.9,.28,1);display:flex;flex-direction:column;
+#sheet{position:absolute;left:0;right:0;bottom:-82%;z-index:40;height:80%;transition:bottom .4s cubic-bezier(.22,.9,.28,1);display:flex;flex-direction:column;
   background:#0b1219;border-radius:26px 26px 0 0;border:1px solid var(--line);border-bottom:0;
   box-shadow:0 -22px 60px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.07)}
 #sheet.open{bottom:0}
@@ -348,7 +420,7 @@ body.creating #guide,body.sheeting #guide,body.dlging #guide,body.chatOpen #guid
 .sectCard.on{border-color:#f6e2b0;box-shadow:0 0 0 1px #f6e2b0,0 0 26px rgba(246,226,176,.35)}
 .sectCard.on::before{content:"已择";position:absolute;top:8px;right:8px;z-index:3;font-size:8.5px;letter-spacing:1px;color:#2a1f08;background:linear-gradient(180deg,#f7e4b6,#c9a15c);padding:2px 7px;border-radius:7px}
 #create .cf{flex:none;padding-top:14px}
-body.creating #top,body.creating #mini,body.creating #qtr,body.creating #party,body.creating #joy,body.creating #sideBtns,body.creating #chat,body.creating #sceneIntro{visibility:hidden}
+body.creating #top,body.creating #mini,body.creating #qtr,body.creating #party,body.creating #joy,body.creating #sideBtns,body.creating #chat,body.creating #sceneIntro,body.creating #homeRail,body.creating #dockBar{visibility:hidden}
 
 /* ================= 大世界舞台 ================= */
 #stage{position:absolute;inset:0;z-index:0;overflow:hidden;background:#070b10;touch-action:none;cursor:default}
@@ -444,7 +516,7 @@ body.creating #top,body.creating #mini,body.creating #qtr,body.creating #party,b
 #joy::before{content:"";position:absolute;inset:14px;border-radius:50%;border:1px dashed rgba(217,180,108,.2)}
 #joyKnob{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;
   background:radial-gradient(circle at 40% 34%,rgba(246,226,176,.85),rgba(150,118,66,.85) 65%,rgba(70,54,28,.9));box-shadow:0 4px 12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .08s}
-#sideBtns{position:absolute;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9;display:flex;flex-direction:column;gap:8px;align-items:center}
+#sideBtns{position:absolute;right:12px;top:calc(214px + env(safe-area-inset-top));z-index:9;display:flex;flex-direction:column;gap:7px;align-items:center}
 .rnd{width:44px;height:44px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
   background:rgba(8,13,19,.7);border:1px solid rgba(217,180,108,.3);color:#f0e2c4;font-size:8px;letter-spacing:.5px;backdrop-filter:blur(6px);box-shadow:0 6px 16px rgba(0,0,0,.5)}
 .rnd b{font-size:14px;line-height:1;margin-bottom:1px}
@@ -465,11 +537,12 @@ body.creating #top,body.creating #mini,body.creating #qtr,body.creating #party,b
 #chatBody .ln.me{color:#cbe0c8}
 /* 战斗队友 */
 #sheet::before{content:"";position:fixed;inset:0;background:rgba(3,6,10,.52);backdrop-filter:blur(2px);z-index:-1}
-#scrim{position:absolute;inset:0;z-index:8;background:rgba(3,6,10,.55);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .25s}
+#scrim{position:absolute;inset:0;z-index:39;background:rgba(3,6,10,.55);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .25s}
 body.sheeting #scrim{opacity:1}
-body.sheeting #qtr,body.sheeting #mini,body.sheeting #party,body.sheeting #joy,body.sheeting #sideBtns,body.sheeting #chat{opacity:0;pointer-events:none;transition:opacity .18s}
-body.chatOpen #sideBtns,body.chatOpen #joy{opacity:0;pointer-events:none}
-body.dlging #joy,body.dlging #chat,body.dlging #sideBtns,body.dlging #qtr{opacity:0;pointer-events:none;transition:opacity .18s}
+body.sheeting #qtr,body.sheeting #mini,body.sheeting #party,body.sheeting #joy,body.sheeting #sideBtns,body.sheeting #chat,body.sheeting #homeRail,body.sheeting #dockBar{opacity:0;pointer-events:none;transition:opacity .18s}
+body.sheeting #dlg{opacity:0;pointer-events:none}
+body.chatOpen #sideBtns,body.chatOpen #joy,body.chatOpen #homeRail,body.chatOpen #dockBar{opacity:0;pointer-events:none}
+body.dlging #joy,body.dlging #chat,body.dlging #sideBtns,body.dlging #qtr,body.dlging #homeRail,body.dlging #dockBar{opacity:0;pointer-events:none;transition:opacity .18s}
 body.introing #qtr{opacity:0;pointer-events:none;transition:opacity .4s}
 .allies{position:absolute;left:8px;top:8px;display:flex;flex-direction:column;gap:9px;z-index:6}
 .ally{position:relative;width:36px;height:36px;border-radius:50%;border:1px solid rgba(217,180,108,.45);background-size:cover;background-position:50% 10%;box-shadow:0 4px 12px rgba(0,0,0,.6);transition:transform .24s}
@@ -480,9 +553,25 @@ body.introing #qtr{opacity:0;pointer-events:none;transition:opacity .4s}
   #qtr{width:176px}
   #chat{left:88px;right:62px}
   #mini{width:92px}#miniC{height:92px}
+  #homeRail{left:8px}
+  .homeBtn{width:42px;height:48px}
+  #dockBar{gap:3px;padding:3px}
+  .dockBtn{width:38px;height:45px}
+  .eqGrid{gap:6px}
+  .statGrid{gap:6px}
 }
 /* 短屏（iPhone SE / 小屏安卓）战斗压缩，保证技能盘与指令行完整可见 */
 @media (max-height:740px){
+  #homeRail{top:calc(244px + env(safe-area-inset-top));gap:4px}
+  .homeBtn{width:42px;height:42px;border-radius:11px}
+  .homeBtn .hi{width:21px;height:21px}
+  .homeBtn svg{width:19px;height:19px}
+  .homeBtn em{font-size:8px}
+  #dockBar{bottom:calc(76px + env(safe-area-inset-bottom));gap:3px;padding:3px}
+  .dockBtn{width:39px;height:44px}
+  .dockBtn svg{width:18px;height:18px}
+  #sideBtns{top:calc(202px + env(safe-area-inset-top));gap:5px}
+  .rnd{width:38px;height:38px}
   .btHead{padding-top:calc(6px + env(safe-area-inset-top))}
   .btHead .nm{font-size:14px}
   .enemies{min-height:138px;padding:6px 8px 2px;gap:5px}
@@ -503,6 +592,26 @@ body.introing #qtr{opacity:0;pointer-events:none;transition:opacity .4s}
   .sk .sn{font-size:8.5px}
   .btRow{margin-top:5px}
   .btRow .btn{min-height:32px;font-size:10.5px}
+}
+@media (max-height:660px){
+  #homeRail{top:calc(244px + env(safe-area-inset-top));gap:3px}
+  .homeBtn{width:40px;height:40px;border-radius:10px}
+  .homeBtn em{display:none}
+  #sideBtns{top:calc(196px + env(safe-area-inset-top));gap:4px}
+  #dockBar{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .dockBtn{width:37px;height:41px}
+  .dockBtn em{font-size:8px}
+}
+@media (max-height:620px){
+  #homeRail{left:8px;top:calc(244px + env(safe-area-inset-top));display:grid;grid-template-columns:repeat(2,38px);gap:4px}
+  .homeBtn{width:38px;height:38px;border-radius:10px}
+  .homeBtn .hi{width:18px;height:18px}
+  .homeBtn svg{width:17px;height:17px}
+  #dockBar{bottom:calc(78px + env(safe-area-inset-bottom))}
+}
+@media (max-width:340px){
+  #dockBar{gap:2px;padding:3px}
+  .dockBtn{width:34px;height:40px}
 }
 </style>
 </head>
@@ -547,6 +656,8 @@ body.introing #qtr{opacity:0;pointer-events:none;transition:opacity .4s}
     <div class="qp"><i id="qBar" style="width:0%"></i></div>
     <button class="go" id="qGo">前 往</button>
   </div>
+  <nav id="homeRail" aria-label="常用功能"></nav>
+  <nav id="dockBar" aria-label="功能入口"></nav>
   <div id="joy"><i id="joyKnob"></i></div>
   <div id="guide" class="hidden"><div class="gcard">
     <div class="gh"><span>新手引导</span><div class="gdots" id="gDots"></div></div>
@@ -1418,6 +1529,60 @@ function modal(title,text,btns){
   m.classList.remove('hidden');
 }
 
+/* ================= 首页图标 / 装备图标 ================= */
+const NAV_ICONS={
+  pet:'<circle cx="7" cy="9.5" r="1.7"/><circle cx="12" cy="7.4" r="1.8"/><circle cx="17" cy="9.5" r="1.7"/><path d="M12 12.2c3 0 5 2.1 5 4.4 0 1.6-1.2 2.6-2.8 2.6-1 0-1.5-.5-2.2-.5s-1.2.5-2.2.5C8.2 19.2 7 18.2 7 16.6c0-2.3 2-4.4 5-4.4z"/>',
+  equip:'<path d="M12 3l7 2.6v5.2c0 4.2-2.8 7.6-7 9.2-4.2-1.6-7-5-7-9.2V5.6z"/><path d="M12 8v6M9.6 10.6h4.8"/>',
+  skill:'<path d="M7 4h10v16l-5-2.8L7 20z"/><path d="M9.6 8h4.8M9.6 11.4h4.8"/>',
+  bag:'<path d="M7 9h10l1.3 10.1a1.9 1.9 0 0 1-1.9 2.1H7.6a1.9 1.9 0 0 1-1.9-2.1z"/><path d="M9.2 9V7.6a2.8 2.8 0 0 1 5.6 0V9"/>',
+  task:'<rect x="5" y="4.5" width="14" height="16" rx="2.5"/><path d="M9 4.5V3h6v1.5M8.6 11.2l2 2 4-4"/>',
+  daily:'<rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16"/><path d="M8 14h2M14 14h2M8 17.4h2"/>',
+  fight:'<path d="M5.5 4.5l5.5 5.5M4.5 9.5l4.5-4.5M18.5 4.5L13 10M19.5 9.5L15 5"/><path d="M9 15l-4.5 4.5M15 15l4.5 4.5M10 14.5l4 4"/>',
+  shop:'<circle cx="12" cy="12" r="7.5"/><path d="M9 10h6M9 14h6M12 8v8"/>',
+  guild:'<path d="M5 20V5.5l7-2 7 2V20"/><path d="M9 9h6M9 13h6M9 17h6"/>',
+  map:'<circle cx="12" cy="12" r="8"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  char:'<circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c.6-4 3-6 6.5-6s5.9 2 6.5 6"/>'
+};
+const EQ_ICONS={
+  wep:'<path d="M20 5.5l4.5 4.5-12 12-4.5 1 1-4.5z"/><path d="M11 24.5l4.5 4.5M8.5 27l4.5 4.5"/>',
+  hat:'<path d="M9 24.5h22"/><path d="M12 24.5l3-8 5 3.5 5-3.5 3 8"/>',
+  clo:'<path d="M14.5 10.5L20 7.5l5.5 3L29.5 31h-19z"/><path d="M20 7.5V31"/>',
+  belt:'<rect x="9" y="16" width="22" height="8" rx="2.4"/><rect x="17" y="14" width="6" height="12" rx="2"/>',
+  shoe:'<path d="M13.5 7v13l-4 9h19.5c2.4 0 3.4-2.2 2.2-4.2l-5.2-8.3-5.5-1.8V7z"/>',
+  acc:'<path d="M20 5.5l8.5 7-8.5 17-8.5-17z"/><path d="M11.5 12.5h17M20 5.5v24"/>'
+};
+function navIcon(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(NAV_ICONS[n]||NAV_ICONS.char)+'</svg>'}
+function eqIcon(slot,q,extra){
+  const qq=typeof q==='number'?'q'+q:'noq';
+  return '<span class="eqIc '+qq+(extra?' '+extra:'')+'"><svg viewBox="0 0 40 40" aria-hidden="true">'+(EQ_ICONS[slot]||EQ_ICONS.acc)+'</svg></span>';
+}
+function renderHomeUI(){
+  const rail=$('#homeRail'),dock=$('#dockBar');if(!rail||!dock)return;
+  const mk=(list,cls)=>list.map(x=>'<button class="'+cls+'" data-panel="'+x[0]+'"><span class="hi">'+navIcon(x[0])+'</span><em>'+x[1]+'</em><i class="bdg" id="bdg-'+x[0]+'"></i></button>').join('');
+  rail.innerHTML=mk([['pet','灵兽'],['equip','装备'],['skill','武学'],['bag','行囊'],['task','任务']],'homeBtn');
+  dock.innerHTML=mk([['daily','日程'],['fight','挑战'],['shop','坊市'],['guild','帮派'],['map','舆图']],'dockBtn');
+  document.querySelectorAll('#homeRail [data-panel],#dockBar [data-panel]').forEach(el=>{
+    el.onclick=()=>{if(dlgState)closeDlg();openSheet(el.dataset.panel)};
+  });
+}
+function setBadge(panel,txt){
+  const el=document.getElementById('bdg-'+panel);if(!el)return;
+  el.textContent=txt||'';
+}
+function renderEntryBadges(){
+  if(!S)return;
+  setBadge('pet',S.pets.length?String(S.pets.length):'');
+  setBadge('equip',S.gear.length?String(Math.min(99,S.gear.length)):'');
+  const sideReady=SIDE_QUESTS.filter(q=>{const st=sideState(q.id);return st.st===0||(st.st===1&&st.prog>=q.need)}).length;
+  const taskReady=sideReady+(S.main.ready?1:0);
+  setBadge('task',taskReady?String(taskReady):'');
+  const claimed=(S.daily&&S.daily.claimed)||[];
+  const chest=!claimed.includes(0)&&dailyPts()>=30||!claimed.includes(1)&&dailyPts()>=60||!claimed.includes(2)&&dailyPts()>=100;
+  setBadge('daily',(S.sign.last!==today()||chest)?'!':'');
+  const canGuild=GUILD_SHOP.some(it=>(S.guild.bought[it.id]||0)<it.lim&&S.guild.contrib>=it.cost);
+  setBadge('guild',canGuild?'!':'');
+}
+
 /* ================= HUD ================= */
 function curScene(){return SCENES.find(s=>s.id===S.scene)||SCENES[0]}
 const sceneById=id=>SCENES.find(s=>s.id===id)||SCENES[0];
@@ -1449,6 +1614,7 @@ function renderHUD(){
     ab.classList.toggle('on',on);
     ab.innerHTML=on?'<b>音</b>声音':'<b>静</b>静音';
   }
+  renderEntryBadges();
 }
 function dailyPts(){
   let p=0;
@@ -2670,15 +2836,17 @@ const SHEET_META={
   shop:['坊市','MARKET'],daily:['日程','DAILY SCHEDULE'],fight:['挑战','CHALLENGE'],
   sect:['师门差遣','SECT MISSIONS'],seal:['封妖','SEAL DEMONS'],dungeon:['秘境','DUNGEONS'],
   arena:['擂台','ARENA'],map:['山河舆图','WORLD MAP'],guild:['漕河帮','GUILD'],
-  mount:['马厩','STABLE'],skill:['门派武学','SKILLS'],forge:['铁匠铺','FORGE'],ach:['成就','ACHIEVEMENTS']
+  mount:['马厩','STABLE'],skill:['门派武学','SKILLS'],forge:['铁匠铺','FORGE'],ach:['成就','ACHIEVEMENTS'],
+  task:['任务','QUESTS'],equip:['装备','EQUIPMENT']
 };
 function openSheet(tab){
   S.tab=tab;
-  if(['shop','forge','guild','char'].includes(tab))track('panel_view',{panel:tab,scene:S.scene,lv:S.lv});
+  if(['shop','forge','guild','char','equip','task'].includes(tab))track('panel_view',{panel:tab,scene:S.scene,lv:S.lv});
   const m=SHEET_META[tab]||['面板',''];
   $('#shTitle').textContent=m[0];$('#shSub').textContent=m[1];
   $('#sheet').classList.add('open');
   document.body.classList.add('sheeting');
+  $('#shBody').scrollTop=0;
   renderSheet();
 }
 function closeSheet(){$('#sheet').classList.remove('open');document.body.classList.remove('sheeting');S.tab=null;renderWorld();renderTutorial()}
@@ -2688,16 +2856,89 @@ function renderSheet(){
   f.innerHTML='';f.style.display='none';
   const fn={char:renderChar,bag:renderBag,pet:renderPet,shop:renderShop,daily:renderDaily,
     fight:renderFight,sect:renderSect,seal:renderSeal,dungeon:renderDungeon,arena:renderArena,map:renderMap,
-    guild:renderGuild,mount:renderMount,skill:renderSkill,ach:renderAch}[S.tab];
+    guild:renderGuild,mount:renderMount,skill:renderSkill,ach:renderAch,task:renderTask,equip:renderEquip}[S.tab];
   if(fn)fn(b,f);
 }
 
 function statBar(n,v,max,c){return '<div style="flex:1"><div class="mini" style="margin-bottom:3px">'+n+'</div><div class="pbar" style="height:4px"><i style="width:'+clamp(v/max*100,4,100)+'%;background:'+c+'"></i></div><div style="font-size:12px;color:#f0e4cc;margin-top:4px;font-weight:600">'+Math.round(v)+'</div></div>'}
 
+function equipTotals(){
+  const o={atk:0,def:0,hp:0,crit:0,spd:0};
+  EQUIP_SLOTS.forEach(sl=>{
+    const it=S.equip[sl.id];if(!it)return;
+    const k=1+(it.up||0)*.08;
+    o.atk+=it.b.atk*k;o.def+=it.b.def*k;o.hp+=it.b.hp*k;o.crit+=it.b.crit;o.spd+=it.b.spd;
+  });
+  return o;
+}
+function equipScore(){
+  const o=equipTotals();
+  return Math.round(o.atk*2+o.def*1.6+o.hp*.22+o.spd*3+o.crit*420);
+}
+function gearStat(it){
+  const k=1+((it&&it.up)||0)*.08,b=(it&&it.b)||{atk:0,def:0,hp:0,crit:0,spd:0};
+  return {atk:Math.round((b.atk||0)*k),def:Math.round((b.def||0)*k),hp:Math.round((b.hp||0)*k),crit:+(((b.crit||0))*100).toFixed(1),spd:Math.round(b.spd||0)};
+}
+const DIFF_LABEL={atk:'攻',def:'防',hp:'血',spd:'速',crit:'暴'};
+function gearDiff(it){
+  const cur=S.equip[it.slot]?gearStat(S.equip[it.slot]):{atk:0,def:0,hp:0,crit:0,spd:0};
+  const me=gearStat(it);
+  return ['atk','def','hp','spd','crit'].map(k=>({k,n:DIFF_LABEL[k],v:me[k],d:+(me[k]-cur[k]).toFixed(1)}));
+}
+function diffInline(it){
+  const d=gearDiff(it).filter(x=>x.d!==0);
+  if(!d.length)return '<span class="diffSame">与当前装备相当</span>';
+  return d.map(x=>'<span class="'+(x.d>0?'diffUp':'diffDown')+'">'+x.n+(x.d>0?'+':'')+x.d+'</span>').join(' ');
+}
+function compareText(it){
+  const cur=S.equip[it.slot],curS=cur?gearStat(cur):{atk:0,def:0,hp:0,crit:0,spd:0},me=gearStat(it);
+  const names={atk:'攻击',def:'防御',hp:'气血',spd:'速度',crit:'暴击'};
+  let s='当前：'+(cur?cur.name+' +'+(cur.up||0):'空位')+'\n\n';
+  ['atk','def','hp','spd','crit'].forEach(k=>{
+    const d=+(me[k]-curS[k]).toFixed(1);
+    s+=names[k]+' '+curS[k]+' → '+me[k]+'（'+(d>0?'+':'')+d+(k==='crit'?'%':'')+'）\n';
+  });
+  return s;
+}
+function wearGear(it){
+  if(!it)return;
+  const i=S.gear.indexOf(it);if(i<0)return;
+  const old=S.equip[it.slot];
+  S.equip[it.slot]=it;S.gear.splice(i,1);if(old)S.gear.push(old);
+  checkAch(true);save();renderSheet();renderHUD();toast('已装备 '+it.name);
+}
+function unequipSlot(slot){
+  const it=S.equip[slot];if(!it)return;
+  S.equip[slot]=null;S.gear.push(it);
+  checkAch(true);save();renderSheet();renderHUD();toast('已卸下 '+it.name);
+}
+function sellValue(it){return Math.round(120*it.q*1.5+(it.up||0)*80)}
+function confirmSellGear(it,equipped){
+  if(!it)return;
+  const g=sellValue(it);
+  modal('分解 · '+it.name,'品质：'+QUALITY[it.q].n+'\n分解可得 '+g+' 银两。\n装备不会找回。',[
+    {t:'分解',gold:1,fn:()=>{
+      if(equipped){EQUIP_SLOTS.forEach(sl=>{if(S.equip[sl.id]===it)S.equip[sl.id]=null})}
+      else{const i=S.gear.indexOf(it);if(i>=0)S.gear.splice(i,1)}
+      S.gold+=g;save();renderSheet();renderHUD();toast('分解 '+it.name+' · 银两 +'+g);
+    }},
+    {t:'留着'}
+  ]);
+}
+function statTile(n,v,d){
+  return '<div class="statTile"><div class="sv">'+v+'</div><div class="sn">'+n+'</div><div class="sd">'+d+'</div></div>';
+}
+function statLine(n,v,d){
+  return '<div class="statLine"><div class="sl"><b>'+n+'</b><span>'+d+'</span></div><div class="sv">'+v+'</div></div>';
+}
+function bonusLine(i,n,v){
+  return '<div class="bonusLine"><div class="bi">'+i+'</div><div class="bn">'+n+'</div><div class="bv">'+v+'</div></div>';
+}
+
 function renderChar(b){
-  const st=stats(),s=SECTS[S.sect];
+  const st=stats(),s=SECTS[S.sect],p=activePet(),eq=equipTotals();
   b.innerHTML=
-  '<div class="card" style="height:168px;overflow:hidden;margin-bottom:12px;position:relative">'+
+  '<div class="card" style="height:148px;overflow:hidden;margin-bottom:12px;position:relative">'+
     '<div style="position:absolute;inset:0;background:url('+s.art+') center 5%/cover;opacity:.9"></div>'+
     '<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,10,15,.92),rgba(6,10,15,.35) 55%,rgba(6,10,15,.75))"></div>'+
     '<div style="position:absolute;left:16px;bottom:14px">'+
@@ -2707,12 +2948,37 @@ function renderChar(b){
     '</div>'+
     '<div style="position:absolute;right:14px;top:14px;font-family:var(--serif);font-size:11px;letter-spacing:1px;color:#f6e2b0;border:1px solid var(--line);padding:3px 9px;border-radius:8px;background:rgba(0,0,0,.4)">斤两 '+Math.round(st.atk*2+st.def*1.6+st.hp*.22+st.spd*3)+'</div>'+
   '</div>'+
-  '<div class="card pad" style="margin-bottom:12px"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center">'+
-    [[st.atk,'攻击','#e08a7a'],[st.def,'防御','#7fc4d8'],[st.spd,'速度','#b8d88a'],[(st.crit*100).toFixed(1)+'%','暴击','#f0d49a']].map(x=>
-      '<div><div style="font-family:var(--serif);font-size:20px;color:#f6ecd6;line-height:1.1">'+x[0]+'</div>'+
-      '<div style="height:2px;width:22px;margin:5px auto;border-radius:2px;background:'+x[2]+';opacity:.75"></div>'+
-      '<div class="mini">'+x[1]+'</div></div>').join('')+
-  '</div></div>'+
+  '<div class="h2">基础属性 <em>已含装备与养成</em></div>'+
+  '<div class="statGrid">'+
+    statTile('气血',st.hp,'战斗中的生命，归零即败')+
+    statTile('法力',st.mp,'施放武学消耗法力')+
+    statTile('攻击',st.atk,'招式伤害的基础值')+
+    statTile('防御',st.def,'按防御的 55% 折抵伤害')+
+    statTile('速度',st.spd,'速度越高，越容易先手')+
+    statTile('暴击',(st.crit*100).toFixed(1)+'%','暴击时伤害提高到 185%')+
+  '</div>'+
+  '<div class="h2">战斗属性 <em>按当前数值换算</em></div>'+
+  '<div class="card statList">'+
+    statLine('外功伤害',st.atk,'普通攻击与武学招式的基础伤害')+
+    statLine('护体抵伤','-'+Math.round(st.def*.55),'每次受击时按防御折抵的伤害点数')+
+    statLine('暴击倍率','185%','触发暴击时，本次伤害乘以 1.85')+
+    statLine('出手速度',st.spd,'决定战斗中谁先出手，差距越大越明显')+
+    statLine('暴击几率',(st.crit*100).toFixed(1)+'%','基础暴击与装备、灵兽加成之和')+
+  '</div>'+
+  '<div class="h2">养成加成 <em>基础数值之外的来源</em></div>'+
+  '<div class="card" style="padding:3px 13px">'+
+    bonusLine('修','打坐修炼','攻 +'+Math.round(S.cult*2.2)+'　防 +'+Math.round(S.cult*1.5)+'　血 +'+Math.round(S.cult*10))+
+    bonusLine('骑','坐骑喂养','血 +'+Math.round(S.mount*22)+'　速 +'+(S.mount*.5).toFixed(1))+
+    bonusLine('宝','法宝淬炼','攻 +'+Math.round(S.art.kunlun*3)+'　防 +'+Math.round(S.art.qiankun*3)+'　血 +'+Math.round(S.art.taixu*26))+
+    bonusLine('兽',p?p.name:'灵兽未出战',p?'攻 +'+Math.round(p.lv*2.2*p.qual)+'　血 +'+Math.round(p.lv*8*p.qual)+'　暴 +2.0%':'出战灵兽后生效')+
+    bonusLine('装','六合装备','攻 +'+Math.round(eq.atk)+'　防 +'+Math.round(eq.def)+'　血 +'+Math.round(eq.hp)+'　速 +'+Math.round(eq.spd)+'　暴 +'+(eq.crit*100).toFixed(1)+'%')+
+  '</div>'+
+  '<div class="h2">装备 · 六合 <em>评分 '+equipScore()+'</em></div>'+
+  '<div class="eqGrid">'+EQUIP_SLOTS.map(sl=>{
+    const it=S.equip[sl.id];
+    return '<button class="eqSlotCard'+(it?'':' noq')+'" data-eqnav="'+sl.id+'">'+eqIcon(sl.id,it?it.q:null)+
+      '<span class="slotLabel">'+sl.n+'</span><span class="slotItem">'+(it?it.name+' +'+(it.up||0):'未装备')+'</span></button>';
+  }).join('')+'</div>'+
   '<div class="h2">随身</div>'+
   '<div class="grid3" style="grid-template-columns:repeat(3,1fr)">'+
     '<button class="btn sm" data-nav="bag">行囊</button>'+
@@ -2723,28 +2989,116 @@ function renderChar(b){
     '<button class="btn sm" data-nav="ach">成就</button>'+
     '<button class="btn sm" id="guideAgain">新手引导</button>'+
   '</div>'+
-  '<div class="h2">装备 · 六合</div>'+
-  '<div class="grid3">'+EQUIP_SLOTS.map(sl=>{
-    const it=S.equip[sl.id];
-    return '<button class="slot" data-eq="'+sl.id+'">'+
-      '<div class="g" style="'+(it?'color:'+QUALITY[it.q].c+';border-color:'+QUALITY[it.q].c+'66':'')+'">'+(it?'装':sl.n.slice(0,1))+'</div>'+
-      '<div style="font-size:9px;color:'+(it?QUALITY[it.q].c:'#7d8a85')+'">'+(it?it.name+' +'+it.up:sl.n)+'</div>'+
-    '</button>'}).join('')+'</div>'+
   '<div class="h2">道行淬炼</div>'+
   cultRow('修炼','打坐炼气，永久提升攻防气血',S.cult,'cult',Math.round(300*Math.pow(S.cult+1,1.45)),'gold')+
   cultRow('坐骑','御兽代步，提升气血与速度',S.mount,'mount',600*(S.mount+1),'gold')+
   cultRow('法宝·昆仑镜','攻击 +3 / 级',S.art.kunlun,'kunlun',30*(S.art.kunlun+1),'jade')+
   cultRow('法宝·乾坤袋','防御 +3 / 级',S.art.qiankun,'qiankun',30*(S.art.qiankun+1),'jade')+
   cultRow('法宝·太虚','气血 +26 / 级',S.art.taixu,'taixu',30*(S.art.taixu+1),'jade');
-  b.querySelectorAll('[data-eq]').forEach(el=>el.onclick=()=>{
-    const it=S.equip[el.dataset.eq];
-    if(!it)return modal('空着','这块还空着。\n去铁匠铺看看，或者下趟秘境。');
-    modal(it.name+' +'+it.up,'品质：'+QUALITY[it.q].n+'\n攻击 +'+Math.round(it.b.atk)+'　防御 +'+Math.round(it.b.def)+'\n气血 +'+Math.round(it.b.hp)+'　暴击 +'+(it.b.crit*100).toFixed(1)+'%',
-      [{t:'强化 ('+S.bag.stone+'石)',fn:()=>upgradeEquip(el.dataset.eq)},{t:'卸下',fn:()=>{S.gear.push(it);S.equip[el.dataset.eq]=null;save();renderSheet();renderHUD()}}]);
+  b.querySelectorAll('[data-eqnav]').forEach(el=>el.onclick=()=>{
+    equipFilter=el.dataset.eqnav;equipQ=-1;openSheet('equip');
   });
   b.querySelectorAll('[data-up]').forEach(el=>el.onclick=()=>upgradeCult(el.dataset.up));
   b.querySelectorAll('[data-nav]').forEach(el=>el.onclick=()=>openSheet(el.dataset.nav));
   const ga=b.querySelector('#guideAgain');if(ga)ga.onclick=tutorialHelp;
+}
+
+/* ---------------- 装备管理 ---------------- */
+let equipFilter='all',equipQ=-1;
+function renderEquip(b){
+  const list=S.gear.filter(it=>(equipFilter==='all'||it.slot===equipFilter)&&(equipQ<0||it.q===equipQ))
+    .sort((a,b)=>b.q-a.q||(b.up||0)-(a.up||0));
+  const slotTabs=[['all','全部']].concat(EQUIP_SLOTS.map(sl=>[sl.id,sl.n]));
+  const qTabs=[[-1,'全部'],[0,'凡品'],[1,'良品'],[2,'珍品'],[3,'仙品']];
+  b.innerHTML=
+  '<div class="card pad" style="margin-bottom:8px;display:flex;align-items:center;gap:12px">'+
+    '<div><div class="mini">装备评分</div><div style="font-family:var(--serif);font-size:26px;color:#f6e2b0;line-height:1.15">'+equipScore()+'</div></div>'+
+    '<div><div class="mini">六合装束</div><div style="font-size:11px;color:#cdbf9d;margin-top:3px">'+EQUIP_SLOTS.filter(sl=>S.equip[sl.id]).length+' / 6 件</div></div>'+
+    '<div style="margin-left:auto;text-align:right"><div class="mini">行囊装备</div><div style="font-size:11px;color:#cdbf9d;margin-top:3px">'+S.gear.length+' 件</div></div>'+
+  '</div>'+
+  '<div class="h2">六合装束 <em>点部位查看</em></div>'+
+  '<div class="eqGrid">'+EQUIP_SLOTS.map(sl=>{
+    const it=S.equip[sl.id];
+    return '<button class="eqSlotCard'+(it?'':' noq')+'" data-slot="'+sl.id+'">'+eqIcon(sl.id,it?it.q:null)+
+      '<span class="slotLabel">'+sl.n+'</span><span class="slotItem">'+(it?it.name+' +'+(it.up||0):'未装备')+'</span></button>';
+  }).join('')+'</div>'+
+  '<div class="h2">行囊装备 <em>'+list.length+' / '+S.gear.length+'</em></div>'+
+  '<div class="tabs" style="padding-bottom:6px">'+slotTabs.map(t=>'<button class="tab '+(equipFilter===t[0]?'on':'')+'" data-eqf="'+t[0]+'" style="padding:5px 10px;font-size:10.5px">'+t[1]+'</button>').join('')+'</div>'+
+  '<div class="tabs" style="padding-bottom:10px">'+qTabs.map(t=>'<button class="tab '+(equipQ===t[0]?'on':'')+'" data-eqq="'+t[0]+'" style="padding:4px 10px;font-size:10px">'+t[1]+'</button>').join('')+'</div>'+
+  (list.length?list.map(it=>{
+    const qi=QUALITY[it.q];
+    return '<div class="eqRow">'+eqIcon(it.slot,it.q)+
+      '<div class="eqBody"><div class="eqName" style="color:'+qi.c+'">'+it.name+' <span class="mini">+'+(it.up||0)+'</span> <span class="tag" style="color:'+qi.c+';border-color:'+qi.c+'66">'+qi.n+'</span></div>'+
+      '<div class="eqStats">'+qualText(it)+'</div>'+
+      '<div class="eqDiff">对比当前：'+diffInline(it)+'</div>'+
+      '<div class="eqActs"><button class="btn sm gold" data-wear="'+S.gear.indexOf(it)+'">穿戴</button>'+
+      '<button class="btn sm" data-cmp="'+S.gear.indexOf(it)+'">属性对比</button>'+
+      '<button class="btn sm dim" data-sell="'+S.gear.indexOf(it)+'">分解</button></div></div></div>';
+  }).join(''):'<div class="empty">这一栏还空着\n去铁匠铺打造，或下趟秘境</div>');
+  b.querySelectorAll('[data-slot]').forEach(el=>el.onclick=()=>{
+    const id=el.dataset.slot,it=S.equip[id],sl=EQUIP_SLOTS.find(x=>x.id===id);
+    if(!it)return modal(sl.n+' · 空位','这里还空着。\n去铁匠铺打造，或者从行囊里挑一件。',[
+      {t:'去行囊挑选',gold:1,fn:()=>{equipFilter=id;equipQ=-1;renderSheet()}},
+      {t:'知道了'}
+    ]);
+    modal(it.name+' +'+(it.up||0),'品质：'+QUALITY[it.q].n+'\n'+qualText(it)+'\n\n强化上限 +12，失败会累积下次成功率。',[
+      {t:'强化',fn:()=>upgradeEquip(id)},
+      {t:'卸下',fn:()=>unequipSlot(id)},
+      {t:'分解',fn:()=>confirmSellGear(it,true)}
+    ]);
+  });
+  b.querySelectorAll('[data-eqf]').forEach(el=>el.onclick=()=>{equipFilter=el.dataset.eqf;renderSheet()});
+  b.querySelectorAll('[data-eqq]').forEach(el=>el.onclick=()=>{equipQ=+el.dataset.eqq;renderSheet()});
+  b.querySelectorAll('[data-wear]').forEach(el=>el.onclick=()=>wearGear(S.gear[+el.dataset.wear]));
+  b.querySelectorAll('[data-cmp]').forEach(el=>el.onclick=()=>{
+    const it=S.gear[+el.dataset.cmp];if(!it)return;
+    modal('属性对比 · '+it.name,compareText(it),[{t:'立即穿戴',gold:1,fn:()=>wearGear(it)},{t:'再看看'}]);
+  });
+  b.querySelectorAll('[data-sell]').forEach(el=>el.onclick=()=>confirmSellGear(S.gear[+el.dataset.sell],false));
+}
+
+/* ---------------- 任务总览 ---------------- */
+function bindSideRows(b){
+  b.querySelectorAll('[data-side]').forEach(el=>el.onclick=()=>{
+    const q=SIDE_QUESTS.find(x=>x.id===el.dataset.side);if(!q)return;
+    const sc=sceneById(q.scene),npc=(sc.npcs||[]).find(n=>n.id===q.npc)||sc.spawn;
+    closeSheet();
+    if(S.scene!==q.scene)travelTo(q.scene,npc.x+42,npc.y+42);
+    else moveToPoint(npc.x+22,npc.y+22);
+    toast('往 '+sc.n+' 去 · '+q.n);
+  });
+}
+function renderTask(b){
+  const q=currentQuest(),pts=dailyPts(),signed=S.sign.last===today();
+  b.innerHTML=
+  '<div class="taskHero">'+
+    '<div class="taskKicker">'+q.tag+'</div>'+
+    '<div class="taskTitle">'+q.name+'</div>'+
+    '<div class="taskDesc">'+q.desc+'</div>'+
+    '<div class="pbar" style="height:6px;margin-top:10px"><i style="width:'+q.pct+'%"></i></div>'+
+    '<div class="taskMeta"><span>'+sceneById(q.sc||S.scene).n+'</span><span>进度 '+Math.round(q.pct)+'%</span></div>'+
+    '<button class="btn gold wide" id="tGo" style="margin-top:11px">'+(q.ended?'回 顾':'前 往')+'</button>'+
+  '</div>'+
+  sideRowsHTML()+
+  '<div class="h2">今日 <em>活跃 '+pts+' / 100</em></div>'+
+  '<div class="card pad"><div style="display:flex;align-items:center;gap:10px">'+
+    '<div class="bi" style="width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-family:var(--serif);font-size:15px;color:#f6e2b0;background:rgba(217,180,108,.12);border:1px solid var(--line)">签</div>'+
+    '<div style="flex:1;min-width:0"><div style="font-size:12px;color:#f0e4cc">每日签到</div><div class="mini" style="margin-top:2px">'+(signed?'今日已签':'尚未签到')+' · 连续 '+S.sign.streak+' 天</div></div>'+
+    '<button class="btn sm '+(signed?'dim':'gold')+'" id="tSign" '+(signed?'disabled':'')+'>'+(signed?'已签':'签到')+'</button>'+
+  '</div><div class="grid2" style="margin-top:10px">'+
+    '<button class="btn sm" data-nav="daily">日程明细</button>'+
+    '<button class="btn sm" data-nav="ach">成就进度</button>'+
+  '</div></div>'+
+  '<div class="h2">挑战</div><div class="grid2">'+
+    '<button class="btn sm" data-nav="fight">挑战总览</button>'+
+    '<button class="btn sm" data-nav="seal">封妖</button>'+
+    '<button class="btn sm" data-nav="dungeon">秘境</button>'+
+    '<button class="btn sm" data-nav="arena">擂台</button>'+
+  '</div>';
+  b.querySelector('#tGo').onclick=()=>{closeSheet();goQuest()};
+  const ts=b.querySelector('#tSign');if(ts)ts.onclick=()=>doSign();
+  b.querySelectorAll('[data-nav]').forEach(el=>el.onclick=()=>openSheet(el.dataset.nav));
+  bindSideRows(b);
 }
 function cultRow(n,d,lv,key,cost,cur){
   return '<div class="row"><div class="ico">'+lv+'</div><div class="main"><div class="nm">'+n+' <span class="tag">'+(cur==='jade'?'仙玉':'银两')+' '+fmt(cost)+'</span></div><div class="ds">'+d+'</div></div>'+
@@ -2788,12 +3142,13 @@ function renderBag(b,f){
     const it=ITEMS[k];
     return '<button class="slot" data-it="'+k+'"><div class="g">'+it.i+'</div><div>'+it.n+'</div><div class="cnt">×'+S.bag[k]+'</div></button>'
   }).join(''):'<div class="empty" style="grid-column:1/-1">行囊空空如也</div>')+'</div>'+
-  '<div class="h2">装备 <em>'+S.gear.length+'/24</em></div>'+
+  '<div class="h2">装备 <em>'+S.gear.length+' 件</em></div>'+
+  '<button class="btn sm wide" id="toEquip" style="margin-bottom:10px">打开装备管理</button>'+
   (S.gear.length?S.gear.map((it,i)=>
-    '<div class="row"><div class="ico" style="color:'+QUALITY[it.q].c+';border-color:'+QUALITY[it.q].c+'44">装</div>'+
-    '<div class="main"><div class="nm" style="color:'+QUALITY[it.q].c+'">'+it.name+' <span class="mini">+'+it.up+'</span></div>'+
-    '<div class="ds">'+qualText(it)+'</div></div>'+
-    '<div class="rt"><button class="btn sm gold" data-wear="'+i+'">穿戴</button><button class="btn sm dim" data-sell="'+i+'">分解</button></div></div>'
+    '<div class="eqRow">'+eqIcon(it.slot,it.q)+
+    '<div class="eqBody"><div class="eqName" style="color:'+QUALITY[it.q].c+'">'+it.name+' <span class="mini">+'+(it.up||0)+'</span><span class="tag" style="color:'+QUALITY[it.q].c+';border-color:'+QUALITY[it.q].c+'66">'+QUALITY[it.q].n+'</span></div>'+
+    '<div class="eqStats">'+qualText(it)+'</div><div class="eqDiff">对比当前：'+diffInline(it)+'</div>'+
+    '<div class="eqActs"><button class="btn sm gold" data-wear="'+i+'">穿戴</button><button class="btn sm" data-cmp="'+i+'">对比</button><button class="btn sm dim" data-sell="'+i+'">分解</button></div></div></div>'
   ).join(''):'<div class="empty">身上空着\n去铁匠铺看看，或下趟秘境</div>');
   b.querySelectorAll('[data-it]').forEach(el=>el.onclick=()=>{
     const k=el.dataset.it,it=ITEMS[k];
@@ -2807,16 +3162,13 @@ function renderBag(b,f){
     if(k==='egg'){useItem(k);hatchEgg();return}
     modal(it.n,it.d+'\n当前持有 '+S.bag[k]+' 个');
   });
-  b.querySelectorAll('[data-wear]').forEach(el=>el.onclick=()=>{
-    const i=+el.dataset.wear,it=S.gear[i];const old=S.equip[it.slot];
-    S.equip[it.slot]=it;S.gear.splice(i,1);if(old)S.gear.push(old);
-    checkAch(true);save();renderSheet();renderHUD();toast('已装备 '+it.name);
+  b.querySelectorAll('[data-wear]').forEach(el=>el.onclick=()=>wearGear(S.gear[+el.dataset.wear]));
+  b.querySelectorAll('[data-cmp]').forEach(el=>el.onclick=()=>{
+    const it=S.gear[+el.dataset.cmp];if(!it)return;
+    modal('属性对比 · '+it.name,compareText(it),[{t:'立即穿戴',gold:1,fn:()=>wearGear(it)},{t:'再看看'}]);
   });
-  b.querySelectorAll('[data-sell]').forEach(el=>el.onclick=()=>{
-    const i=+el.dataset.sell,it=S.gear[i];
-    const g=Math.round(120*it.q*1.5+(it.up||0)*80);
-    S.gold+=g;S.gear.splice(i,1);save();renderSheet();renderHUD();toast('拆了，换 '+g+' 银两');
-  });
+  b.querySelectorAll('[data-sell]').forEach(el=>el.onclick=()=>confirmSellGear(S.gear[+el.dataset.sell],false));
+  const te=b.querySelector('#toEquip');if(te)te.onclick=()=>{equipFilter='all';equipQ=-1;openSheet('equip')};
 }
 function qualText(it){
   const a=[];
@@ -2910,7 +3262,7 @@ function renderShop(b){
   if(shopTab==='eq'){
     list=EQUIP_SLOTS.map(sl=>{
       const cur=S.equip[sl.id];
-      return '<div class="row"><div class="ico">'+sl.n.slice(0,1)+'</div><div class="main"><div class="nm">'+sl.n+'打造</div>'+
+      return '<div class="row">'+eqIcon(sl.id,cur?cur.q:null)+'<div class="main"><div class="nm">'+sl.n+'打造</div>'+
       '<div class="ds">'+(cur?'当前：'+cur.name+' +'+cur.up+'（'+QUALITY[cur.q].n+'）':'尚未装备')+'</div></div>'+
       '<div class="rt"><span class="tag">玄铁×2　500 银两</span><button class="btn sm gold" data-forge="'+sl.id+'">打造</button></div></div>'
     }).join('');
@@ -4030,6 +4382,7 @@ function boot(){
   if(S.scene==='city')S.scene='town';
   if(S.scene==='sea')S.scene='ferry';
   if(!SECTS[S.sect])S.sect='jian';
+  renderHomeUI();
   bindInput();
   setScene(S.scene,S.pos,true);
   setTimeout(renderTutorial,900);
@@ -4053,6 +4406,11 @@ function boot(){
     };
   });
   $('#qGo').onclick=goQuest;
+  $('#qtr').addEventListener('click',e=>{
+    if(e.target.closest('#qGo'))return;
+    if(document.body.classList.contains('dlging'))return;
+    openSheet('task');
+  });
   $('#avatar').onclick=()=>openSheet('char');
   $('#mini').onclick=()=>openSheet('map');
   window.addEventListener('resize',()=>{
