@@ -1,0 +1,213 @@
+#!/usr/bin/env bash
+# 山河九渡后端运维入口。所有路径相对于本脚本，端口与账号从 .env 读取。
+# 用法：./ctl start|stop|restart|logs|backup|status
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR"
+
+# 逐个读取 .env，不覆盖已经存在的环境变量，便于临时覆盖：
+#   SKIP_REDIS=1 ./ctl start
+load_env_file() {
+  local file="$1" line key value
+  [[ -f "$file" ]] || return 0
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    line="${line%$'\r'}"
+    [[ -z "$line" || "$line" == \#* ]] && continue
+    key="${line%%=*}"
+    value="${line#*=}"
+    [[ "$key" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || continue
+    if [[ -z "${!key+x}" ]]; then
+      export "$key=$value"
+    fi
+  done < "$file"
+}
+
+load_env_file "${ENV_FILE:-.env}"
+
+PROJECT_NAME="${COMPOSE_PROJECT_NAME:-shanhe}"
+API_BIND="${API_BIND:-0.0.0.0}"
+API_PORT="${API_PORT:-8080}"
+API_HEALTH_PATH="${API_HEALTH_PATH:-/readyz}"
+CANARY_PORT="${CANARY_PORT:-$((API_PORT + 1))}"
+HEALTH_TIMEOUT="${HEALTH_TIMEOUT:-90}"
+BACKUP_DIR="${BACKUP_DIR:-$SCRIPT_DIR/backups}"
+BACKUP_RETAIN="${BACKUP_RETAIN:-14}"
+LOG_TAIL="${LOG_TAIL:-200}"
+MYSQL_DATABASE="${MYSQL_DATABASE:-shanhe}"
+SKIP_REDIS="${SKIP_REDIS:-0}"
+
+if [[ "$SKIP_REDIS" == "1" ]]; then
+  export REDIS_ADDR=""
+fi
+
+if docker compose version >/dev/null 2>&1; then
+  COMPOSE=(docker compose)
+elif command -v docker-compose >/dev/null 2>&1; then
+  COMPOSE=(docker-compose)
+else
+  echo "[ctl] ERROR: docker compose 不可用" >&2
+  exit 1
+fi
+
+log() { printf '[ctl] %s\n' "$*"; }
+die() { printf '[ctl] ERROR: %s\n' "$*" >&2; exit 1; }
+
+health_url() {
+  printf 'http://127.0.0.1:%s%s' "$1" "$API_HEALTH_PATH"
+}
+
+wait_http() {
+  local port="$1" deadline=$((SECONDS + HEALTH_TIMEOUT))
+  until curl -fsS --max-time 2 "$(health_url "$port")" >/dev/null 2>&1; do
+    if (( SECONDS >= deadline )); then
+      return 1
+    fi
+    sleep 1
+  done
+  return 0
+}
+
+wait_service_healthy() {
+  local service="$1" deadline=$((SECONDS + HEALTH_TIMEOUT)) cid status
+  while true; do
+    cid="$("${COMPOSE[@]}" ps -q "$service" 2>/dev/null || true)"
+    if [[ -n "$cid" ]]; then
+      status="$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "$cid" 2>/dev/null || true)"
+      if [[ "$status" == "healthy" || "$status" == "none" ]]; then
+        return 0
+      fi
+    fi
+    if (( SECONDS >= deadline )); then
+      return 1
+    fi
+    sleep 2
+  done
+}
+
+cmd_start() {
+  log "启动整套服务，project=$PROJECT_NAME"
+  if [[ "$SKIP_REDIS" == "1" ]]; then
+    log "SKIP_REDIS=1，只启动 mysql 与 api"
+    "${COMPOSE[@]}" up -d mysql
+    wait_service_healthy mysql || die "mysql 未就绪"
+    "${COMPOSE[@]}" up -d --no-deps --build api
+  else
+    "${COMPOSE[@]}" up -d --build
+  fi
+  wait_http "$API_PORT" || die "api 未就绪，查看日志：$0 logs api"
+  log "就绪：http://127.0.0.1:${API_PORT}${API_HEALTH_PATH}"
+}
+
+cmd_stop() {
+  log "停止服务，保留容器与数据卷"
+  "${COMPOSE[@]}" stop
+}
+
+cmd_restart() {
+  log "构建 api 镜像"
+  "${COMPOSE[@]}" build api
+
+  if [[ "$SKIP_REDIS" == "1" ]]; then
+    "${COMPOSE[@]}" up -d mysql
+    wait_service_healthy mysql || die "mysql 未就绪"
+  else
+    "${COMPOSE[@]}" up -d mysql redis
+    wait_service_healthy mysql || die "mysql 未就绪"
+    wait_service_healthy redis || die "redis 未就绪"
+  fi
+
+  local canary="${PROJECT_NAME}-api-canary"
+  cleanup_canary() {
+    docker rm -f "$canary" >/dev/null 2>&1 || true
+  }
+  trap cleanup_canary EXIT
+
+  cleanup_canary
+  log "先起热身实例，监听 127.0.0.1:${CANARY_PORT}"
+  "${COMPOSE[@]}" run -d --no-deps --name "$canary" -p "127.0.0.1:${CANARY_PORT}:8080" api >/dev/null
+  if ! wait_http "$CANARY_PORT"; then
+    die "热身实例未通过 /readyz，旧实例保持不动"
+  fi
+
+  log "热身实例已就绪，替换正式 api 容器"
+  "${COMPOSE[@]}" up -d --no-deps --force-recreate api
+  wait_http "$API_PORT" || die "新 api 未就绪，查看日志：$0 logs api"
+
+  cleanup_canary
+  trap - EXIT
+  log "restart 完成"
+}
+
+cmd_logs() {
+  "${COMPOSE[@]}" logs -f --tail="$LOG_TAIL" "$@"
+}
+
+cmd_backup() {
+  mkdir -p "$BACKUP_DIR"
+  local ts file removed=0 path
+  ts="$(date +%Y%m%d_%H%M%S)"
+  file="${BACKUP_DIR}/${MYSQL_DATABASE}_${ts}.sql.gz"
+
+  log "导出 ${MYSQL_DATABASE} 到 ${file}"
+  if ! "${COMPOSE[@]}" exec -T mysql sh -c 'exec mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --single-transaction --quick --routines --triggers "$MYSQL_DATABASE"' | gzip -c > "$file"; then
+    rm -f "$file"
+    die "备份失败"
+  fi
+  [[ -s "$file" ]] || die "备份文件为空"
+
+  while IFS= read -r path; do
+    [[ -z "$path" ]] && continue
+    rm -f -- "$path"
+    removed=$((removed + 1))
+  done < <(
+    find "$BACKUP_DIR" -maxdepth 1 -type f -name "${MYSQL_DATABASE}_*.sql.gz" -printf '%T@ %p\n' \
+      | sort -rn \
+      | tail -n +$((BACKUP_RETAIN + 1)) \
+      | cut -d' ' -f2-
+  )
+
+  log "备份完成：${file}，清理旧备份 ${removed} 份，保留最近 ${BACKUP_RETAIN} 份"
+}
+
+cmd_status() {
+  "${COMPOSE[@]}" ps
+  echo
+  if curl -fsS --max-time 2 "http://127.0.0.1:${API_PORT}/healthz" >/dev/null 2>&1; then
+    echo "healthz: OK"
+  else
+    echo "healthz: 不可用"
+  fi
+  echo -n "readyz: "
+  curl -sS --max-time 2 "http://127.0.0.1:${API_PORT}/readyz" || true
+  echo
+}
+
+usage() {
+  cat <<'EOF'
+用法: ./ctl <command>
+
+  start     构建并启动整套服务，等待 /readyz 通过
+  stop      停止服务，保留容器与数据卷
+  restart   先起热身实例并通过 /readyz，再替换正式 api
+  logs      跟踪日志，可指定服务，例如 ./ctl logs api
+  backup    导出 MySQL 到 BACKUP_DIR，并清理超出 BACKUP_RETAIN 的旧备份
+  status    查看容器状态与 /healthz、/readyz
+
+可选环境变量：
+  SKIP_REDIS=1        只启动 mysql 与 api，本地开发用
+  ENV_FILE=.env.local 使用另一份环境文件
+  API_PORT=8080       覆盖对外端口
+  BACKUP_RETAIN=14    备份保留份数
+EOF
+}
+
+case "${1:-}" in
+  start)   cmd_start ;;
+  stop)    cmd_stop ;;
+  restart) cmd_restart ;;
+  logs)    shift; cmd_logs "$@" ;;
+  backup)  cmd_backup ;;
+  status)  cmd_status ;;
+  *)       usage; exit 1 ;;
+esac

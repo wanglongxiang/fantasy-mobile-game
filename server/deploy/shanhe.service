@@ -1,0 +1,22 @@
+[Unit]
+Description=Shanhe Jiudu backend stack (docker compose)
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/shanhe/server
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+EnvironmentFile=-/opt/shanhe/server/.env
+ExecStart=/opt/shanhe/server/ctl start
+ExecStop=/opt/shanhe/server/ctl stop
+ExecReload=/opt/shanhe/server/ctl restart
+TimeoutStartSec=300
+TimeoutStopSec=90
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

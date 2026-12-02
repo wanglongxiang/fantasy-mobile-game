@@ -1,0 +1,32 @@
+[mysqld]
+# 目标机型 2C4G：缓冲池控制在 96M，给系统、API、Redis 留出余量。
+innodb_buffer_pool_size = 96M
+innodb_buffer_pool_instances = 1
+innodb_log_buffer_size = 8M
+innodb_flush_log_at_trx_commit = 2
+innodb_flush_method = fsync
+
+# 单机开发与原型环境关闭 performance_schema，减少常驻内存与采样开销。
+performance_schema = OFF
+skip_name_resolve = ON
+
+# 连接数与缓存按 2C4G 收紧，API 连接池默认 20。
+max_connections = 80
+max_connect_errors = 1000
+table_open_cache = 400
+table_definition_cache = 400
+tmp_table_size = 16M
+max_heap_table_size = 16M
+max_allowed_packet = 16M
+
+character-set-server = utf8mb4
+collation-server = utf8mb4_0900_ai_ci
+default-time-zone = '+08:00'
+
+# 单实例原型关闭 binlog，减少磁盘写入。生产如需要主从或 PITR 必须打开。
+skip-log-bin
+sync_binlog = 0
+
+slow_query_log = ON
+long_query_time = 0.5
+slow_query_log_file = /var/lib/mysql/slow.log
