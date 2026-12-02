@@ -1,0 +1,65 @@
+/* 山河九渡 · 窄屏与短屏适配 */
+@media (max-width:380px){
+  #qtr{width:176px}
+  #chat{left:88px;right:62px}
+  #mini{width:92px}#miniC{height:92px}
+  #homeRail{left:8px}
+  .homeBtn{width:42px;height:48px}
+  #dockBar{gap:3px;padding:3px}
+  .dockBtn{width:38px;height:45px}
+  .eqGrid{gap:6px}
+  .statGrid{gap:6px}
+}
+/* 短屏（iPhone SE / 小屏安卓）战斗压缩，保证技能盘与指令行完整可见 */
+@media (max-height:740px){
+  #homeRail{top:calc(244px + env(safe-area-inset-top));gap:4px}
+  .homeBtn{width:42px;height:42px;border-radius:11px}
+  .homeBtn .hi{width:21px;height:21px}
+  .homeBtn svg{width:19px;height:19px}
+  .homeBtn em{font-size:8px}
+  #dockBar{bottom:calc(76px + env(safe-area-inset-bottom));gap:3px;padding:3px}
+  .dockBtn{width:39px;height:44px}
+  .dockBtn svg{width:18px;height:18px}
+  #sideBtns{top:calc(202px + env(safe-area-inset-top));gap:5px}
+  .rnd{width:38px;height:38px}
+  .btHead{padding-top:calc(6px + env(safe-area-inset-top))}
+  .btHead .nm{font-size:14px}
+  .enemies{min-height:138px;padding:6px 8px 2px;gap:5px}
+  .enemy{width:29%;max-width:102px}
+  .enemy .spr{border-radius:10px}
+  .enemy .ename{font-size:9px}
+  .enemy .buffs{margin-top:2px;height:11px}
+  .hero{width:106px}
+  .hero .spr{border-radius:12px}
+  .hero .hname{font-size:11px}
+  .petSide{width:60px}
+  .allies{top:2px;left:6px;gap:6px}
+  .cmd{padding:5px 9px calc(6px + env(safe-area-inset-bottom))}
+  .cmdTop{margin-bottom:5px}
+  .skills{gap:5px}
+  .sk{border-radius:10px}
+  .sk .si{font-size:17px}
+  .sk .sn{font-size:8.5px}
+  .btRow{margin-top:5px}
+  .btRow .btn{min-height:32px;font-size:10.5px}
+}
+@media (max-height:660px){
+  #homeRail{top:calc(244px + env(safe-area-inset-top));gap:3px}
+  .homeBtn{width:40px;height:40px;border-radius:10px}
+  .homeBtn em{display:none}
+  #sideBtns{top:calc(196px + env(safe-area-inset-top));gap:4px}
+  #dockBar{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .dockBtn{width:37px;height:41px}
+  .dockBtn em{font-size:8px}
+}
+@media (max-height:620px){
+  #homeRail{left:8px;top:calc(244px + env(safe-area-inset-top));display:grid;grid-template-columns:repeat(2,38px);gap:4px}
+  .homeBtn{width:38px;height:38px;border-radius:10px}
+  .homeBtn .hi{width:18px;height:18px}
+  .homeBtn svg{width:17px;height:17px}
+  #dockBar{bottom:calc(78px + env(safe-area-inset-bottom))}
+}
+@media (max-width:340px){
+  #dockBar{gap:2px;padding:3px}
+  .dockBtn{width:34px;height:40px}
+}

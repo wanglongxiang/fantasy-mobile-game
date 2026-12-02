@@ -1,6 +1,6 @@
 # 山河九渡 · 落霞少年
 
-一款单文件网页国风仙侠手游原型。玩家从落霞镇出发，走完十一章主线，在大世界里赶路、对话、降妖、结契、擂台、秘境与封妖。
+一款网页国风仙侠手游原型。玩家从落霞镇出发，走完十一章主线，在大世界里赶路、对话、降妖、结契、擂台、秘境与封妖。
 
 在线试玩：https://wanglongxiang.github.io/fantasy-mobile-game/
 
@@ -52,13 +52,13 @@
 
 - 项目带 `manifest.webmanifest` 与 `sw.js`，通过 HTTPS 或本地 HTTP 打开后可作为 PWA 安装。
 - 手机浏览器菜单里选「添加到主屏幕」，桌面 Chrome 地址栏可点安装。
-- Service Worker 先缓存应用壳与图标，场景图在首次进入或空闲预加载时按需缓存，首次打开不抢首屏带宽，之后断网也能打开。
+- Service Worker 先缓存入口、模块、样式与图标，场景图在首次进入或空闲预加载时按需缓存，首次打开不抢首屏带宽，之后断网也能打开。
 - 分享链接带 Open Graph 卡片，标题、描述与 `assets/og-image.jpg` 供社交平台抓取。
-- 本地文件直接双击 `index.html` 时不会注册 Service Worker，其余玩法不受影响。
+- 本地直接双击 `index.html` 时浏览器会拦截 ES 模块与 Service Worker，请按下节用 HTTP 服务打开。
 
 ## 本地运行
 
-项目无构建步骤，直接打开 `index.html` 即可。若需模拟线上环境：
+项目使用原生 ES modules，无构建步骤，但必须通过 HTTP 服务访问：
 
 ```bash
 python -m http.server 8080
@@ -66,19 +66,27 @@ python -m http.server 8080
 
 然后访问 http://localhost:8080/ 。
 
+调试模式下（地址加 `?debug=1`）会在 `window.__SHJZ__` 暴露内部入口，便于回归脚本驱动创角、战斗与章节闭环，正常访问不生效。
+
 ## 目录结构
 
 ```
 fantasy-mobile-game/
-├─ index.html          单文件游戏：结构、样式、数据与逻辑
-├─ manifest.webmanifest  PWA 清单：名称、图标、启动方式
-├─ sw.js               Service Worker：应用壳与美术资源离线缓存
-├─ assets/art/         场景、门派立绘、妖兽位图
-├─ assets/icon-192.png 桌面图标
-├─ assets/icon-512.png 桌面图标与 maskable 图标
-├─ assets/og-image.jpg 分享卡片
-├─ WORLD.md            世界观与章节设定
-├─ ATTRIBUTION.md      美术资产来源与版权说明
+├─ index.html           入口壳：DOM 骨架、样式与模块入口
+├─ main.js              启动、事件绑定与调试入口
+├─ core/                存档、状态、埋点、音频、场景工具与服务层公共请求
+├─ data/                门派、地图、NPC、妖兽、装备、成就、签到、主线等静态数据
+├─ systems/             战斗、任务、养成、帮派、擂台、签到、引导等玩法逻辑
+├─ services/            按域拆分的 client（auth、player、battle、inventory、quest、guild、rank、signin）
+├─ ui/                  面板渲染、HUD、对话、图标与样式（ui/styles）
+├─ manifest.webmanifest PWA 清单：名称、图标、启动方式
+├─ sw.js                Service Worker：入口、模块与样式离线缓存
+├─ assets/art/          场景、门派立绘、妖兽位图
+├─ assets/icon-192.png  桌面图标
+├─ assets/icon-512.png  桌面图标与 maskable 图标
+├─ assets/og-image.jpg  分享卡片
+├─ WORLD.md             世界观与章节设定
+├─ ATTRIBUTION.md       美术资产来源与版权说明
 └─ README.md
 ```
 
@@ -92,6 +100,7 @@ fantasy-mobile-game/
 
 ## 开发说明
 
-- 技术栈为原生 HTML、CSS、JavaScript，无框架、无依赖、无打包。
-- 主要数据表位于 `index.html` 的 `SECTS`、`MOBS`、`SCENES`、`MAIN`、`ITEMS` 等常量中。
-- 修改后建议自测：页面可打开、控制台无报错、旧存档可读取。
+- 技术栈为原生 HTML、CSS、JavaScript ES modules，无框架、无依赖、无打包。
+- 静态数据位于 `data/`，规则与玩法位于 `systems/`，面板渲染位于 `ui/`。
+- 所有数据请求统一经 `services/` 的域 client；公共的 baseURL、token 注入、错误码、超时重试与请求埋点收在 `core/api.js`，当前后端未接入，client 走本地实现。
+- 修改后建议自测：页面可打开、控制台无报错、资源无 404、旧存档可读取、`sw.js` 缓存清单已包含新增文件。

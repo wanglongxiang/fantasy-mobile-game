@@ -1,0 +1,92 @@
+/* 山河九渡 · 属性、经验与养成升级 */
+import { sfx } from '../core/audio.js';
+import { save } from '../core/save.js';
+import { S } from '../core/state.js';
+import { track } from '../core/track.js';
+import { fmt, pick, rand } from '../core/util.js';
+import { MOBS } from '../data/mobs.js';
+import { SECTS } from '../data/sects.js';
+import { addItem, hasItem, useItem } from '../services/inventory.js';
+import { renderHUD } from '../ui/hud.js';
+import { renderSheet } from '../ui/sheet.js';
+import { toast } from '../ui/toast.js';
+import { checkAch } from './achievements.js';
+import { tutAdvance } from './guide.js';
+
+/* ================= 属性 ================= */
+function stats(){
+  const b=SECTS[S.sect].base;
+  const o={hp:b.hp+S.lv*36,mp:b.mp+S.lv*10,atk:b.atk+S.lv*5.1,def:b.def+S.lv*2.6,spd:b.spd+S.lv*.6,crit:b.crit+S.lv*.0015};
+  for(const k in S.equip){
+    const it=S.equip[k];
+    if(!it)continue;
+    const lv=1+(it.up||0)*.08;
+    o.atk+=it.b.atk*lv;o.def+=it.b.def*lv;o.hp+=it.b.hp*lv;
+    o.crit+=it.b.crit;o.spd+=it.b.spd;
+  }
+  o.atk+=S.cult*2.2;o.def+=S.cult*1.5;o.hp+=S.cult*10;
+  o.hp+=S.mount*22;o.spd+=S.mount*.5;
+  o.atk+=S.art.kunlun*3;o.def+=S.art.qiankun*3;o.hp+=S.art.taixu*26;
+  const p=activePet();
+  if(p){o.atk+=p.lv*2.2*p.qual;o.hp+=p.lv*8*p.qual;o.crit+=.02}
+  o.hp=Math.round(o.hp);o.mp=Math.round(o.mp);o.atk=Math.round(o.atk);o.def=Math.round(o.def);o.spd=Math.round(o.spd);
+  return o;
+}
+function activePet(){return S.petOn>=0?S.pets[S.petOn]:null}
+function expNeed(lv){return 70+lv*58}
+function addExp(n){
+  S.exp+=n;let up=0;
+  while(S.exp>=expNeed(S.lv)&&S.lv<60){S.exp-=expNeed(S.lv);S.lv++;up++}
+  if(up){
+    const st=stats();S.hp=st.hp;S.mp=st.mp;sfx('level');toast('境界提升 · 修为至 Lv.'+S.lv,1);
+    if(!S.guide.seen.level)tutAdvance('level');
+    checkAch(true);
+  }
+  save();
+}
+
+function cultRow(n,d,lv,key,cost,cur){
+  return '<div class="row"><div class="ico">'+lv+'</div><div class="main"><div class="nm">'+n+' <span class="tag">'+(cur==='jade'?'仙玉':'银两')+' '+fmt(cost)+'</span></div><div class="ds">'+d+'</div></div>'+
+  '<div class="rt"><button class="btn sm '+(cur==='jade'?'jade':'gold')+'" data-up="'+key+'">提升</button></div></div>';
+}
+function upgradeCult(key){
+  let cost=0,cur='gold';
+  if(key==='cult'){cost=Math.round(300*Math.pow(S.cult+1,1.45))}
+  if(key==='mount'){cost=600*(S.mount+1)}
+  if(key==='kunlun'){cost=30*(S.art.kunlun+1);cur='jade'}
+  if(key==='qiankun'){cost=30*(S.art.qiankun+1);cur='jade'}
+  if(key==='taixu'){cost=30*(S.art.taixu+1);cur='jade'}
+  if(cur==='jade'){if(S.jade<cost)return toast('仙玉不足');S.jade-=cost;S.art[key]++}
+  else{if(S.gold<cost)return toast('银两不足');S.gold-=cost;if(key==='cult')S.cult++;else S.mount++}
+  track('spend',{kind:key,currency:cur,amount:cost,lv:S.lv});
+  addExp(30);checkAch(true);save();renderSheet();renderHUD();toast('长了一点');
+}
+function upgradeEquip(slot){
+  const it=S.equip[slot];if(!it)return;
+  if(it.up>=12)return toast('已至 +12 上限');
+  if(!hasItem('stone',1))return toast('强化石不足');
+  const cost=180+it.up*140;
+  if(S.gold<cost)return toast('银两不足');
+  useItem('stone',1);S.gold-=cost;
+  const base=it.up>=10?.72:it.up>=6?.82:.9;
+  const rate=Math.min(.98,base+(it.fail||0)*.1);
+  const ok=Math.random()<rate;
+  if(ok){it.up++;delete it.fail;toast(it.name+' 强化至 +'+it.up)}
+  else{it.fail=(it.fail||0)+1;toast('强化失败，下次更稳一些')};
+  S.counts.upgrade=(S.counts.upgrade||0)+1;
+  track('spend',{kind:'equip_up',currency:'gold',amount:cost,slot,lv:S.lv});
+  checkAch(true);save();renderSheet();renderHUD();
+}
+
+/* ---------------- 背包 ---------------- */
+
+function hatchEgg(){
+  const keys=Object.keys(MOBS).filter(k=>MOBS[k].pet);
+  const k=pick(keys);const m=MOBS[k];
+  S.pets.push({mob:k,name:m.n,lv:Math.max(1,S.lv-2),qual:+(rand(.95,1.9)).toFixed(2),skills:[],exp:0});
+  save();toast('灵兽蛋孵化：'+m.n);checkAch();renderSheet();renderHUD();
+}
+
+/* ---------------- 灵兽 ---------------- */
+
+export { activePet, addExp, addItem, cultRow, expNeed, hasItem, hatchEgg, stats, upgradeCult, upgradeEquip, useItem };
