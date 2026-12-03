@@ -4,7 +4,8 @@ import { save } from '../core/save.js';
 import { S } from '../core/state.js';
 import { $ } from '../core/util.js';
 import { L } from '../data/lore/index.js';
-import { doNpcAct } from '../systems/npc.js';
+import { SIDE_QUESTS } from '../data/quests.js';
+import { doNpcAct, sideState } from '../systems/npc.js';
 import { finishEpilogue, mainEvent } from '../systems/quest.js';
 import { W, hideSay } from '../systems/world.js';
 
@@ -14,6 +15,14 @@ function talk(npc){
   if(W.paused||dlgState||!npc)return;
   hideSay();
   S.counts.talk=(S.counts.talk||0)+1;
+  if(npc.act==='side'){
+    const q=SIDE_QUESTS.find(x=>x.id===npc.side);
+    const st=q?sideState(q.id):null;
+    if(q&&st&&(st.st===2||(st.st===1&&st.prog>=q.need))){
+      npc._met=true;
+      return doNpcAct(npc);
+    }
+  }
   if(S.epi===1&&npc.id==='master'){
     npc._met=true;
     dlgState={lines:L('meta.epilogue.lines',[]).slice(),i:0,npc,epi:true};
@@ -21,8 +30,13 @@ function talk(npc){
     return;
   }
   const first=!npc._met;
-  const lines=(first?npc.dlg:(npc.dlg2||npc.dlg)).slice();
+  const raw=first?npc.dlg:(npc.dlg2||npc.dlg);
+  const lines=Array.isArray(raw)?raw.slice():[];
   npc._met=true;
+  if(!lines.length){
+    if(npc.act)doNpcAct(npc);
+    return;
+  }
   dlgState={lines,i:0,npc};
   showDlg(npc.n);
 }
@@ -53,6 +67,7 @@ function showDlg(who){
 function closeDlg(){const el=$('#dlg');if(el)el.style.display='none';dlgState=null;document.body.classList.remove('dlging');clearInterval(typeTimer);typing=false}
 function typeText(t){
   const box=$('#dlgTxt');if(!box)return;
+  t=String(t==null?'':t);
   box.textContent='';typing=true;let i=0;
   clearInterval(typeTimer);
   typeTimer=setInterval(()=>{

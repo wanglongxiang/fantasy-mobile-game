@@ -54,7 +54,7 @@ function sideEvent(type,val){
 function sideTalk(npc){
   const q=SIDE_QUESTS.find(x=>x.id===npc.side);
   if(!q)return;
-  const st=S.side[q.id];
+  const st=questApi.sideState(q.id);
   if(st.st===2){
     return modal(q.n+' · 已了',q.done,[{t:'知道了'}]);
   }
