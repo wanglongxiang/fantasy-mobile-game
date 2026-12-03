@@ -54,7 +54,8 @@ export function T(key, params) {
 }
 
 export function A(key, fallback) {
-  const v = pathGet(assets, key);
+  if (key == null) return fallback || '';
+  const v = assets[key] !== undefined ? assets[key] : pathGet(assets, key);
   return v || fallback || '';
 }
 
