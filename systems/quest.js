@@ -208,7 +208,7 @@ function startWild(sceneId) {
   const key = pick(keys);
   const lv = Math.min(30, Math.max(MOBS[key].lv, S.lv + ri(-1, 1)));
   startBattle({
-    title: sc.n + ' · 野外', sub: '遇到 ' + MOBS[key].n, scene: sc.id, waves: [[{ key, lv }]],
+    title: sc.n + ' · 野外', sub: '遇到 ' + MOBS[key].n, scene: sc.id, waves: [[{ key, lv }]], allowCatch: true,
     rw: {
       exp: battleExp(lv), gold: Math.round(45 + lv * 11),
       items: Math.random() < .4 ? { forge: 1 } : {}

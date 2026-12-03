@@ -11,7 +11,7 @@ const DEFS = {
   wolfsnow: { art: ART + 'mob_wolf.jpg', lv: 16, hp: 520, atk: 44, def: 18, spd: 24, crit: .12, tint: 'hue-rotate(150deg) saturate(.85) brightness(1.1)', pet: true,
     skills: [{ n: '霜口', pw: 1.4, t: 'atk', eff: 'freeze' }, { n: '雪里扑', pw: 1.9, t: 'atk' }] },
   ghost: { art: ART + 'mob_ghost.jpg', lv: 5, hp: 210, atk: 20, def: 6, spd: 20, crit: .09, tint: '', pet: true,
-    skills: [{ n: '阴风', pw: 1.3, t: 'atk' }, { n: '摄魂', pw: 1.0, t: 'atk', eff: 'stun' }] },
+    skills: [{ n: '阴风', pw: 1.3, t: 'atk' }, { n: '摄魂', pw: 1.0, t: 'atk', eff: 'seal' }] },
   ghostking: { art: ART + 'mob_ghost.jpg', lv: 22, hp: 1500, atk: 62, def: 24, spd: 26, crit: .15, tint: 'hue-rotate(-90deg) saturate(1.4)', boss: true,
     skills: [{ n: '旧戟', pw: 1.7, t: 'atk' }, { n: '营火', pw: 1.35, t: 'atk', eff: 'burn' }, { n: '点名', pw: 2.1, t: 'atk', eff: 'stun' }] },
   snake: { art: ART + 'mob_snake.jpg', lv: 6, hp: 240, atk: 22, def: 9, spd: 21, crit: .1, tint: '', pet: true,

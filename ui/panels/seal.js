@@ -10,7 +10,7 @@ import { toast } from '../toast.js';
 
 function renderSeal(b){
   rollSealIfNeeded();
-  b.innerHTML='<div class="mini" style="line-height:1.9;padding:0 2px 10px">封妖司每日只开三扇门。门后的东西，比同阶妖兽硬得多。打赢了，门就关上一年。</div>'+
+  b.innerHTML='<div class="mini" style="line-height:1.9;padding:0 2px 10px">封妖司每日只开三扇门。门后的东西，比同阶妖兽硬得多。打赢了，门就关上一年，门里的东西不能结契。</div>'+
   S.seal.list.map((x,i)=>{
     const m=MOBS[x.mob];
     return '<div class="row"><div class="ico" style="background:url('+m.art+') center 35%/cover;color:transparent">·</div>'+
@@ -20,7 +20,7 @@ function renderSeal(b){
   b.querySelectorAll('[data-seal]').forEach(el=>el.onclick=()=>{
     const i=+el.dataset.seal,x=S.seal.list[i];
     closeSheet();
-    startBattle({title:'封妖 · '+MOBS[x.mob].n,sub:'门后',scene:'demon',waves:[[{key:x.mob,lv:x.lv}]],
+    startBattle({title:'封妖 · '+MOBS[x.mob].n,sub:'门后',scene:'demon',waves:[[{key:x.mob,lv:x.lv}]],allowCatch:false,
       onWin:()=>{
         x.done=true;S.counts.seal=(S.counts.seal||0)+1;
         S.gold+=340;addExp(560);addItem('stone',2);addItem('forge',2);

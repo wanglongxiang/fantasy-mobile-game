@@ -69,3 +69,38 @@
   #dockBar{gap:2px;padding:3px}
   .dockBtn{width:34px;height:40px}
 }
+/* 战斗指令盘窄屏适配 */
+@media (max-width:380px){
+  .btRound{padding-left:9px;padding-right:9px;gap:5px}
+  .rd{font-size:8.5px;padding:0 5px;letter-spacing:1px}
+  .orderStrip{gap:3px}
+  .ord{max-width:70px;font-size:8px;line-height:13px;padding:0 4px}
+  .cmdGrid{gap:5px}
+  .cmdBtn{min-height:46px;border-radius:10px}
+  .cmdBtn .ci{font-size:15px}
+  .cmdBtn .cn{font-size:10.5px}
+  .cmdBtn .cd{font-size:7px}
+  .skillBtn,.itemBtn{min-height:42px;padding:0 7px}
+  .skillBtn .sn,.itemBtn .in{font-size:10.5px}
+  .cmdHint{font-size:8.5px}
+}
+/* 战斗指令盘短屏适配 */
+@media (max-height:740px){
+  .btRound{padding-top:3px;gap:5px}
+  .rd{font-size:8.5px;padding:0 5px}
+  .ord{max-width:74px;font-size:8px;line-height:12px}
+  .btLog{height:22px;font-size:8.5px;line-height:11px}
+  .cmdBtn{min-height:44px}
+  .cmdBtn .ci{font-size:15px}
+  .cmdBtn .cn{font-size:10px}
+  .cmdBtn .cd{font-size:7px}
+  .skillBtn,.itemBtn{min-height:40px}
+}
+@media (max-height:620px){
+  .btLog{display:none}
+  .btRound{padding-top:2px}
+  .cmdBtn{min-height:40px}
+  .cmdBtn .cd{display:none}
+  .skillBtn,.itemBtn{min-height:38px}
+  .cmdTop{margin-bottom:4px}
+}

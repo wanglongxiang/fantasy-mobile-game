@@ -270,7 +270,7 @@ function startMobBattle(m){
   if(!m||m.dead||B)return;
   const d=MOBS[m.key];
   W.paused=true;
-  startBattle({title:W.sc.n+' · 野外',sub:'遇到 '+d.n,scene:W.sc.id,waves:[[{key:m.key,lv:m.lv}]],
+  startBattle({title:W.sc.n+' · 野外',sub:'遇到 '+d.n,scene:W.sc.id,waves:[[{key:m.key,lv:m.lv}]],allowCatch:true,
     rw:{exp:battleExp(m.lv),gold:Math.round(38+m.lv*12),items:Math.random()<.34?{forge:1}:{}},
     onWin:()=>{
       S.counts.kill=(S.counts.kill||0)+1;

@@ -17,14 +17,14 @@ function renderPet(b){
       '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,18,.25),rgba(8,12,18,.95))"></div>'+
       '<div style="position:absolute;left:16px;right:16px;bottom:14px">'+
         '<div style="font-family:var(--serif);font-size:20px;letter-spacing:3px;color:#fbf2de">尚未结契</div>'+
-        '<div style="font-size:10px;color:#b9c2ba;margin-top:6px;line-height:1.8">把它打到三成血以下，再按「捕捉」。\n资质好的，跟得久。</div>'+
+        '<div style="font-size:10px;color:#b9c2ba;margin-top:6px;line-height:1.8">气血越低越好抓，满血也能试。\n捕捉耗法力，不耗道具，失败也扣。</div>'+
       '</div>'+
     '</div>'+
     '<button class="btn gold wide lg" id="toWild">去龙脊山找一只</button>'+
     '<div class="h2">可结契妖兽</div>'+
     Object.keys(MOBS).filter(k=>MOBS[k].pet).slice(0,4).map(k=>
       '<div class="row"><div class="ico" style="background:url('+MOBS[k].art+') center 35%/cover;color:transparent;'+(MOBS[k].tint?'filter:'+MOBS[k].tint:'')+'">·</div>'+
-      '<div class="main"><div class="nm">'+MOBS[k].n+'</div><div class="ds">出没于 Lv.'+MOBS[k].lv+' 以上地界</div></div>'+
+      '<div class="main"><div class="nm">'+MOBS[k].n+'</div><div class="ds">Lv.'+Math.max(1,MOBS[k].lv-5)+' 起可捕 · 出没于 Lv.'+MOBS[k].lv+' 以上地界</div></div>'+
       '<div class="rt"><span class="tag">可结契</span></div></div>').join('');
     b.querySelector('#toWild').onclick=()=>{closeSheet();travelTo('bamboo',640,1000);toast('龙脊山里有的是妖')};
     return;

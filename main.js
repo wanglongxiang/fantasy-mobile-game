@@ -116,6 +116,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
 if(new URLSearchParams(location.search).has('debug')){
   window.__SHJZ__={
     get state(){return S},
+    get battle(){return B},
     save, openSheet, closeSheet,
     startWild, startGhost, startGuild, startDungeon, startArena, startEcho,
     startBattle, completeChapter, showEnding, finishEpilogue,

@@ -1,5 +1,5 @@
 /* 山河九渡 · 离线缓存 */
-const VERSION = 'jz-cache-v7';
+const VERSION = 'jz-cache-v10';
 const CORE = [
   './',
   './index.html',
