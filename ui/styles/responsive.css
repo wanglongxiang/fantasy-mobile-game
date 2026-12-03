@@ -8,7 +8,13 @@
   #dockBar{gap:3px;padding:3px}
   .dockBtn{width:38px;height:45px}
   .eqGrid{gap:6px}
+  .gearGrid{gap:7px}
+  .bagGrid{gap:6px}
   .statGrid{gap:6px}
+  #modal{padding:18px}
+  #modal .mbox{padding:17px 15px}
+  .eqTop{gap:10px}
+  .eqScore{font-size:24px}
 }
 /* 短屏（iPhone SE / 小屏安卓）战斗压缩，保证技能盘与指令行完整可见 */
 @media (max-height:740px){

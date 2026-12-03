@@ -105,21 +105,59 @@ function upgradeCult(key) {
   track('spend', { kind: key, currency: cur, amount: cost, lv: S.lv });
   addExp(30); checkAch(true); save(); renderSheet(); renderHUD(); toast('长了一点');
 }
+function upgradeCost(it){ return 180 + ((it&&it.up)||0) * 140 }
+function upgradeNeed(it){ return { stone: 1, gold: upgradeCost(it) } }
+function upgradeRate(it) {
+  const up = (it && it.up) || 0;
+  const base = up >= 10 ? .72 : up >= 6 ? .82 : .9;
+  return Math.min(.98, base + ((it && it.fail) || 0) * .1);
+}
+function upgradeCheck(it) {
+  if (!it) {
+    const need = { stone: 1, gold: 180 };
+    return { ok: false, reason: 'empty', need, lack: { stone: need.stone, gold: need.gold } };
+  }
+  const need = upgradeNeed(it);
+  if ((it.up || 0) >= 12) return { ok: false, reason: 'max', need, lack: { stone: 0, gold: 0 } };
+  const bag = S.bag || {};
+  const lack = {
+    stone: Math.max(0, need.stone - (bag.stone || 0)),
+    gold: Math.max(0, need.gold - Math.max(0, S.gold || 0))
+  };
+  return { ok: !lack.stone && !lack.gold, reason: lack.stone ? 'stone' : lack.gold ? 'gold' : 'ok', need, lack };
+}
+function itemStats(it, up) {
+  const k = 1 + (up || 0) * .08, b = (it && it.b) || { atk: 0, def: 0, hp: 0, crit: 0, spd: 0 };
+  return {
+    atk: Math.round((b.atk || 0) * k), def: Math.round((b.def || 0) * k), hp: Math.round((b.hp || 0) * k),
+    crit: +(((b.crit || 0)) * 100).toFixed(1), spd: Math.round(b.spd || 0)
+  };
+}
 function upgradeEquip(slot) {
-  const it = S.equip[slot]; if (!it) return;
-  if (it.up >= 12) return toast('已至 +12 上限');
-  if (!hasItem('stone', 1)) return toast('强化石不足');
-  const cost = 180 + it.up * 140;
-  if (S.gold < cost) return toast('银两不足');
-  useItem('stone', 1); S.gold -= cost;
-  const base = it.up >= 10 ? .72 : it.up >= 6 ? .82 : .9;
-  const rate = Math.min(.98, base + (it.fail || 0) * .1);
+  const it = S.equip[slot];
+  if (!it) return { ok: false, reason: 'empty' };
+  const chk = upgradeCheck(it);
+  if (!chk.ok) {
+    if (chk.reason === 'max') toast('已至 +12 上限');
+    else if (chk.reason === 'stone') toast('淬石不足，还差 ' + chk.lack.stone + ' 块');
+    else toast('银两不足，还差 ' + chk.lack.gold);
+    return { ok: false, reason: chk.reason, need: chk.need, lack: chk.lack };
+  }
+  const prev = it.up || 0;
+  const before = itemStats(it, prev);
+  const rate = upgradeRate(it);
+  useItem('stone', chk.need.stone); S.gold -= chk.need.gold;
   const ok = Math.random() < rate;
-  if (ok) { it.up++; delete it.fail; toast(it.name + ' 强化至 +' + it.up) }
-  else { it.fail = (it.fail || 0) + 1; toast('强化失败，下次更稳一些') };
+  if (ok) { it.up = prev + 1; delete it.fail; toast('强化成功 · ' + it.name + ' +' + it.up) }
+  else { it.fail = (it.fail || 0) + 1; toast('强化失败 · 下次成功率 ' + Math.round(upgradeRate(it) * 100) + '%') }
   S.counts.upgrade = (S.counts.upgrade || 0) + 1;
-  track('spend', { kind: 'equip_up', currency: 'gold', amount: cost, slot, lv: S.lv });
+  const after = itemStats(it, it.up || 0);
+  track('spend', { kind: 'equip_up', currency: 'gold', amount: chk.need.gold, slot, lv: S.lv });
   checkAch(true); save(); renderSheet(); renderHUD();
+  return {
+    ok: true, success: ok, prev, up: it.up || 0, need: chk.need, rate,
+    before, after, delta: { atk: after.atk - before.atk, def: after.def - before.def, hp: after.hp - before.hp }
+  };
 }
 
 /* ---------------- 背包 ---------------- */
@@ -135,5 +173,6 @@ function hatchEgg() {
 
 export {
   MAX_LV, activePet, addExp, addItem, battleExp, cultRow, cumExp, expGap, expNeed, hasItem, hatchEgg,
-  realmLabel, stats, totalExp, upgradeCult, upgradeEquip, useItem
+  itemStats, realmLabel, stats, totalExp, upgradeCheck, upgradeCost, upgradeCult, upgradeEquip,
+  upgradeNeed, upgradeRate, useItem
 };

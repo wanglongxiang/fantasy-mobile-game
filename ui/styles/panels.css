@@ -30,6 +30,80 @@
 .eqIc.noq{color:#5f6c67;border-style:dashed;border-color:rgba(139,154,149,.38);background:rgba(0,0,0,.18);box-shadow:none}
 .eqIc.sm{width:32px;height:32px;border-radius:9px}
 .eqIc.lg{width:52px;height:52px;border-radius:14px}
+.eqIc.xl{width:76px;height:76px;border-radius:20px;border-width:1.5px;box-shadow:0 0 20px rgba(217,180,108,.14),inset 0 0 18px rgba(255,255,255,.06)}
+.itemIc{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;color:#e9cf94;
+  background:radial-gradient(circle at 38% 30%,rgba(246,226,176,.18),rgba(0,0,0,.32) 72%);border:1px solid rgba(217,180,108,.32)}
+.itemIc svg{width:74%;height:74%;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.itemIc.xl{width:76px;height:76px;border-radius:20px;border-color:rgba(217,180,108,.46);box-shadow:0 0 20px rgba(217,180,108,.15),inset 0 0 18px rgba(217,180,108,.08)}
+/* 装备部位图标格 */
+.eqTop{display:flex;align-items:center;gap:14px;margin-bottom:2px}
+.eqTopMain{flex:1;min-width:0}
+.eqScore{font-family:var(--serif);font-size:27px;line-height:1.1;color:#f6e2b0}
+.eqTopSide{flex:none;text-align:right}
+.eqSockets{font-size:11px;color:#cdbf9d;margin-top:3px}
+.gearGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.gearCell{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 5px 8px;border-radius:14px;min-width:0;overflow:hidden;
+  background:linear-gradient(160deg,rgba(34,47,55,.64),rgba(9,14,20,.88));border:1px solid rgba(217,180,108,.16);transition:transform .12s,filter .15s}
+.gearCell:active{transform:scale(.96);filter:brightness(1.14)}
+.gearCell .gearIc{display:grid;place-items:center;min-width:0}
+.gearCell .eqIc{width:46px;height:46px;border-radius:12px}
+.gearCell .gearUp{position:absolute;right:5px;top:5px;font-size:9px;line-height:1;padding:3px 5px;border-radius:6px;color:#f6e2b0;
+  background:rgba(6,10,15,.72);border:1px solid rgba(217,180,108,.34);font-variant-numeric:tabular-nums}
+.gearCell .gearName{font-size:10px;color:#e9dcc0;max-width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gearCell .gearSlot{font-size:8.5px;letter-spacing:1px;color:#8fa39a}
+.gearCell.empty{border-style:dashed;border-color:rgba(139,154,149,.34);background:rgba(0,0,0,.16)}
+.gearCell.empty .gearName{color:#66736e}
+.gearCell.q0{border-color:rgba(201,201,201,.44);box-shadow:inset 0 0 14px rgba(201,201,201,.05)}
+.gearCell.q1{border-color:rgba(121,214,154,.56);box-shadow:0 0 12px rgba(121,214,154,.14),inset 0 0 14px rgba(121,214,154,.07)}
+.gearCell.q2{border-color:rgba(106,168,232,.6);box-shadow:0 0 13px rgba(106,168,232,.18),inset 0 0 14px rgba(106,168,232,.08)}
+.gearCell.q3{border-color:rgba(192,143,237,.64);box-shadow:0 0 16px rgba(192,143,237,.22),inset 0 0 14px rgba(192,143,237,.1)}
+.gearHint{font-size:9.5px;line-height:1.7;color:#7f8d86;margin-top:11px;padding:0 2px}
+/* 行囊分类与图标格 */
+.bagTabs .tab i{font-style:normal;font-size:9px;margin-left:3px;opacity:.75}
+.bagGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.bagCell{position:relative;aspect-ratio:1/1.1;min-width:0;overflow:hidden;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 3px 6px;
+  background:linear-gradient(160deg,rgba(40,54,62,.6),rgba(10,15,20,.9));border:1px solid rgba(217,180,108,.16);transition:transform .12s,filter .15s}
+.bagCell:active{transform:scale(.95);filter:brightness(1.14)}
+.bagCell .itemIc{width:36px;height:36px;border-radius:10px}
+.bagCell .bagCnt{position:absolute;right:4px;top:4px;font-size:8.5px;color:#f1e6ce;background:rgba(6,10,15,.62);border-radius:6px;padding:1px 4px;line-height:1.2}
+.bagCell .bagName{font-size:9.5px;color:#cfc3a7;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px}
+.bagGearTop{display:flex;justify-content:space-between;font-size:9.5px;color:#8fa39a;letter-spacing:.5px;margin:0 2px 9px}
+/* 详情弹层 */
+#modal .mbox{max-height:86%;overflow-y:auto}
+.mclose{position:absolute;right:9px;top:9px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#d9c9a4;
+  background:rgba(255,255,255,.05);border:1px solid rgba(217,180,108,.3);z-index:2}
+.mclose:active{background:rgba(255,255,255,.12)}
+#modal h3{padding-right:26px}
+#modal .mbody{font-size:11.5px;line-height:1.7;color:#b9c2ba}
+.mdetHero{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.mdetHead{flex:1;min-width:0}
+.mdetName{font-family:var(--serif);font-size:18px;letter-spacing:1px;line-height:1.3;word-break:break-word}
+.mdetTags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.mdetSec{margin-top:12px}
+.mdetH{font-size:9px;letter-spacing:2px;color:#d9b46c;margin-bottom:5px}
+.mdetP{font-size:11px;line-height:1.75;color:#a9b6ae;word-break:break-word}
+.mdetDiff{font-size:9.5px;line-height:1.7;color:#7f8d86;margin-top:5px}
+.mstatList{border-top:1px dashed rgba(217,180,108,.13)}
+.mstatRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(217,180,108,.13);font-size:11.5px;color:#c3cec6}
+.mstatRow .mv{white-space:nowrap;color:#f6e2b0;font-variant-numeric:tabular-nums}
+.mstatRow .mv i{font-style:normal;color:#6f7c77;margin:0 5px}
+.mstatRow .mv b{color:#8fe0bd;font-weight:600}
+.mstatRow .mv b.up{color:#8fe0bd}
+.mneed{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed rgba(217,180,108,.13);font-size:11px;color:#a9b6ae}
+.mneed b{color:#f6e2b0;font-weight:600;font-variant-numeric:tabular-nums}
+.mneed b.no{color:#f09a94}
+.mlack{margin-top:9px;padding:8px 10px;border-radius:10px;background:rgba(193,68,63,.1);border:1px solid rgba(193,68,63,.3)}
+.mlack b{display:block;font-size:11px;color:#f0b4ae}
+.mlack span{display:block;font-size:9.5px;line-height:1.65;color:#b9a09b;margin-top:3px}
+.mres{text-align:center;padding:2px 0 4px}
+.mresBig{font-family:var(--serif);font-size:40px;line-height:1.1;color:#f6e2b0;text-shadow:0 0 22px rgba(246,226,176,.35)}
+.mresBig.fail{font-size:26px;color:#e0a19a;text-shadow:none;padding:8px 0 2px}
+.mresName{font-size:12px;color:#e8ddc6;margin-top:4px}
+.mresGain{font-size:10.5px;color:#8fe0bd;margin-top:4px}
+.mres .mstatList{margin-top:12px;text-align:left}
+#modal .mbtns.many{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#modal .mbtns.many .btn{width:100%;min-width:0;padding:0 8px}
+.btn.off{opacity:.4;filter:grayscale(.6)}
 .eqGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .eqSlotCard{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 5px 8px;border-radius:13px;min-width:0;
   background:linear-gradient(160deg,rgba(34,47,55,.64),rgba(9,14,20,.86));border:1px solid rgba(217,180,108,.16);transition:transform .12s,filter .15s}

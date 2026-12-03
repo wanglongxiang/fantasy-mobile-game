@@ -4,7 +4,6 @@ import { S } from '../core/state.js';
 import { pick } from '../core/util.js';
 import { AFFIX, EQUIP_NAMES, EQUIP_SLOTS, QUALITY } from '../data/items.js';
 import { renderHUD } from '../ui/hud.js';
-import { qualText } from '../ui/panels/bag.js';
 import { renderSheet } from '../ui/sheet.js';
 import { modal, toast } from '../ui/toast.js';
 import { checkAch } from './achievements.js';
@@ -26,6 +25,16 @@ function equipScore(){
 function gearStat(it){
   const k=1+((it&&it.up)||0)*.08,b=(it&&it.b)||{atk:0,def:0,hp:0,crit:0,spd:0};
   return {atk:Math.round((b.atk||0)*k),def:Math.round((b.def||0)*k),hp:Math.round((b.hp||0)*k),crit:+(((b.crit||0))*100).toFixed(1),spd:Math.round(b.spd||0)};
+}
+function qualText(it){
+  const b=(it&&it.b)||{};
+  const a=[];
+  if(b.atk)a.push('攻 +'+Math.round(b.atk));
+  if(b.def)a.push('防 +'+Math.round(b.def));
+  if(b.hp)a.push('血 +'+Math.round(b.hp));
+  if(b.crit)a.push('暴 +'+(b.crit*100).toFixed(1)+'%');
+  if(b.spd)a.push('速 +'+Math.round(b.spd));
+  return a.join('　');
 }
 const DIFF_LABEL={atk:'攻',def:'防',hp:'血',spd:'速',crit:'暴'};
 function gearDiff(it){
@@ -99,4 +108,4 @@ function forgeEquip(slot){
   }
 }
 
-export { DIFF_LABEL, compareText, confirmSellGear, diffInline, equipScore, equipTotals, forgeEquip, gearDiff, gearStat, makeEquip, sellValue, unequipSlot, wearGear };
+export { DIFF_LABEL, compareText, confirmSellGear, diffInline, equipScore, equipTotals, forgeEquip, gearDiff, gearStat, makeEquip, qualText, sellValue, unequipSlot, wearGear };

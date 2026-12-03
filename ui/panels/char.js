@@ -9,7 +9,6 @@ import { activePet, cultRow, realmLabel, stats, upgradeCult } from '../../system
 import { bonusLine, statLine, statTile } from '../format.js';
 import { eqIcon } from '../icons.js';
 import { openSheet } from '../sheet.js';
-import { setEquipFilter } from './equip.js';
 
 function renderChar(b){
   const st=stats(),s=SECTS[canonicalSect(S.sect)]||SECTS.luoposhan,p=activePet(),eq=equipTotals();
@@ -71,9 +70,7 @@ function renderChar(b){
   cultRow('法宝·昆仑镜','攻击 +3 / 级',S.art.kunlun,'kunlun',30*(S.art.kunlun+1),'jade')+
   cultRow('法宝·乾坤袋','防御 +3 / 级',S.art.qiankun,'qiankun',30*(S.art.qiankun+1),'jade')+
   cultRow('法宝·太虚','气血 +26 / 级',S.art.taixu,'taixu',30*(S.art.taixu+1),'jade');
-  b.querySelectorAll('[data-eqnav]').forEach(el=>el.onclick=()=>{
-    setEquipFilter(el.dataset.eqnav,-1);openSheet('equip');
-  });
+  b.querySelectorAll('[data-eqnav]').forEach(el=>el.onclick=()=>openSheet('equip'));
   b.querySelectorAll('[data-up]').forEach(el=>el.onclick=()=>upgradeCult(el.dataset.up));
   b.querySelectorAll('[data-nav]').forEach(el=>el.onclick=()=>openSheet(el.dataset.nav));
   const ga=b.querySelector('#guideAgain');if(ga)ga.onclick=tutorialHelp;

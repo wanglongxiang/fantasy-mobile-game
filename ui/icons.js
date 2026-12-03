@@ -21,10 +21,23 @@ const EQ_ICONS={
   shoe:'<path d="M13.5 7v13l-4 9h19.5c2.4 0 3.4-2.2 2.2-4.2l-5.2-8.3-5.5-1.8V7z"/>',
   acc:'<path d="M20 5.5l8.5 7-8.5 17-8.5-17z"/><path d="M11.5 12.5h17M20 5.5v24"/>'
 };
+const ITEM_ICONS={
+  potion:'<path d="M15.5 6.5h9M17 6.5v8.2l-4.6 7.4a5 5 0 0 0 4.3 7.4h6.6a5 5 0 0 0 4.3-7.4L23 14.7V6.5"/><path d="M13 26.5h14"/>',
+  mana:'<circle cx="20" cy="20" r="10"/><path d="M14.5 20a5.5 5.5 0 0 1 11 0 5.5 5.5 0 0 1-11 0"/><path d="M20 14.5v11"/>',
+  stone:'<path d="M20 6l11 7v12l-11 7-11-7V13z"/><path d="M9 13l11 7 11-7M20 20v12"/>',
+  wash:'<path d="M20 6c5 7 8 10.5 8 14a8 8 0 0 1-16 0c0-3.5 3-7 8-14z"/><path d="M16 22a4 4 0 0 0 4 4"/>',
+  book:'<path d="M11 9h14a4 4 0 0 1 4 4v14H15a4 4 0 0 1-4-4z"/><path d="M15 13h10M15 18h10M15 23h6"/>',
+  forge:'<path d="M8 24l5-8h14l5 8-3 7H11z"/><path d="M13 16h14"/>',
+  egg:'<path d="M20 6c6 0 10 8 10 14a10 10 0 0 1-20 0C10 14 14 6 20 6z"/><path d="M15 22c1 3 3 4 5 4"/>',
+  exp:'<path d="M12 6h11l6 6v22H12z"/><path d="M23 6v6h6M16 19h10M16 24h10M16 29h6"/>'
+};
 function navIcon(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(NAV_ICONS[n]||NAV_ICONS.char)+'</svg>'}
 function eqIcon(slot,q,extra){
   const qq=typeof q==='number'?'q'+q:'noq';
   return '<span class="eqIc '+qq+(extra?' '+extra:'')+'"><svg viewBox="0 0 40 40" aria-hidden="true">'+(EQ_ICONS[slot]||EQ_ICONS.acc)+'</svg></span>';
 }
+function itemIcon(key,extra){
+  return '<span class="itemIc'+(extra?' '+extra:'')+'"><svg viewBox="0 0 40 40" aria-hidden="true">'+(ITEM_ICONS[key]||ITEM_ICONS.stone)+'</svg></span>';
+}
 
-export { EQ_ICONS, NAV_ICONS, eqIcon, navIcon };
+export { EQ_ICONS, ITEM_ICONS, NAV_ICONS, eqIcon, itemIcon, navIcon };
