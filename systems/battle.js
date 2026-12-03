@@ -86,7 +86,7 @@ function mkPetUnit() {
   const q = Number(p.qual) || 1.2;
   const hp = Math.round((m.hp || 180) * .45 + lv * 14 * q);
   return {
-    id: 'pet', side: 'p', kind: 'pet', name: m.n || p.name || '灵兽',
+    id: 'pet', side: 'p', kind: 'pet', name: '灵兽·' + (m.n || p.name || '青背狼'),
     hp, maxHp: hp, mp: 0, maxMp: 0,
     atk: Math.round((m.atk || 18) * .7 + lv * 2.2 * q),
     def: Math.round((m.def || 8) * .8 + lv * 1.2 * q),
@@ -643,6 +643,7 @@ function queueHero(desc) {
   renderOrder();
   renderCommandPanel();
   renderEnemies();
+  updateBars();
   setHint('已布阵 · ' + labelFor(desc));
   const bt = B;
   setTimeout(() => { if (B === bt && !B.over) startResolve(); }, 420);
@@ -1158,7 +1159,7 @@ function allyFollowUp(cb) {
     const dmg = Math.max(3, Math.round(B.hero.atk * (.16 + Math.random() * .08) + S.lv * 1.1));
     t.hp = Math.max(0, t.hp - dmg);
     floatText(String(dmg), '#dfe6d6', 13, t.id);
-    const nm = p.id ? L('characters.' + p.id + '.name', p.n || '') : (p.n || '援手');
+    const nm = p.id ? (L('characters.' + p.id + '.name', p.n || '') || p.n || '援手') : (p.n || '援手');
     battleLog(nm + ' 助战 · ' + dmg, 'sys');
     if (t.hp <= 0) onUnitDown(t);
     updateBars();
