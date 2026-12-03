@@ -7,7 +7,7 @@
 .homeBtn:active{transform:scale(.94);filter:brightness(1.14)}
 .homeBtn .hi{display:grid;place-items:center;width:24px;height:24px}
 .homeBtn svg{width:22px;height:22px;stroke:var(--gold2);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(246,226,176,.32))}
-.homeBtn em{font-style:normal;font-size:8.5px;letter-spacing:1px;color:#d8c9a8;line-height:1}
+.homeBtn em{font-style:normal;font-size:11px;letter-spacing:1px;color:#d8c9a8;line-height:1}
 .homeBtn .bdg,.dockBtn .bdg{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:linear-gradient(180deg,#d8564e,#a62d29);color:#fff;
   font-size:8.5px;line-height:16px;text-align:center;font-weight:700;font-style:normal;box-shadow:0 0 9px rgba(193,68,63,.75);border:1px solid rgba(255,220,200,.5)}
 .bdg:empty{display:none}
@@ -17,7 +17,7 @@
   background:linear-gradient(170deg,rgba(42,55,62,.5),rgba(9,14,20,.6));border:1px solid rgba(217,180,108,.16);transition:transform .12s,filter .15s}
 .dockBtn:active{transform:scale(.94);filter:brightness(1.16)}
 .dockBtn svg{width:20px;height:20px;stroke:var(--gold2);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.dockBtn em{font-style:normal;font-size:8.5px;letter-spacing:.5px;color:#cdbf9d;line-height:1}
+.dockBtn em{font-style:normal;font-size:11px;letter-spacing:.5px;color:#cdbf9d;line-height:1}
 
 /* ============ 装备图标与属性分组 ============ */
 .eqIc{width:42px;height:42px;flex:none;border-radius:11px;display:grid;place-items:center;color:#c9c9c9;
@@ -34,8 +34,8 @@
 .eqSlotCard{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 5px 8px;border-radius:13px;min-width:0;
   background:linear-gradient(160deg,rgba(34,47,55,.64),rgba(9,14,20,.86));border:1px solid rgba(217,180,108,.16);transition:transform .12s,filter .15s}
 .eqSlotCard:active{transform:scale(.96);filter:brightness(1.12)}
-.eqSlotCard .slotLabel{font-size:8.5px;letter-spacing:1px;color:#8fa39a}
-.eqSlotCard .slotItem{font-size:9px;color:#e9dcc0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eqSlotCard .slotLabel{font-size:10.5px;letter-spacing:1px;color:#8fa39a}
+.eqSlotCard .slotItem{font-size:10.5px;color:#e9dcc0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .eqSlotCard.noq .slotItem{color:#66736e}
 .eqRow{display:flex;gap:10px;padding:10px 11px;border-radius:14px;margin-bottom:8px;align-items:flex-start;
   background:linear-gradient(135deg,rgba(30,43,51,.58),rgba(10,16,22,.84));border:1px solid rgba(217,180,108,.15)}
@@ -92,7 +92,7 @@
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 
-.btn{display:flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:0 15px;border-radius:11px;font-size:12.5px;letter-spacing:1.5px;font-weight:600;color:#f4e8d2;
+.btn{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:0 15px;border-radius:11px;font-size:14px;letter-spacing:1.5px;font-weight:600;color:#f4e8d2;
   background:linear-gradient(180deg,rgba(54,72,80,.9),rgba(20,30,38,.95));border:1px solid rgba(217,180,108,.34);box-shadow:0 4px 12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1);transition:transform .1s,filter .15s}
 .btn:active{transform:scale(.965);filter:brightness(1.12)}
 .btn.gold{background:linear-gradient(180deg,#f7e4b6,#c9a15c 58%,#a8813f);color:#2b1f08;border-color:#ffeec8;text-shadow:0 1px 0 rgba(255,255,255,.5);box-shadow:0 5px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.8)}
@@ -100,8 +100,8 @@
 .btn.dim{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);color:#9aa7a2;box-shadow:none}
 .btn:disabled{opacity:.4;filter:grayscale(.6)}
 .btn.wide{width:100%}
-.btn.sm{min-height:34px;font-size:11px;padding:0 11px;border-radius:9px;letter-spacing:.5px}
-.btn.lg{min-height:48px;font-size:14px;letter-spacing:2px}
+.btn.sm{min-height:38px;font-size:12.5px;padding:0 11px;border-radius:9px;letter-spacing:.5px}
+.btn.lg{min-height:52px;font-size:15.5px;letter-spacing:2px}
 
 .row{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:14px;background:linear-gradient(135deg,rgba(28,40,48,.55),rgba(11,17,23,.8));border:1px solid rgba(217,180,108,.14);margin-bottom:8px;position:relative}
 .row .ico{width:40px;height:40px;flex:none;border-radius:11px;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,rgba(217,180,108,.22),rgba(0,0,0,.4));border:1px solid rgba(217,180,108,.2);font-size:19px;font-family:var(--serif);color:var(--gold2)}
@@ -136,7 +136,7 @@
 
 /* 通用页签 */
 .tabs{display:flex;gap:6px;padding:0 2px 10px;overflow-x:auto}
-.tab{flex:none;padding:6px 13px;border-radius:9px;font-size:11px;letter-spacing:1px;color:#93a19a;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
+.tab{flex:none;padding:6px 13px;border-radius:9px;font-size:12.5px;letter-spacing:1px;color:#93a19a;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
 .tab.on{color:#2a1f08;background:linear-gradient(180deg,#f7e4b6,#c9a15c);border-color:#ffeec8;font-weight:700}
 
 /* ============ 战斗 ============ */
@@ -201,14 +201,14 @@
 .sk{position:relative;aspect-ratio:.92;border-radius:12px;border:1px solid rgba(217,180,108,.3);background:linear-gradient(170deg,rgba(48,66,76,.9),rgba(12,18,24,.95));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;overflow:hidden;box-shadow:0 5px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1)}
 .sk::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 120%,rgba(246,226,176,.28),transparent 60%);opacity:.7}
 .sk .si{font-family:var(--serif);font-size:21px;color:#f8ecca;text-shadow:0 0 12px rgba(246,226,176,.6);line-height:1}
-.sk .sn{font-size:9px;color:#e6d8b8;letter-spacing:.5px;white-space:nowrap}
-.sk .sc{position:absolute;right:4px;top:3px;font-size:7.5px;color:#8fc0f0}
+.sk .sn{font-size:10.5px;color:#e6d8b8;letter-spacing:.5px;white-space:nowrap}
+.sk .sc{position:absolute;right:4px;top:3px;font-size:9px;color:#8fc0f0}
 .sk:active{transform:scale(.95)}
 .sk.cd{filter:grayscale(.8) brightness(.6)}
 .sk.cd::after{content:attr(data-cd);position:absolute;inset:0;display:grid;place-items:center;font-size:16px;color:#fff;background:rgba(0,0,0,.45);font-weight:700}
 .sk.noMp{opacity:.55}
 .btRow{display:flex;gap:7px;margin-top:7px}
-.btRow .btn{flex:1;min-height:36px;font-size:11px}
+.btRow .btn{flex:1;min-height:40px;font-size:12.5px}
 
 /* 飘字 */
 .float{position:absolute;z-index:30;font-family:var(--serif);font-weight:700;pointer-events:none;white-space:nowrap;text-shadow:0 2px 6px rgba(0,0,0,.9);animation:floatUp 1.05s ease-out forwards}
@@ -289,7 +289,7 @@ body.creating #guide,body.sheeting #guide,body.dlging #guide,body.chatOpen #guid
 .sectCard .nm{font-family:var(--serif);font-size:16px;letter-spacing:3px;color:#f8eed8}
 .sectCard .ds{font-size:9px;color:#8fa39a;margin-top:3px;line-height:1.5;height:26px;overflow:hidden}
 .sectCard.on{border-color:#f6e2b0;box-shadow:0 0 0 1px #f6e2b0,0 0 26px rgba(246,226,176,.35)}
-.sectCard.on::before{content:"已择";position:absolute;top:8px;right:8px;z-index:3;font-size:8.5px;letter-spacing:1px;color:#2a1f08;background:linear-gradient(180deg,#f7e4b6,#c9a15c);padding:2px 7px;border-radius:7px}
+.sectCard.on::before{content:"已择";position:absolute;top:8px;right:8px;z-index:3;font-size:10.5px;letter-spacing:1px;color:#2a1f08;background:linear-gradient(180deg,#f7e4b6,#c9a15c);padding:2px 7px;border-radius:7px}
 #create .cf{flex:none;padding-top:14px}
 body.creating #top,body.creating #mini,body.creating #qtr,body.creating #party,body.creating #joy,body.creating #sideBtns,body.creating #chat,body.creating #sceneIntro,body.creating #homeRail,body.creating #dockBar{visibility:hidden}
 

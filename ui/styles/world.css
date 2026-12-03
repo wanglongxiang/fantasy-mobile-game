@@ -86,7 +86,7 @@
 #qtr .qd{font-size:9px;line-height:1.6;color:#b7b3a2;margin-top:3px;max-height:32px;overflow:hidden}
 #qtr .qp{height:2px;border-radius:2px;background:rgba(0,0,0,.55);margin-top:6px;overflow:hidden}
 #qtr .qp i{display:block;height:100%;background:linear-gradient(90deg,#8d6a2c,#ffe0a0)}
-#qtr .go{margin-top:7px;width:100%;height:24px;border-radius:7px;background:linear-gradient(180deg,rgba(247,228,182,.95),rgba(201,161,92,.95));color:#2a1e08;font-size:10px;font-weight:700;letter-spacing:2px}
+#qtr .go{margin-top:7px;width:100%;height:28px;border-radius:7px;background:linear-gradient(180deg,rgba(247,228,182,.95),rgba(201,161,92,.95));color:#2a1e08;font-size:12px;font-weight:700;letter-spacing:2px}
 #qtr .go:active{filter:brightness(1.1)}
 #joy{position:absolute;left:16px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:9;width:108px;height:108px;border-radius:50%;
   background:radial-gradient(circle at 50% 50%,rgba(10,16,22,.24),rgba(10,16,22,.58) 70%);border:1px solid rgba(217,180,108,.26);box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 0 20px rgba(246,226,176,.08);touch-action:none}
@@ -95,7 +95,7 @@
   background:radial-gradient(circle at 40% 34%,rgba(246,226,176,.85),rgba(150,118,66,.85) 65%,rgba(70,54,28,.9));box-shadow:0 4px 12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .08s}
 #sideBtns{position:absolute;right:12px;top:calc(214px + env(safe-area-inset-top));z-index:9;display:flex;flex-direction:column;gap:7px;align-items:center}
 .rnd{width:44px;height:44px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
-  background:rgba(8,13,19,.7);border:1px solid rgba(217,180,108,.3);color:#f0e2c4;font-size:8px;letter-spacing:.5px;backdrop-filter:blur(6px);box-shadow:0 6px 16px rgba(0,0,0,.5)}
+  background:rgba(8,13,19,.7);border:1px solid rgba(217,180,108,.3);color:#f0e2c4;font-size:10px;letter-spacing:.5px;backdrop-filter:blur(6px);box-shadow:0 6px 16px rgba(0,0,0,.5)}
 .rnd b{font-size:14px;line-height:1;margin-bottom:1px}
 .rnd.on{background:rgba(140,105,52,.5);border-color:#f6e2b0;color:#ffeec8;box-shadow:0 0 16px rgba(246,226,176,.4)}
 /* 聊天 */

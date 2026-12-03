@@ -16,7 +16,7 @@
   .homeBtn{width:42px;height:42px;border-radius:11px}
   .homeBtn .hi{width:21px;height:21px}
   .homeBtn svg{width:19px;height:19px}
-  .homeBtn em{font-size:8px}
+  .homeBtn em{font-size:10px}
   #dockBar{bottom:calc(76px + env(safe-area-inset-bottom));gap:3px;padding:3px}
   .dockBtn{width:39px;height:44px}
   .dockBtn svg{width:18px;height:18px}
@@ -39,9 +39,9 @@
   .skills{gap:5px}
   .sk{border-radius:10px}
   .sk .si{font-size:17px}
-  .sk .sn{font-size:8.5px}
+  .sk .sn{font-size:9.5px}
   .btRow{margin-top:5px}
-  .btRow .btn{min-height:32px;font-size:10.5px}
+  .btRow .btn{min-height:36px;font-size:11px}
 }
 @media (max-height:660px){
   #homeRail{top:calc(244px + env(safe-area-inset-top));gap:3px}
@@ -50,7 +50,7 @@
   #sideBtns{top:calc(196px + env(safe-area-inset-top));gap:4px}
   #dockBar{bottom:calc(76px + env(safe-area-inset-bottom))}
   .dockBtn{width:37px;height:41px}
-  .dockBtn em{font-size:8px}
+  .dockBtn em{font-size:10px}
 }
 @media (max-height:620px){
   #homeRail{left:8px;top:calc(244px + env(safe-area-inset-top));display:grid;grid-template-columns:repeat(2,38px);gap:4px}
